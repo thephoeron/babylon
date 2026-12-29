@@ -12,7 +12,7 @@ This is BABYLON, Jürgen Walther's AI Workbench&mdash;a modular, configurable, h
 | ECL | 21.2.1 | all 62 tests pass |
 | ABCL | 1.9.2 | all 62 tests pass |
 | CMUCL | 21f | all 62 tests pass |
-| Clozure CL | 1.14 | loads; 17 tests fail, since the terminal interface takes it for Macintosh Common Lisp, whose variable for the listener it lacks |
+| Clozure CL | 1.14 | loads; 17 tests fail, since the terminal interface takes it for Coral Common Lisp, and uses the listener of that Lisp |
 | Clasp | 3.0.1-432-g90f0ff882 (nightly) | loads; 29 tests fail, since a knowledge base configuration can only be defined in a file |
 | CLISP | 2.49.93+ | doesn't load, since the function that saves an image moved to another package |
 
