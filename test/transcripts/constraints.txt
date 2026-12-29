@@ -1,0 +1,80 @@
+The constraint processor: primitive and compound constraints, conditions, local
+and global satisfaction, and restrictions on the slots of instances.
+
+BABYLON> (def-kb-configuration constraintc
+           (:procs normal-frame-mixin normal-constraint-mixin lisp-mixin)
+           (:interface normal-interface-mixin))
+=> CONSTRAINTC
+BABYLON> (def-kb-instance constraint-kb constraintc)
+=> CONSTRAINT-KB
+BABYLON> (defconstraint sum
+           (:type primitive)
+           (:interface a b c)
+           (:relation (:pattern (a b (+ a b)) :if (constrained-p a b))
+                      (:pattern (a (- c a) c) :if (constrained-p a c))
+                      (:pattern ((- c b) b c) :if (constrained-p b c)))
+           (:condition :or))
+=> T
+BABYLON> (defconstraint sum-of-three
+           (:type compound)
+           (:interface x y z total)
+           (:constraint-expressions (sum x y between) (sum between z total)))
+=> T
+BABYLON> (defconstraint opposite
+           (:type primitive)
+           (:interface p q)
+           (:relation (:tuple (red green)) (:tuple (green red))))
+=> T
+BABYLON> (satisfy sum :with a = 1 b = 2)
+=> ((A 1) (B 2) (C 3))
+BABYLON> (satisfy sum :with a = 1 c = 5)
+=> ((A 1) (B 4) (C 5))
+BABYLON> (satisfy sum :with b = 2)
+=> ((A . UNCONSTRAINED) (B 2) (C . UNCONSTRAINED))
+BABYLON> (satisfy sum-of-three :with x = 1 y = 2 z = 3)
+=> ((X 1) (Y 2) (Z 3) (TOTAL 6))
+BABYLON> (satisfy sum-of-three :with x = 1 z = 3 total = 9)
+=> ((X 1) (Y 5) (Z 3) (TOTAL 9))
+BABYLON> (satisfy sum-of-three :globally :with x = (:one-of 1 2) y = 2 z = 3)
+=> (((X 1) (Y 2) (Z 3) (TOTAL 6)) ((X 2) (Y 2) (Z 3) (TOTAL 7)))
+BABYLON> (satisfy sum-of-three :globally 1 :with x = (:one-of 1 2) y = 2 z = 3)
+=> (((X 1) (Y 2) (Z 3) (TOTAL 6)))
+BABYLON> (sort (satisfy opposite :with p = red) #'string< :key #'first)
+=> ((P RED) (Q GREEN))
+BABYLON> (length (satisfy opposite :globally))
+=> 2
+BABYLON> (list (satisfied-p sum :with a = 1 b = 2 c = 3) (satisfied-p sum :with a = 1 b = 2 c = 4))
+=> (T NIL)
+BABYLON> (satisfied-p sum-of-three :with x = 1 y = 1 z = 1 total = 4)
+=> NIL
+BABYLON> (list (constrained-p 1 2) (constrained-p 1 'unconstrained) (unconstrained-p 'unconstrained))
+=> (T NIL T)
+BABYLON> (defframe light (slots (left - :possible-values (:one-of red green)) (right - :possible-values (:one-of red green))))
+=> LIGHT
+BABYLON> (definstance light1 of light)
+=> LIGHT1
+BABYLON> (definstance light2 of light)
+=> LIGHT2
+BABYLON> (defrestriction never-equal
+           (:restrictions
+             (:for-all light = (:one-of light1 light2) (opposite (light left) (light right)))))
+=> NIL
+BABYLON> (<- light1 :put-if-satisfied 'left 'red)
+=> T
+BABYLON> (list (<- light1 left) (<- light1 right) (<- light2 left))
+=> (RED GREEN -)
+BABYLON> (<- light1 :put-if-satisfied 'right 'red)
+=> NIL
+BABYLON> (list (<- light1 left) (<- light1 right))
+=> (RED GREEN)
+BABYLON> (send-kb :describe-kb)
+
+
+****** State of Knowledge Base CONSTRAINT-KB ******
+
+- Number of FRAMES:                   1
+- Number of INSTANCES:                2
+- Number of PRIMITIVE CONSTRAINTS:    2
+- Number of CONSTRAINT NETS:          1
+- Number of RESTRICITON NETS:         1
+=> CONSTRAINT-KB

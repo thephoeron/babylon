@@ -1,0 +1,197 @@
+From a session with BABYLON 2.2 on a Unix workstation, recorded by dribble and
+kept in this repository's history: the menu Print Rule. This is the text of 1992,
+not what BABYLON prints today (see test/defects.lisp), so tools/record-transcripts.lisp
+must not write it anew until that defect is repaired. In 1992 the set of rules was
+called :BACKWARD, which is IDENTIFY since version 2.3.
+
+BABYLON> (load "samples/kbs/animals.lisp")
+=> T
+BABYLON> (send-kb :start-kb)
+
+     Is this true: ANIMAL HAS HAIR {n}
+     Is this true: ANIMAL GIVES MILK {y}
+     Is this true: ANIMAL EATS MEAT {n}
+     Is this true: ANIMAL HAS POINTED TEETH {y}
+     Is this true: ANIMAL HAS CLAWS {n}
+     Is this true: ANIMAL HAS HOOFS {y}
+     Is this true: ANIMAL HAS LONG NECK {y}
+     Is this true: ANIMAL HAS LONG LEGS {y}
+     Is this true: ANIMAL HAS DARK SPOTS {y}
+
+hypotheses verified:
+   (ANIMAL IS GIRAFFE)
+
+following assertions are true:
+   (ANIMAL IS GIRAFFE)
+   (ANIMAL HAS DARK SPOTS)
+   (ANIMAL HAS LONG LEGS)
+   (ANIMAL HAS LONG NECK)
+   (ANIMAL IS UNGULATE)
+   (ANIMAL HAS HOOFS)
+   (ANIMAL HAS POINTED TEETH)
+   (ANIMAL IS MAMMAL)
+   (ANIMAL GIVES MILK)
+=> NIL
+BABYLON> (send-kb :explain-results)
+
+ The results are :
+ 1 (ANIMAL IS GIRAFFE)
+ 2 (ANIMAL HAS DARK SPOTS)
+ 3 (ANIMAL HAS LONG LEGS)
+ 4 (ANIMAL HAS LONG NECK)
+ 5 (ANIMAL IS UNGULATE)
+ 6 (ANIMAL HAS HOOFS)
+ 7 (ANIMAL HAS POINTED TEETH)
+ 8 (ANIMAL IS MAMMAL)
+ 9 (ANIMAL GIVES MILK)
+***********************************************************************
+*        0 no selection                                               *
+*  MENU:   further explanations                                       *
+*        1  No.                                                       *
+*        2  How ?                                                     *
+*        3  How all ?                                                 *
+*        4  Print Rule                                                *
+***********************************************************************
+  --->   {4}
+***********************************************************************
+*        0 no selection                                               *
+*  MENU:    In which rule set is the rule to print ?                  *
+*        1  IDENTIFY set                                              *
+*                                                                     *
+*        3 Do nothing                                                 *
+***********************************************************************
+  --->   {1}
+***********************************************************************
+*        0 no selection                                               *
+*  MENU:    Print which IDENTIFY Rule ?                               *
+*        1 IDENTIFY1                                                  *
+*        2 IDENTIFY2                                                  *
+*        3 IDENTIFY3                                                  *
+*        4 IDENTIFY4                                                  *
+*        5 IDENTIFY5                                                  *
+*        6 IDENTIFY6                                                  *
+*        7 IDENTIFY7                                                  *
+*        8 IDENTIFY8                                                  *
+*        9 IDENTIFY9                                                  *
+*        10 IDENTIFY10                                                *
+*        11 IDENTIFY11                                                *
+*        12 IDENTIFY12                                                *
+*        13 IDENTIFY13                                                *
+*        14 IDENTIFY14                                                *
+*        15 IDENTIFY15                                                *
+*                                                                     *
+*        17 Do nothing                                                *
+***********************************************************************
+  --->   {10}
+***********************************************************************
+*        0 no selection                                               *
+*  MENU:                                                              *
+*           RULE IDENTIFY10                                           *
+*                                                                     *
+*           IF  $AND                                                  *
+*        4    (ANIMAL IS MAMMAL)                                      *
+*        5    (ANIMAL IS CARNIVORE)                                   *
+*             (ANIMAL HAS TAWNY COLOR)                                *
+*             (ANIMAL HAS BLACK STRIPES)                              *
+*                                                                     *
+*           THEN  $CONCLUDE                                           *
+*             (ANIMAL IS TIGER)                                       *
+***********************************************************************
+  --->   {4}
+***********************************************************************
+*        0 no selection                                               *
+*  MENU:      (ANIMAL IS MAMMAL) => in RHS of:                        *
+*        1 IDENTIFY1                                                  *
+*        2 IDENTIFY2                                                  *
+*                                                                     *
+*        4 Do nothing                                                 *
+***********************************************************************
+  --->   {2}
+***********************************************************************
+*        0 no selection                                               *
+*  MENU:    PREVIOUS RULE: IDENTIFY10                                 *
+*           RULE IDENTIFY2                                            *
+*                                                                     *
+*           IF  $AND                                                  *
+*             (ANIMAL GIVES MILK)                                     *
+*                                                                     *
+*           THEN  $CONCLUDE                                           *
+*        7    (ANIMAL IS MAMMAL)                                      *
+***********************************************************************
+  --->   {7}
+***********************************************************************
+*        0 no selection                                               *
+*  MENU:      (ANIMAL IS MAMMAL) => in LHS of:                        *
+*        1 IDENTIFY7                                                  *
+*        2 IDENTIFY8                                                  *
+*        3 IDENTIFY9                                                  *
+*        4 IDENTIFY10                                                 *
+*                                                                     *
+*        6 Do nothing                                                 *
+***********************************************************************
+  --->   {0}
+***********************************************************************
+*        0 no selection                                               *
+*  MENU:      (ANIMAL IS MAMMAL) => in LHS of:                        *
+*        1 IDENTIFY7                                                  *
+*        2 IDENTIFY8                                                  *
+*        3 IDENTIFY9                                                  *
+*        4 IDENTIFY10                                                 *
+*                                                                     *
+*        6 Do nothing                                                 *
+***********************************************************************
+  --->   {6}
+***********************************************************************
+*        0 no selection                                               *
+*  MENU:    Print which IDENTIFY Rule ?                               *
+*        1 IDENTIFY1                                                  *
+*        2 IDENTIFY2                                                  *
+*        3 IDENTIFY3                                                  *
+*        4 IDENTIFY4                                                  *
+*        5 IDENTIFY5                                                  *
+*        6 IDENTIFY6                                                  *
+*        7 IDENTIFY7                                                  *
+*        8 IDENTIFY8                                                  *
+*        9 IDENTIFY9                                                  *
+*        10 IDENTIFY10                                                *
+*        11 IDENTIFY11                                                *
+*        12 IDENTIFY12                                                *
+*        13 IDENTIFY13                                                *
+*        14 IDENTIFY14                                                *
+*        15 IDENTIFY15                                                *
+*                                                                     *
+*        17 Do nothing                                                *
+***********************************************************************
+  --->   {0}
+***********************************************************************
+*        0 no selection                                               *
+*  MENU:    Print which IDENTIFY Rule ?                               *
+*        1 IDENTIFY1                                                  *
+*        2 IDENTIFY2                                                  *
+*        3 IDENTIFY3                                                  *
+*        4 IDENTIFY4                                                  *
+*        5 IDENTIFY5                                                  *
+*        6 IDENTIFY6                                                  *
+*        7 IDENTIFY7                                                  *
+*        8 IDENTIFY8                                                  *
+*        9 IDENTIFY9                                                  *
+*        10 IDENTIFY10                                                *
+*        11 IDENTIFY11                                                *
+*        12 IDENTIFY12                                                *
+*        13 IDENTIFY13                                                *
+*        14 IDENTIFY14                                                *
+*        15 IDENTIFY15                                                *
+*                                                                     *
+*        17 Do nothing                                                *
+***********************************************************************
+  --->   {17}
+***********************************************************************
+*        0 no selection                                               *
+*  MENU:   further explanations                                       *
+*        1  No.                                                       *
+*        2  How ?                                                     *
+*        3  How all ?                                                 *
+*        4  Print Rule                                                *
+***********************************************************************
+  --->   {1}
+=> T

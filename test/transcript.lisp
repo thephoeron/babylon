@@ -152,6 +152,9 @@ stream, so that ~T and ~& work there. The standard lets FORMAT do without."
 What a Lisp says while it loads a file, and what LOAD returns, is its own affair."
   (let ((value (eval form))
         (printed (get-output-stream-string *transcript*)))
+    ;; Emptying a string stream doesn't take its column back to 0 on every Lisp.
+    (terpri *transcript*)
+    (get-output-stream-string *transcript*)
     (if (eq 'load (first form))
         (format nil "=> T~%")
         (format nil "~A~&=> ~S~%" printed value))))
@@ -193,3 +196,17 @@ The user gives ANSWERS."
                (first value))
              answers)
             (second value))))
+
+(defun stops-p (text &rest answers)
+  "True when an error stops the evaluation of the forms in TEXT."
+  (handler-case (progn (apply #'evaluate text answers) nil)
+    (error () t)))
+
+(defun printed-words (text &rest answers)
+  "The words that BABYLON prints while it evaluates the forms in TEXT."
+  (words (nth-value 1 (apply #'evaluate text answers))))
+
+(defun same-set-p (list other)
+  "True when LIST and OTHER have the same elements, in any order."
+  (and (= (length list) (length other))
+       (null (set-exclusive-or list other :test #'equal))))

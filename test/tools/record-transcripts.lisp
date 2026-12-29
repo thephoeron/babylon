@@ -66,10 +66,12 @@ the transcript at the moment BABYLON starts to read it."))
         (write-line line out)))
     (format t "~&~A~%" (file-namestring file))))
 
-(let ((names (rest (member "record-transcripts.lisp" (uiop:raw-command-line-arguments)
-                           :test (lambda (name argument)
-                                   (string= name (file-namestring argument)))))))
-  (dolist (file (directory (merge-pathnames "test/transcripts/*.txt" *root*)))
-    (when (or (null names) (member (pathname-name file) names :test #'string=))
-      (record file))))
+(let* ((files (directory (merge-pathnames "test/transcripts/*.txt" *root*)))
+       (arguments (uiop:raw-command-line-arguments))
+       (named (remove-if-not (lambda (file)
+                               (member (pathname-name file) arguments :test #'string=))
+                             files)))
+  ;; BABYLON doesn't print the text of session-1992-print-rule yet: see defects.lisp.
+  (mapc #'record (or named (remove "session-1992-print-rule" files
+                                   :key #'pathname-name :test #'string=))))
 (uiop:quit 0)
