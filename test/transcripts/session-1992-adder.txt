@@ -1,0 +1,117 @@
+From a session with BABYLON 2.2 on a Unix workstation, recorded by dribble and
+kept in this repository's history. A constraint is satisfied through the menus.
+
+BABYLON> (load "samples/kbs/adder.lisp")
+=> T
+BABYLON> (send-kb :describe-kb)
+
+
+****** State of Knowledge Base ADDER ******
+
+- Number of PRIMITIVE CONSTRAINTS:    4
+- Number of CONSTRAINT NETS:          2
+=> ADDER
+BABYLON> (send-kb :apropos "SATISFY")
+=> (:SATISFY :EVAL-SATISFY)
+BABYLON> (send-kb :run)
+
+***********************************************************************
+*        0 no selection                                               *
+*  MENU:                                                              *
+*           KB Operations                                             *
+*        2  Start Current KB                                          *
+*        3  Reset Current KB                                          *
+*        4  Toggle System Trace                                       *
+*                                                                     *
+*        6  Describe Current KB                                       *
+*        7  Suspend                                                   *
+*        8  Exit                                                      *
+*        9  Constraint Operations                                     *
+*          ------------------------                                   *
+*        11  Submenu                                                  *
+*          ------------------------                                   *
+***********************************************************************
+  --->   {9}
+***********************************************************************
+*        0 no selection                                               *
+*  MENU:                                                              *
+*           KB Operations                                             *
+*        2  Start Current KB                                          *
+*        3  Reset Current KB                                          *
+*        4  Toggle System Trace                                       *
+*                                                                     *
+*        6  Describe Current KB                                       *
+*        7  Suspend                                                   *
+*        8  Exit                                                      *
+*        9  Constraint Operations                                     *
+*          ------------------------                                   *
+*        11  Submenu                                                  *
+*          ------------------------                                   *
+*        13 Define Constraint                                         *
+*        14 Display Constraint                                        *
+*        15 Satisfy Constraint Locally                                *
+*        16 Satisfy Constraint Globally                               *
+*        17 Trace Mode                                                *
+***********************************************************************
+  --->   {16}
+***********************************************************************
+*        0 no selection                                               *
+*  MENU:   choose type                                                *
+*        1 do nothing                                                 *
+*                                                                     *
+*        3 primitive                                                  *
+*        4 compound                                                   *
+***********************************************************************
+  --->   {3}
+***********************************************************************
+*        0 no selection                                               *
+*  MENU:   enter constraint name                                      *
+*        1 do nothing                                                 *
+*                                                                     *
+*        3 AMPEL                                                      *
+*        4 EQUAL                                                      *
+*        5 MULTIPLIER                                                 *
+*        6 ADDER                                                      *
+***********************************************************************
+  --->   {6}
+===> enter number of solutions (or NIL for all solutions) {nil}
+
+===> A {(1 2 3 4)}
+
+===> B {(9 10)}
+
+===> C {-}
+
+SATISFY  ADDER  :GLOBALLY    :WITH    A = (1 2 3 4)   B = (9 10)   C = UNCONSTRAINED
+-->  A = (1)   B = (9)   C = (10)
+-->  A = (1)   B = (10)   C = (11)
+-->  A = (2)   B = (9)   C = (11)
+-->  A = (2)   B = (10)   C = (12)
+-->  A = (3)   B = (9)   C = (12)
+-->  A = (3)   B = (10)   C = (13)
+-->  A = (4)   B = (9)   C = (13)
+-->  A = (4)   B = (10)   C = (14)
+
+***********************************************************************
+*        0 no selection                                               *
+*  MENU:                                                              *
+*           KB Operations                                             *
+*        2  Start Current KB                                          *
+*        3  Reset Current KB                                          *
+*        4  Toggle System Trace                                       *
+*                                                                     *
+*        6  Describe Current KB                                       *
+*        7  Suspend                                                   *
+*        8  Exit                                                      *
+*        9  Constraint Operations                                     *
+*          ------------------------                                   *
+*        11  Submenu                                                  *
+*          ------------------------                                   *
+*        13 Define Constraint                                         *
+*        14 Display Constraint                                        *
+*        15 Satisfy Constraint Locally                                *
+*        16 Satisfy Constraint Globally                               *
+*        17 Trace Mode                                                *
+***********************************************************************
+  --->   {8}
+=> :EXIT

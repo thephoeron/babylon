@@ -1,0 +1,18 @@
+samples/kbs/traffic.lisp: traffic lights that a net of restrictions holds
+together. A car comes up from the west and gets green.
+
+BABYLON> (load "samples/kbs/traffic.lisp")
+=> T
+BABYLON> (<- vw :put 'next-crossing '5th-ave-32nd-st)
+=> 5TH-AVE-32ND-ST
+BABYLON> (<- vw :put 'direction 'e)
+=> E
+BABYLON> (<- 5th-ave-32nd-st :get 'tl-st-e)
+=> RED
+BABYLON> (<- 5th-ave-32nd-st :set-green 'tl-st-e)
+
+   **************** PHASE CHANGE ****************
+=> T
+BABYLON> (mapcar #'(lambda (light) (<- 5th-ave-32nd-st :get light))
+                 '(tl-ave-n tl-ave-s tl-st-w tl-st-e))
+=> (RED RED GREEN GREEN)

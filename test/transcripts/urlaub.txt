@@ -1,0 +1,122 @@
+samples/kbs/urlaub.lisp: applications for leave at an institute, with rules,
+frames and Prolog. One is granted, one is refused, and one lacks a signature.
+
+BABYLON> (load "samples/kbs/urlaub.lisp")
+=> T
+BABYLON> (send-kb :start)
+
+doing :Eingangs-Kontrolle
+----- aktueller Antrag --------
+
+  Antragssteller   =  Franco di Primio
+  Urlaubsvertreter =  Peter Henne
+Ist der Antrag vom Institutsleiter unterzeichnet worden ? {ja}
+Wieviele Tage Urlaub sind von Franco di Primio beantragt ? {23}
+doing :Genehmigung
+Der Antrag von Franco di Primio fuer 23 Tage Urlaub ist genehmigt.
+Rest Urlaub = 7 Tage.
+doing :Ausgang
+Bearbeitung des Antrages abgeschlossen.
+=> T
+BABYLON> (send-kb :start)
+
+doing :Eingangs-Kontrolle
+----- aktueller Antrag --------
+
+  Antragssteller   =  Peter Henne
+  Urlaubsvertreter =  Franco di Primio
+Ist der Antrag vom Institutsleiter unterzeichnet worden ? {ja}
+Wieviele Tage Urlaub sind von Peter Henne beantragt ? {50}
+doing :Genehmigung
+doing :Ausgang
+Der Urlaub beantragt von Peter Henne mit Vertreter Franco di Primio ist NICHT-GENEHMIGT.
+Urlaubsvertreter selbst in Urlaub.
+beantragte Tage > Urlaubs-Konto.
+Der Antrag muss neu gestellt werden.
+=> T
+BABYLON> (send-kb :start)
+
+doing :Eingangs-Kontrolle
+----- aktueller Antrag --------
+
+  Antragssteller   =  Karl Wittur
+  Urlaubsvertreter =  Tom Gordon
+Ist der Antrag vom Institutsleiter unterzeichnet worden ? {nein}
+Der Urlaub beantragt von Karl Wittur mit Vertreter Tom Gordon ist NICHT-GENEHMIGT.
+Unterschrift des Institutsleiters fehlt.
+Der Antrag muss neu gestellt werden.
+=> KNOWLEDGE-BASE-STOPPED
+BABYLON> (send-kb :start)
+
+doing :Eingangs-Kontrolle
+Keine Antraege mehr zu bearbeiten.
+=> KNOWLEDGE-BASE-STOPPED
+BABYLON> (send-kb :describe-kb)
+
+
+****** State of Knowledge Base URLAUB ******
+
+- Number of FRAMES:                   6
+- Number of INSTANCES:                12
+- Number of RULE SETS:                3
+  - Number of RULES in rule set
+    :EINGANGS-KONTROLLE               4
+  - Number of RULES in rule set
+    :GENEHMIGUNG                      4
+  - Number of RULES in rule set
+    :AUSGANG                          2
+- Total number of RULES:              10
+- Number of CLAUSES:                  1
+=> URLAUB
+BABYLON> (send-kb :list-axioms)
+
+***********************************************************************
+*        0 no selection                                               *
+*  MENU:    List Which Predicate Of URLAUBCL ?                        *
+*        1 --- ALL ---                                                *
+*        2 IM-SELBEN-INSTITUT                                         *
+*        3 - SUSPEND MENU -                                           *
+*        4 -- EXIT MENUE --                                           *
+***********************************************************************
+  --->   {1}
+ ------- URLAUBCL -------
+
+((IM-SELBEN-INSTITUT _MITARBEITER1 _MITARBEITER2) <-
+     (INSTITUT _MITARBEITER1 _INST)
+     (INSTITUT _MITARBEITER2 _INST))
+
+***********************************************************************
+*        0 no selection                                               *
+*  MENU:    List Which Predicate Of URLAUBCL ?                        *
+*        1 --- ALL ---                                                *
+*        2 IM-SELBEN-INSTITUT                                         *
+*        3 - SUSPEND MENU -                                           *
+*        4 -- EXIT MENUE --                                           *
+***********************************************************************
+  --->   {2}
+ --- Clauses for predicate IM-SELBEN-INSTITUT of URLAUBCL ---
+
+((IM-SELBEN-INSTITUT _MITARBEITER1 _MITARBEITER2) <-
+     (INSTITUT _MITARBEITER1 _INST)
+     (INSTITUT _MITARBEITER2 _INST))
+
+***********************************************************************
+*        0 no selection                                               *
+*  MENU:    List Which Predicate Of URLAUBCL ?                        *
+*        1 --- ALL ---                                                *
+*        2 IM-SELBEN-INSTITUT                                         *
+*        3 - SUSPEND MENU -                                           *
+*        4 -- EXIT MENUE --                                           *
+***********************************************************************
+  --->   {3}
+===> [Type e to continue]  {e}
+***********************************************************************
+*        0 no selection                                               *
+*  MENU:    List Which Predicate Of URLAUBCL ?                        *
+*        1 --- ALL ---                                                *
+*        2 IM-SELBEN-INSTITUT                                         *
+*        3 - SUSPEND MENU -                                           *
+*        4 -- EXIT MENUE --                                           *
+***********************************************************************
+  --->   {4}
+=> T

@@ -1,0 +1,46 @@
+samples/kbs/reactor.lisp: rules that chain forward over frames. The answers are
+those of an accident with loss of coolant.
+
+BABYLON> (load "samples/kbs/reactor.lisp")
+=> T
+BABYLON> (send-kb :start-kb)
+
+   What's the value of TEMPERATURE of PRIMARY-COOLING-SYSTEM: {increasing}
+   What's the value of FLOW of FEEDWATER-PUMP1: {high}
+   What's the value of LEVEL of STEAM-GENERATOR1: {decreasing}
+   What's the value of PRESSURE of PRIMARY-COOLING-SYSTEM: {decreasing}
+   What's the value of STATUS of HPIS: {on}
+   What's the value of RADIATION of CONTAINMENT-VESSEL1: {high}
+   What's the value of PRESSURE of CONTAINMENT-VESSEL1: {high}
+
+following assertions are true:
+   (ACCIDENT1 TYPE = LOSS-OF-COOLANT)
+   (CONTAINMENT-VESSEL1 INTEGRITY = CHALLENGED)
+   (CONTAINMENT-VESSEL1 PRESSURE = HIGH)
+   (CONTAINMENT-VESSEL1 RADIATION = HIGH)
+   (PRIMARY-COOLING-SYSTEM INTEGRITY = CHALLENGED)
+   (HPIS STATUS = ON)
+   (PRIMARY-COOLING-SYSTEM PRESSURE = DECREASING)
+   (STEAM-GENERATOR1 INVENTORY = INADEQUATE)
+   (STEAM-GENERATOR1 LEVEL = DECREASING)
+   (SECONDARY-COOLING-SYSTEM HEAT-TRANSFER = INADEQUATE)
+   (PRIMARY-COOLING-SYSTEM TEMPERATURE = INCREASING)
+
+the type of accident is loss of coolant.
+=> NIL
+BABYLON> (send-kb :describe-kb)
+
+
+****** State of Knowledge Base REACTOR ******
+
+- Number of FRAMES:                   6
+- Number of INSTANCES:                7
+- Number of RULE SETS:                2
+  - Number of RULES in rule set
+    :CHECK                            9
+  - Number of RULES in rule set
+    :OUTPUT                           4
+- Total number of RULES:              13
+=> REACTOR
+BABYLON> (send-kb :instances)
+=> (PRIMARY-COOLING-SYSTEM SECONDARY-COOLING-SYSTEM HPIS STEAM-GENERATOR1 CONTAINMENT-VESSEL1 FEEDWATER-PUMP1 ACCIDENT1)
