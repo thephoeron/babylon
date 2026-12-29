@@ -102,7 +102,7 @@ printed before; or :NONE when nothing stops them."
     ("(cc-load \"unknown^file\")" . "unknown logical pathname unknown^"))
   "Forms with a mistake, each with words of the error that has to stop it.")
 
-(deftest mistakes
+(deftest mistakes-in-definitions
     (:suite mistakes
      :claim "each mistake in a definition or a message stops with an error that tells what is wrong")
   (loop for (text . words) in *mistakes*

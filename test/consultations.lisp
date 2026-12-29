@@ -12,7 +12,7 @@
 
 (deftest reactor
     (:suite consultations
-     :claim "forward chaining over frames finds the loss of coolant")
+     :claim "backward chaining over frames finds the loss of coolant, and forward chaining tells it")
   (expect-equal '() (differences "reactor")))
 
 (deftest leave-requests

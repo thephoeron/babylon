@@ -1,4 +1,4 @@
-samples/kbs/reactor.lisp: rules that chain forward over frames. The answers are
+samples/kbs/reactor.lisp: rules over frames, chained backward and then forward. The answers are
 those of an accident with loss of coolant.
 
 BABYLON> (load "samples/kbs/reactor.lisp")

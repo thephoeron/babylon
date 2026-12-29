@@ -4,8 +4,8 @@
 # the run passes: the others have continue-on-error, so that a failure there shows
 # on that job and doesn't fail the run.
 #
-# BABYLON needs FMCS, which Quicklisp doesn't have. It comes from the main branch of
-# its repository, so a change there that breaks BABYLON shows here.
+# BABYLON needs a newer FMCS than the 2.4.0 in Quicklisp. It comes from the main branch
+# of its repository, so a change there that breaks BABYLON shows here.
 #
 # It runs when Lisp source, a system definition, a transcript or the CI itself changes,
 # on a push to main and on a pull request, and whenever it is started by hand.
