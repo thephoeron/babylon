@@ -1,0 +1,1061 @@
+The Prolog processor's traces, menus and explanations.
+
+BABYLON> (def-kb-configuration toolc
+           (:procs normal-prolog-mixin normal-rule-mixin normal-frame-mixin lisp-mixin free-text-mixin)
+           (:interface normal-interface-mixin))
+=> TOOLC
+BABYLON> (def-kb-instance tool-kb toolc)
+=> TOOL-KB
+BABYLON> (defclauses family
+           ((father henry peter))
+           ((father peter paul))
+           ((grandfather _x _z) <- (father _x _y) (father _y _z))
+           ((only _x) <- (father _x _y) (cut) (fail)))
+=> FAMILY
+BABYLON> (defaxiom-set colours ((colour red)) ((colour green)) ((warm red)))
+=> COLOURS
+BABYLON> (defaxiom-set shapes ((shape round)))
+=> SHAPES
+BABYLON> (send-kb :show-status)
+
+Axioms: FAMILY
+If Prolog Trace toggled:
+NORMAL Trace for predicates:
+=> NIL
+BABYLON> (send-kb :toggle-prolog-trace)
+=> (%TOP)
+BABYLON> (send-kb :trace-preds 'all)
+=> ALL
+BABYLON> (send-kb :show-trace-status)
+
+NORMAL Trace for predicates:  ALL
+=> NIL
+BABYLON> (send-kb :prolog-mult-prove '(grandfather _x paul))
+
+. . . . . first proof of (GRANDFATHER |_0| PAUL) . . . . .
+=> try: (GRANDFATHER |_0| PAUL)
+   => try: (FATHER |_1| |_3|)
+   <= succ: (FATHER HENRY PETER)
+   => try: (FATHER PETER PAUL)
+   <= succ: (FATHER PETER PAUL)
+<= succ: (GRANDFATHER HENRY PAUL)
+. . . . . next proof of (GRANDFATHER |_0| PAUL) . . . . .
+=> retry: (GRANDFATHER |_0| PAUL)
+   => retry: (FATHER PETER PAUL)
+   <= fail: FATHER
+   => retry: (FATHER |_1| |_3|)
+   <= succ: (FATHER PETER PAUL)
+   => try: (FATHER PAUL PAUL)
+   <= fail: FATHER
+   => retry: (FATHER |_1| |_3|)
+   <= fail: FATHER
+<= fail: GRANDFATHER
+=> (((_X . HENRY)))
+BABYLON> (send-kb :prolog-mult-prove '(only henry))
+
+. . . . . first proof of (ONLY HENRY) . . . . .
+=> try: (ONLY HENRY)
+   => try: (FATHER HENRY |_1|)
+   <= succ: (FATHER HENRY PETER)
+..........cut............
+   - - - - - forced fail - - - - - -
+<= cut-fail: ONLY
+=> NIL
+BABYLON> (send-kb :prolog-mult-prove '((father henry _x) (cut) (fail)))
+
+. . . . . first proof of ((FATHER HENRY |_0|) (CUT) (FAIL)) . . . . .
+=> try: (FATHER HENRY |_0|)
+<= succ: (FATHER HENRY PETER)
+.......top level cut ........
+- - - - - forced fail - - - - - -
+- - - - top level cut-fail - - -
+=> NIL
+BABYLON> (send-kb :prolog-mult-prove '((= _x a) (/= _x b) (== _x a) (/== _x b) (atom _x) (atomic _x)))
+
+. . . . . first proof of ((= |_0| A) (/= |_0| B) (== |_0| A) (/== |_0| B) (ATOM |_0|) (ATOMIC |_0|)) . . . . .
++ + succeeded = : |_0| and A unifiable
++ + succeeded = : A and B not unifiable
++ + succeeded lisp-call: (== A A)
++ + succeeded lisp-call: (/== A B)
++ + succeeded type-check: A is of type ATOM
++ + succeeded type-check: A is of type ATOMIC
+. . . . . next proof of ((= |_0| A) (/= |_0| B) (== |_0| A) (/== |_0| B) (ATOM |_0|) (ATOMIC |_0|)) . . . . .
+=> (((_X . A)))
+BABYLON> (send-kb :prolog-mult-prove '((= a b)))
+
+. . . . . first proof of ((= A B)) . . . . .
+- - failed = : A and B not unifiable
+=> NIL
+BABYLON> (send-kb :prolog-mult-prove '((/= a a)))
+
+. . . . . first proof of ((/= A A)) . . . . .
+- - failed = : A and A unifiable
+=> NIL
+BABYLON> (send-kb :prolog-mult-prove '((=.= 1 1) (=/= 1 2) (< 1 2) (> 2 1) (>= 2 2) (=< 1 2) (is _x (+ 1 1)) (integer _x)))
+
+. . . . . first proof of ((=.= 1 1) (=/= 1 2) (< 1 2) (> 2 1) (>= 2 2) (=< 1 2) (IS |_0| (+ 1 1)) (INTEGER |_0|)) . . . . .
++ + succeeded lisp-call: (=.= 1 1)
++ + succeeded lisp-call: (=/= 1 2)
++ + succeeded lisp-call: (< 1 2)
++ + succeeded lisp-call: (> 2 1)
++ + succeeded lisp-call: (>= 2 2)
++ + succeeded lisp-call: (=< 1 2)
++ + succeeded is: |_0| == (+ 1 1) = 2
++ + succeeded type-check: 2 is of type INTEGER
+. . . . . next proof of ((=.= 1 1) (=/= 1 2) (< 1 2) (> 2 1) (>= 2 2) (=< 1 2) (IS |_0| (+ 1 1)) (INTEGER |_0|)) . . . . .
+=> (((_X . 2)))
+BABYLON> (send-kb :prolog-mult-prove '((< 2 1)))
+
+. . . . . first proof of ((< 2 1)) . . . . .
+- - failed lisp-call: (< 2 1)
+=> NIL
+BABYLON> (send-kb :prolog-mult-prove '((var _x) (lisp (numberp 1)) (write text) (format "~%~A" "text") (true)))
+
+. . . . . first proof of ((VAR |_0|) (LISP (NUMBERP 1)) (WRITE TEXT) (FORMAT "~%~A" "text") (TRUE)) . . . . .
++ + succeeded type-check: |_0| is of type VAR
++ + succeeded lisp-call: (LISP (NUMBERP 1))
+TEXT
++ + written: TEXT
+text
++ + written using format "~%~A" : "text"
+. . . . . next proof of ((VAR |_0|) (LISP (NUMBERP 1)) (WRITE TEXT) (FORMAT "~%~A" "text") (TRUE)) . . . . .
+=> (((_X . _X)))
+BABYLON> (send-kb :prolog-mult-prove '((lisp (numberp "a"))))
+
+. . . . . first proof of ((LISP (NUMBERP "a"))) . . . . .
+- - failed lisp-call: (LISP (NUMBERP "a"))
+=> NIL
+BABYLON> (send-kb :prolog-prove '((repeat) (true)))
+
+. . . . . first proof of ((REPEAT) (TRUE)) . . . . .
+- - - - 0 repetition - - - - - -
+=> YES
+BABYLON> (send-kb :prolog-mult-prove '((and (father henry _x) (father _x _y)) (or (= _x _y) (= _y paul))))
+
+. . . . . first proof of ((AND (FATHER HENRY |_0|) (FATHER |_0| |_1|)) (OR (= |_0| |_1|) (= |_1| PAUL))) . . . . .
+=> try: (AND (FATHER HENRY |_0|) (FATHER |_0| |_1|))
+   => try: (FATHER HENRY |_0|)
+   <= succ: (FATHER HENRY PETER)
+   => try: (FATHER PETER |_1|)
+   <= succ: (FATHER PETER PAUL)
+<= succ: (AND (FATHER HENRY PETER) (FATHER PETER PAUL))
+=> try: (OR (= PETER PAUL) (= PAUL PAUL))
+   - - failed = : PETER and PAUL not unifiable
+   + + succeeded = : PAUL and PAUL unifiable
+<= succ: (OR (= PETER PAUL) (= PAUL PAUL))
+. . . . . next proof of ((AND (FATHER HENRY |_0|) (FATHER |_0| |_1|)) (OR (= |_0| |_1|) (= |_1| PAUL))) . . . . .
+=> retry: (OR (= PETER PAUL) (= PAUL PAUL))
+<= fail: OR
+=> retry: (AND (FATHER HENRY |_0|) (FATHER |_0| |_1|))
+   => retry: (FATHER PETER |_1|)
+   <= fail: FATHER
+   => retry: (FATHER HENRY |_0|)
+   <= fail: FATHER
+<= fail: AND
+=> (((_X . PETER) (_Y . PAUL)))
+BABYLON> (send-kb :prolog-mult-prove '((not (father paul _x)) (once (father _y _z)) (cond (father _y _z) (true))))
+
+. . . . . first proof of ((NOT (FATHER PAUL |_0|)) (ONCE (FATHER |_1| |_2|)) (COND (FATHER |_1| |_2|) (TRUE))) . . . . .
+=> try: (NOT (FATHER PAUL |_0|))
+   => try: (FATHER PAUL |_0|)
+   <= fail: FATHER
+<= succ: (NOT (FATHER PAUL |_0|))
+=> try: (ONCE (FATHER |_1| |_2|))
+   => try: (FATHER |_1| |_2|)
+   <= succ: (FATHER HENRY PETER)
+<= succ: (ONCE (FATHER HENRY PETER))
+=> try: (COND (FATHER HENRY PETER) (TRUE))
+   => try: (FATHER HENRY PETER)
+   <= succ: (FATHER HENRY PETER)
+..........cut............
+<= succ: (COND (FATHER HENRY PETER) (TRUE))
+. . . . . next proof of ((NOT (FATHER PAUL |_0|)) (ONCE (FATHER |_1| |_2|)) (COND (FATHER |_1| |_2|) (TRUE))) . . . . .
+=> retry: (COND (FATHER HENRY PETER) (TRUE))
+<= cut-fail: COND
+=> (((_X . _X) (_Y . HENRY) (_Z . PETER)))
+BABYLON> (send-kb :prolog-mult-prove '((call (father henry _x)) (callpred father _x _y) (bagof _z (father _z _any) _all)))
+
+. . . . . first proof of ((CALL (FATHER HENRY |_0|)) (CALLPRED FATHER |_0| |_1|) (BAGOF |_2| (FATHER |_2| |_3|) |_4|)) . . . . .
+=> try: (FATHER HENRY |_0|)
+<= succ: (FATHER HENRY PETER)
+=> try: (FATHER PETER |_1|)
+<= succ: (FATHER PETER PAUL)
+=> try: (BAGOF |_2| (FATHER |_2| |_3|) |_4|)
+   => try: (FATHER |_2| |_3|)
+   <= succ: (FATHER HENRY PETER)
+   => retry: (FATHER |_2| |_3|)
+   <= succ: (FATHER PETER PAUL)
+   => retry: (FATHER |_2| |_3|)
+   <= fail: FATHER
+<= succ: (BAGOF |_2| (FATHER |_2| |_3|) (HENRY PETER))
+. . . . . next proof of ((CALL (FATHER HENRY |_0|)) (CALLPRED FATHER |_0| |_1|) (BAGOF |_2| (FATHER |_2| |_3|) |_4|)) . . . . .
+=> retry: (FATHER PETER |_1|)
+<= fail: FATHER
+=> retry: (FATHER HENRY |_0|)
+<= fail: FATHER
+=> (((_X . PETER) (_Y . PAUL) (_Z . _Z) (_ANY . _ANY) (_ALL HENRY PETER)))
+BABYLON> (send-kb :prolog-mult-prove '((asserta (likes a b)) (assertz (likes a c)) (clause (likes a _x))))
+
+. . . . . first proof of ((ASSERTA (LIKES A B)) (ASSERTZ (LIKES A C)) (CLAUSE (LIKES A |_0|))) . . . . .
++ + added to FAMILY: ((LIKES A B))
++ + added to FAMILY: ((LIKES A C))
+=> try: (CLAUSE (LIKES A |_0|))
+<= succ: (CLAUSE (LIKES A B))
+. . . . . next proof of ((ASSERTA (LIKES A B)) (ASSERTZ (LIKES A C)) (CLAUSE (LIKES A |_0|))) . . . . .
+=> retry: (CLAUSE (LIKES A |_0|))
+<= succ: (CLAUSE (LIKES A C))
+. . . . . next proof of ((ASSERTA (LIKES A B)) (ASSERTZ (LIKES A C)) (CLAUSE (LIKES A |_0|))) . . . . .
+=> retry: (CLAUSE (LIKES A |_0|))
+<= fail: CLAUSE
+=> (((_X . B)) ((_X . C)))
+BABYLON> (send-kb :prolog-mult-prove '(retract (likes a b)))
+
+. . . . . first proof of (RETRACT (LIKES A B)) . . . . .
+=> try: (RETRACT (LIKES A B))
+<= succ: (RETRACT (LIKES A B))
+. . . . . next proof of (RETRACT (LIKES A B)) . . . . .
+=> retry: (RETRACT (LIKES A B))
+<= fail: RETRACT
+=> T
+BABYLON> (send-kb :prolog-mult-prove '((assume (likes a d)) (likes a _x) (fail)))
+
+. . . . . first proof of ((ASSUME (LIKES A D)) (LIKES A |_0|) (FAIL)) . . . . .
++ + added to FAMILY: ((LIKES A D))
+=> try: (LIKES A |_0|)
+<= succ: (LIKES A C)
+- - - - - forced fail - - - - - -
+=> retry: (LIKES A |_0|)
+<= succ: (LIKES A D)
+- - - - - forced fail - - - - - -
+=> retry: (LIKES A |_0|)
+<= fail: LIKES
++ + removed from FAMILY: ((LIKES A D))
+=> NIL
+BABYLON> (send-kb :prolog-mult-prove '(abolish likes))
+
+. . . . . first proof of (ABOLISH LIKES) . . . . .
++ + predicate LIKES removed from FAMILY
+. . . . . next proof of (ABOLISH LIKES) . . . . .
+=> T
+BABYLON> (send-kb :set-prolog-trace-mode 'full)
+=> FULL
+BABYLON> (send-kb :prolog-mult-prove '(father _x paul))
+
+. . . . . first proof of (FATHER |_0| PAUL) . . . . .
+=> try: (FATHER |_0| PAUL)
+   using: ((FATHER HENRY PETER))
+   using: ((FATHER PETER PAUL))
+<= succ: (FATHER PETER PAUL)
+. . . . . next proof of (FATHER |_0| PAUL) . . . . .
+=> retry: (FATHER |_0| PAUL)
+<= fail: FATHER
+=> (((_X . PETER)))
+BABYLON> (send-kb :prolog-mult-prove '(clause (father _x paul)))
+
+. . . . . first proof of (CLAUSE (FATHER |_0| PAUL)) . . . . .
+=> try: (CLAUSE (FATHER |_0| PAUL))
+   using: ((FATHER HENRY PETER))
+   using: ((FATHER PETER PAUL))
+<= succ: (CLAUSE (FATHER PETER PAUL))
+. . . . . next proof of (CLAUSE (FATHER |_0| PAUL)) . . . . .
+=> retry: (CLAUSE (FATHER |_0| PAUL))
+<= fail: CLAUSE
+=> (((_X . PETER)))
+BABYLON> (send-kb :set-prolog-trace-options)
+
+***********************************************************************
+*        0 no selection                                               *
+*  MENU:   Select Prolog Trace Options                                *
+*        1 - Exit -                                                   *
+*        2 Full Mode                                                  *
+*        3 Normal Mode                                                *
+*                                                                     *
+*        5 Trace All                                                  *
+*        6 Select Predicates                                          *
+*        7 Modify Selection                                           *
+*                                                                     *
+*        9 Show Status                                                *
+***********************************************************************
+  --->   {0}
+***********************************************************************
+*        0 no selection                                               *
+*  MENU:   Select Prolog Trace Options                                *
+*        1 - Exit -                                                   *
+*        2 Full Mode                                                  *
+*        3 Normal Mode                                                *
+*                                                                     *
+*        5 Trace All                                                  *
+*        6 Select Predicates                                          *
+*        7 Modify Selection                                           *
+*                                                                     *
+*        9 Show Status                                                *
+***********************************************************************
+  --->   {2}
+***********************************************************************
+*        0 no selection                                               *
+*  MENU:   Select Prolog Trace Options                                *
+*        1 - Exit -                                                   *
+*        2 Full Mode                                                  *
+*        3 Normal Mode                                                *
+*                                                                     *
+*        5 Trace All                                                  *
+*        6 Select Predicates                                          *
+*        7 Modify Selection                                           *
+*                                                                     *
+*        9 Show Status                                                *
+***********************************************************************
+  --->   {3}
+***********************************************************************
+*        0 no selection                                               *
+*  MENU:   Select Prolog Trace Options                                *
+*        1 - Exit -                                                   *
+*        2 Full Mode                                                  *
+*        3 Normal Mode                                                *
+*                                                                     *
+*        5 Trace All                                                  *
+*        6 Select Predicates                                          *
+*        7 Modify Selection                                           *
+*                                                                     *
+*        9 Show Status                                                *
+***********************************************************************
+  --->   {5}
+***********************************************************************
+*        0 no selection                                               *
+*  MENU:   Select Prolog Trace Options                                *
+*        1 - Exit -                                                   *
+*        2 Full Mode                                                  *
+*        3 Normal Mode                                                *
+*                                                                     *
+*        5 Trace All                                                  *
+*        6 Select Predicates                                          *
+*        7 Modify Selection                                           *
+*                                                                     *
+*        9 Show Status                                                *
+***********************************************************************
+  --->   {9}
+NORMAL Trace for predicates:  ALL
+***********************************************************************
+*        0 no selection                                               *
+*  MENU:   Select Prolog Trace Options                                *
+*        1 - Exit -                                                   *
+*        2 Full Mode                                                  *
+*        3 Normal Mode                                                *
+*                                                                     *
+*        5 Trace All                                                  *
+*        6 Select Predicates                                          *
+*        7 Modify Selection                                           *
+*                                                                     *
+*        9 Show Status                                                *
+***********************************************************************
+  --->   {6}
+***********************************************************************
+*        0 no selection                                               *
+*  MENU:   Trace predicates from axiom set FAMILY                     *
+*        1 Trace all                                                  *
+*        2 Trace none                                                 *
+*        3 Toggle trace                                               *
+*        4 Exit                                                       *
+***********************************************************************
+  --->   {1}
+***********************************************************************
+*        0 no selection                                               *
+*  MENU:   Select Prolog Trace Options                                *
+*        1 - Exit -                                                   *
+*        2 Full Mode                                                  *
+*        3 Normal Mode                                                *
+*                                                                     *
+*        5 Trace All                                                  *
+*        6 Select Predicates                                          *
+*        7 Modify Selection                                           *
+*                                                                     *
+*        9 Show Status                                                *
+***********************************************************************
+  --->   {7}
+***********************************************************************
+*        0 no selection                                               *
+*  MENU:   Trace predicates from axiom set FAMILY                     *
+*        1 Trace all                                                  *
+*        2 Trace none                                                 *
+*        3 Toggle trace                                               *
+*        4 Exit                                                       *
+***********************************************************************
+  --->   {2}
+***********************************************************************
+*        0 no selection                                               *
+*  MENU:   Select Prolog Trace Options                                *
+*        1 - Exit -                                                   *
+*        2 Full Mode                                                  *
+*        3 Normal Mode                                                *
+*                                                                     *
+*        5 Trace All                                                  *
+*        6 Select Predicates                                          *
+*        7 Modify Selection                                           *
+*                                                                     *
+*        9 Show Status                                                *
+***********************************************************************
+  --->   {6}
+***********************************************************************
+*        0 no selection                                               *
+*  MENU:   Trace predicates from axiom set FAMILY                     *
+*        1 Trace all                                                  *
+*        2 Trace none                                                 *
+*        3 Toggle trace                                               *
+*        4 Exit                                                       *
+***********************************************************************
+  --->   {3}
+***********************************************************************
+* MENU:    toggle tracing for predicates from FAMILY                  *
+*          Predicates marked by # will occur in trace                 *
+*        1   FATHER                                                   *
+*        2   GRANDFATHER                                              *
+*        3   ONLY                                                     *
+***********************************************************************
+  ---> {1 2}
+***********************************************************************
+*        0 no selection                                               *
+*  MENU:   Select Prolog Trace Options                                *
+*        1 - Exit -                                                   *
+*        2 Full Mode                                                  *
+*        3 Normal Mode                                                *
+*                                                                     *
+*        5 Trace All                                                  *
+*        6 Select Predicates                                          *
+*        7 Modify Selection                                           *
+*                                                                     *
+*        9 Show Status                                                *
+***********************************************************************
+  --->   {7}
+***********************************************************************
+*        0 no selection                                               *
+*  MENU:   Trace predicates from axiom set FAMILY                     *
+*        1 Trace all                                                  *
+*        2 Trace none                                                 *
+*        3 Toggle trace                                               *
+*        4 Exit                                                       *
+***********************************************************************
+  --->   {3}
+***********************************************************************
+* MENU:    toggle tracing for predicates from FAMILY                  *
+*          Predicates marked by # will occur in trace                 *
+*        1 # FATHER                                                   *
+*        2 # GRANDFATHER                                              *
+*        3   ONLY                                                     *
+***********************************************************************
+  ---> {1 3}
+***********************************************************************
+*        0 no selection                                               *
+*  MENU:   Select Prolog Trace Options                                *
+*        1 - Exit -                                                   *
+*        2 Full Mode                                                  *
+*        3 Normal Mode                                                *
+*                                                                     *
+*        5 Trace All                                                  *
+*        6 Select Predicates                                          *
+*        7 Modify Selection                                           *
+*                                                                     *
+*        9 Show Status                                                *
+***********************************************************************
+  --->   {7}
+***********************************************************************
+*        0 no selection                                               *
+*  MENU:   Trace predicates from axiom set FAMILY                     *
+*        1 Trace all                                                  *
+*        2 Trace none                                                 *
+*        3 Toggle trace                                               *
+*        4 Exit                                                       *
+***********************************************************************
+  --->   {4}
+***********************************************************************
+*        0 no selection                                               *
+*  MENU:   Select Prolog Trace Options                                *
+*        1 - Exit -                                                   *
+*        2 Full Mode                                                  *
+*        3 Normal Mode                                                *
+*                                                                     *
+*        5 Trace All                                                  *
+*        6 Select Predicates                                          *
+*        7 Modify Selection                                           *
+*                                                                     *
+*        9 Show Status                                                *
+***********************************************************************
+  --->   {9}
+NORMAL Trace for predicates:  GRANDFATHER   ONLY
+***********************************************************************
+*        0 no selection                                               *
+*  MENU:   Select Prolog Trace Options                                *
+*        1 - Exit -                                                   *
+*        2 Full Mode                                                  *
+*        3 Normal Mode                                                *
+*                                                                     *
+*        5 Trace All                                                  *
+*        6 Select Predicates                                          *
+*        7 Modify Selection                                           *
+*                                                                     *
+*        9 Show Status                                                *
+***********************************************************************
+  --->   {1}
+=> NIL
+BABYLON> (send-kb :add-axiom-set 'colours 'last)
+=> COLOURS
+BABYLON> (send-kb :add-axiom-set 'shapes 'before 'colours)
+=> SHAPES
+BABYLON> (send-kb :show-axioms)
+
+Axioms: FAMILY   SHAPES   COLOURS
+=> NIL
+BABYLON> (send-kb :select-for-trace)
+
+***********************************************************************
+*        0 no selection                                               *
+*  MENU:    Select Axiom Set                                          *
+*        1 FAMILY                                                     *
+*        2 SHAPES                                                     *
+*        3 COLOURS                                                    *
+*        4 -- EXIT MENUE --                                           *
+***********************************************************************
+  --->   {0}
+***********************************************************************
+*        0 no selection                                               *
+*  MENU:    Select Axiom Set                                          *
+*        1 FAMILY                                                     *
+*        2 SHAPES                                                     *
+*        3 COLOURS                                                    *
+*        4 -- EXIT MENUE --                                           *
+***********************************************************************
+  --->   {1}
+***********************************************************************
+*        0 no selection                                               *
+*  MENU:   Trace predicates from axiom set FAMILY                     *
+*        1 Trace all                                                  *
+*        2 Trace none                                                 *
+*        3 Toggle trace                                               *
+*        4 Exit                                                       *
+***********************************************************************
+  --->   {1}
+***********************************************************************
+*        0 no selection                                               *
+*  MENU:    Select Axiom Set                                          *
+*        1 FAMILY                                                     *
+*        2 SHAPES                                                     *
+*        3 COLOURS                                                    *
+*        4 -- EXIT MENUE --                                           *
+***********************************************************************
+  --->   {3}
+***********************************************************************
+*        0 no selection                                               *
+*  MENU:   Trace predicates from axiom set COLOURS                    *
+*        1 Trace all                                                  *
+*        2 Trace none                                                 *
+*        3 Toggle trace                                               *
+*        4 Exit                                                       *
+***********************************************************************
+  --->   {3}
+***********************************************************************
+* MENU:    toggle tracing for predicates from COLOURS                 *
+*          Predicates marked by # will occur in trace                 *
+*        1   COLOUR                                                   *
+*        2   WARM                                                     *
+***********************************************************************
+  ---> {1}
+***********************************************************************
+*        0 no selection                                               *
+*  MENU:    Select Axiom Set                                          *
+*        1 FAMILY                                                     *
+*        2 SHAPES                                                     *
+*        3 COLOURS                                                    *
+*        4 -- EXIT MENUE --                                           *
+***********************************************************************
+  --->   {2}
+***********************************************************************
+*        0 no selection                                               *
+*  MENU:   Trace predicates from axiom set SHAPES                     *
+*        1 Trace all                                                  *
+*        2 Trace none                                                 *
+*        3 Toggle trace                                               *
+*        4 Exit                                                       *
+***********************************************************************
+  --->   {2}
+***********************************************************************
+*        0 no selection                                               *
+*  MENU:    Select Axiom Set                                          *
+*        1 FAMILY                                                     *
+*        2 SHAPES                                                     *
+*        3 COLOURS                                                    *
+*        4 -- EXIT MENUE --                                           *
+***********************************************************************
+  --->   {4}
+=> (%TOP FATHER GRANDFATHER ONLY COLOUR)
+BABYLON> (send-kb :trace-preds 'all)
+=> ALL
+BABYLON> (send-kb :select-for-trace)
+
+***********************************************************************
+*        0 no selection                                               *
+*  MENU:    Select Axiom Set                                          *
+*        1 FAMILY                                                     *
+*        2 SHAPES                                                     *
+*        3 COLOURS                                                    *
+*        4 -- EXIT MENUE --                                           *
+***********************************************************************
+  --->   {2}
+***********************************************************************
+*        0 no selection                                               *
+*  MENU:   Trace predicates from axiom set SHAPES                     *
+*        1 Trace all                                                  *
+*        2 Trace none                                                 *
+*        3 Toggle trace                                               *
+*        4 Exit                                                       *
+***********************************************************************
+  --->   {2}
+***********************************************************************
+*        0 no selection                                               *
+*  MENU:    Select Axiom Set                                          *
+*        1 FAMILY                                                     *
+*        2 SHAPES                                                     *
+*        3 COLOURS                                                    *
+*        4 -- EXIT MENUE --                                           *
+***********************************************************************
+  --->   {1}
+***********************************************************************
+*        0 no selection                                               *
+*  MENU:   Trace predicates from axiom set FAMILY                     *
+*        1 Trace all                                                  *
+*        2 Trace none                                                 *
+*        3 Toggle trace                                               *
+*        4 Exit                                                       *
+***********************************************************************
+  --->   {4}
+***********************************************************************
+*        0 no selection                                               *
+*  MENU:    Select Axiom Set                                          *
+*        1 FAMILY                                                     *
+*        2 SHAPES                                                     *
+*        3 COLOURS                                                    *
+*        4 -- EXIT MENUE --                                           *
+***********************************************************************
+  --->   {4}
+=> (%TOP FATHER GRANDFATHER ONLY COLOUR WARM)
+BABYLON> (send-kb :show-trace-status)
+
+NORMAL Trace for predicates:  FATHER   GRANDFATHER   ONLY   COLOUR   WARM
+=> NIL
+BABYLON> (send-kb :toggle-prolog-trace)
+=> NIL
+BABYLON> (send-kb :remove-axiom-set 'shapes)
+=> (FAMILY COLOURS)
+BABYLON> (send-kb :reset-axiom-sets 'colours 'unknown-set)
+
+Unknown axiom set: UNKNOWN-SET
+=> (COLOURS UNKNOWN-SET)
+BABYLON> (send-kb :select-load-axioms)
+
+***********************************************************************
+* MENU:    Select Several Items                                       *
+*        1  Current = (FAMILY COLOURS)                                *
+*        2  SHAPES                                                    *
+*        3  COLOURS                                                   *
+***********************************************************************
+  ---> {1 2}
+=> (FAMILY COLOURS SHAPES)
+BABYLON> (send-kb :show-axioms)
+
+Axioms: FAMILY   COLOURS   SHAPES
+=> NIL
+BABYLON> (send-kb :select-load-axioms)
+
+***********************************************************************
+* MENU:    Select Several Items                                       *
+*        1  Current = (FAMILY COLOURS SHAPES)                         *
+*        2  SHAPES                                                    *
+*        3  COLOURS                                                   *
+***********************************************************************
+  ---> {3}
+=> (FAMILY COLOURS)
+BABYLON> (send-kb :show-axioms)
+
+Axioms: FAMILY   COLOURS
+=> NIL
+BABYLON> (send-kb :select-format)
+
+***********************************************************************
+*        0 no selection                                               *
+*  MENU:    Choose Display Format Of Result:                          *
+*        1 Goals With Substitutions                                   *
+*        2 All Variables                                              *
+*        3 All Bound Variables                                        *
+*        4 No Output                                                  *
+***********************************************************************
+  --->   {3}
+=> BOUND
+BABYLON> (send-kb :prove-display '((father henry _x) (var _y)))
+
+_X = PETER
+=> SUCC
+BABYLON> (send-kb :select-format)
+
+***********************************************************************
+*        0 no selection                                               *
+*  MENU:    Choose Display Format Of Result:                          *
+*        1 Goals With Substitutions                                   *
+*        2 All Variables                                              *
+*        3 All Bound Variables                                        *
+*        4 No Output                                                  *
+***********************************************************************
+  --->   {0}
+=> NIL
+BABYLON> (send-kb :prove-display)
+
+Goals = {?}help
+Format: <goal> or (<goal1> ... <goalN>)
+        with goal = (<pred> <arg1> ... <argN>) or <variable>
+
+Goals = {(father henry _x)}
+_X = PETER
+=> SUCC
+BABYLON> (send-kb :prove-display)
+
+Goals = {end}end
+=> NIL
+BABYLON> (send-kb :prove-display '*)
+
+NO
+=> FAIL
+BABYLON> (send-kb :prove-display '*)
+
+NO
+=> FAIL
+BABYLON> (send-kb :list-axioms)
+
+***********************************************************************
+*        0 no selection                                               *
+*  MENU:    Select Axiom Set                                          *
+*        1 SHAPES                                                     *
+*        2 COLOURS                                                    *
+*        3 FAMILY                                                     *
+*        4 -- EXIT MENUE --                                           *
+***********************************************************************
+  --->   {1}
+***********************************************************************
+*        0 no selection                                               *
+*  MENU:    List Which Predicate Of SHAPES ?                          *
+*        1 --- ALL ---                                                *
+*        2 SHAPE                                                      *
+*        3 - SUSPEND MENU -                                           *
+*        4 -- EXIT MENUE --                                           *
+***********************************************************************
+  --->   {0}
+***********************************************************************
+*        0 no selection                                               *
+*  MENU:    List Which Predicate Of SHAPES ?                          *
+*        1 --- ALL ---                                                *
+*        2 SHAPE                                                      *
+*        3 - SUSPEND MENU -                                           *
+*        4 -- EXIT MENUE --                                           *
+***********************************************************************
+  --->   {1}
+ ------- SHAPES -------
+
+((SHAPE ROUND))
+
+***********************************************************************
+*        0 no selection                                               *
+*  MENU:    List Which Predicate Of SHAPES ?                          *
+*        1 --- ALL ---                                                *
+*        2 SHAPE                                                      *
+*        3 - SUSPEND MENU -                                           *
+*        4 -- EXIT MENUE --                                           *
+***********************************************************************
+  --->   {e}
+***********************************************************************
+*        0 no selection                                               *
+*  MENU:    List Which Predicate Of SHAPES ?                          *
+*        1 --- ALL ---                                                *
+*        2 SHAPE                                                      *
+*        3 - SUSPEND MENU -                                           *
+*        4 -- EXIT MENUE --                                           *
+***********************************************************************
+  --->   {2}
+ --- Clauses for predicate SHAPE of SHAPES ---
+
+((SHAPE ROUND))
+
+***********************************************************************
+*        0 no selection                                               *
+*  MENU:    List Which Predicate Of SHAPES ?                          *
+*        1 --- ALL ---                                                *
+*        2 SHAPE                                                      *
+*        3 - SUSPEND MENU -                                           *
+*        4 -- EXIT MENUE --                                           *
+***********************************************************************
+  --->   {4}
+=> T
+BABYLON> (send-prolog :inspect-axioms)
+
+***********************************************************************
+*        0 no selection                                               *
+*  MENU:    List Which Axioms ?                                       *
+*        1 SHAPES                                                     *
+*        2 COLOURS                                                    *
+*        3 FAMILY                                                     *
+*        4 -- EXIT INSPECT --                                         *
+***********************************************************************
+  --->   {0}
+***********************************************************************
+*        0 no selection                                               *
+*  MENU:    List Which Axioms ?                                       *
+*        1 SHAPES                                                     *
+*        2 COLOURS                                                    *
+*        3 FAMILY                                                     *
+*        4 -- EXIT INSPECT --                                         *
+***********************************************************************
+  --->   {3}
+***********************************************************************
+*        0 no selection                                               *
+*  MENU:    List Which Predicate Of FAMILY ?                          *
+*        1 FATHER                                                     *
+*        2 GRANDFATHER                                                *
+*        3 ONLY                                                       *
+*        4 -- EXIT MENUE --                                           *
+*        5 -- EXIT INSPECT --                                         *
+***********************************************************************
+  --->   {0}
+***********************************************************************
+*        0 no selection                                               *
+*  MENU:    List Which Predicate Of FAMILY ?                          *
+*        1 FATHER                                                     *
+*        2 GRANDFATHER                                                *
+*        3 ONLY                                                       *
+*        4 -- EXIT MENUE --                                           *
+*        5 -- EXIT INSPECT --                                         *
+***********************************************************************
+  --->   {2}
+***********************************************************************
+*        0 no selection                                               *
+*  MENU:                                                              *
+*                                                                     *
+*          Clauses for predicate GRANDFATHER                          *
+*                                                                     *
+*          ------------------------------------------------------------ *
+*          ((GRANDFATHER _X _Z)  <-                                     *
+*        6     (FATHER _X _Y)                                           *
+*        7     (FATHER _Y _Z)                                           *
+*          ------------------------------------------------------------ *
+*                                                                     *
+*        10  EXIT                                                     *
+*                                                                     *
+***********************************************************************
+  --->   {10}
+***********************************************************************
+*        0 no selection                                               *
+*  MENU:    List Which Predicate Of FAMILY ?                          *
+*        1 FATHER                                                     *
+*        2 GRANDFATHER                                                *
+*        3 ONLY                                                       *
+*        4 -- EXIT MENUE --                                           *
+*        5 -- EXIT INSPECT --                                         *
+***********************************************************************
+  --->   {4}
+=> T
+BABYLON> (send-prolog :display-predicate 'grandfather 'family)
+
+***********************************************************************
+*        0 no selection                                               *
+*  MENU:                                                              *
+*                                                                     *
+*          Clauses for predicate GRANDFATHER                          *
+*                                                                     *
+*          ------------------------------------------------------------ *
+*          ((GRANDFATHER _X _Z)  <-                                     *
+*        6     (FATHER _X _Y)                                           *
+*        7     (FATHER _Y _Z)                                           *
+*          ------------------------------------------------------------ *
+*                                                                     *
+*        10  EXIT                                                     *
+*                                                                     *
+***********************************************************************
+  --->   {0}
+***********************************************************************
+*        0 no selection                                               *
+*  MENU:                                                              *
+*                                                                     *
+*          Clauses for predicate GRANDFATHER                          *
+*                                                                     *
+*          ------------------------------------------------------------ *
+*          ((GRANDFATHER _X _Z)  <-                                     *
+*        6     (FATHER _X _Y)                                           *
+*        7     (FATHER _Y _Z)                                           *
+*          ------------------------------------------------------------ *
+*                                                                     *
+*        10  EXIT                                                     *
+*                                                                     *
+***********************************************************************
+  --->   {6}
+***********************************************************************
+*        0 no selection                                               *
+*  MENU:                                                              *
+*                                                                     *
+*          Clauses for predicate FATHER                               *
+*                                                                     *
+*          ------------------------------------------------------------ *
+*          ((FATHER HENRY PETER))                                       *
+*          ------------------------------------------------------------ *
+*          ((FATHER PETER PAUL))                                        *
+*          ------------------------------------------------------------ *
+*                                                                     *
+*        10  BACK to GRANDFATHER                                      *
+*        11  EXIT                                                     *
+*                                                                     *
+***********************************************************************
+  --->   {10}
+***********************************************************************
+*        0 no selection                                               *
+*  MENU:                                                              *
+*                                                                     *
+*          Clauses for predicate GRANDFATHER                          *
+*                                                                     *
+*          ------------------------------------------------------------ *
+*          ((GRANDFATHER _X _Z)  <-                                     *
+*        6     (FATHER _X _Y)                                           *
+*        7     (FATHER _Y _Z)                                           *
+*          ------------------------------------------------------------ *
+*                                                                     *
+*        10  EXIT                                                     *
+*                                                                     *
+***********************************************************************
+  --->   {7}
+***********************************************************************
+*        0 no selection                                               *
+*  MENU:                                                              *
+*                                                                     *
+*          Clauses for predicate FATHER                               *
+*                                                                     *
+*          ------------------------------------------------------------ *
+*          ((FATHER HENRY PETER))                                       *
+*          ------------------------------------------------------------ *
+*          ((FATHER PETER PAUL))                                        *
+*          ------------------------------------------------------------ *
+*                                                                     *
+*        10  BACK to GRANDFATHER                                      *
+*        11  EXIT                                                     *
+*                                                                     *
+***********************************************************************
+  --->   {11}
+=> :EXIT
+BABYLON> (send-prolog :display-predicate 'colour 'family)
+
+===> No clauses for predicate COLOUR
+=> :REPEAT
+BABYLON> (send-prolog :find-axiom-set 'colour)
+=> COLOURS
+BABYLON> (send-prolog :select-axiom-set 'colour)
+=> COLOURS
+BABYLON> (send-prolog :use-axiom-sets 'colours)
+=> (FAMILY COLOURS)
+BABYLON> (display-prooftree)
+=> NIL
+BABYLON> (send-kb :prolog-why)
+
+
+
+   Subgoal: (FATHER HENRY |_0|)
+
+   Topgoal reached
+=> DONE
+BABYLON> (send-kb :assert-clauses '(questions ((father henry peter)) ((why _x) <- (father _x _y) (lisp (send-kb :prolog-why))) ((deep _x) <- (why _x))))
+=> QUESTIONS
+BABYLON> (send-kb :prolog-prove '(deep henry))
+
+
+
+   Subgoal: (LISP (SEND-KB :PROLOG-WHY))
+   needed to prove: (WHY HENRY)
+   by clause: (WHY _X) <-
+                (FATHER _X _Y)
+                (LISP (SEND-KB :PROLOG-WHY))
+***********************************************************************
+*        0 no selection                                               *
+*  MENU:    Further Explanation:                                      *
+*        1 WHY-GOAL                                                   *
+*        2 WHY-PATH                                                   *
+*        3 EXIT                                                       *
+***********************************************************************
+  --->   {1}
+   needed to prove: (DEEP HENRY)
+   by clause: (DEEP _X) <-
+                (WHY _X)
+***********************************************************************
+*        0 no selection                                               *
+*  MENU:    Further Explanation:                                      *
+*        1 WHY-GOAL                                                   *
+*        2 WHY-PATH                                                   *
+*        3 EXIT                                                       *
+***********************************************************************
+  --->   {1}
+
+   Topgoal reached
+=> YES
+BABYLON> (send-kb :prolog-prove '(deep henry))
+
+
+
+   Subgoal: (LISP (SEND-KB :PROLOG-WHY))
+   needed to prove: (WHY HENRY)
+   by clause: (WHY _X) <-
+                (FATHER _X _Y)
+                (LISP (SEND-KB :PROLOG-WHY))
+***********************************************************************
+*        0 no selection                                               *
+*  MENU:    Further Explanation:                                      *
+*        1 WHY-GOAL                                                   *
+*        2 WHY-PATH                                                   *
+*        3 EXIT                                                       *
+***********************************************************************
+  --->   {2}
+   needed to prove: (DEEP HENRY)
+   by clause: (DEEP _X) <-
+                (WHY _X)
+
+   Topgoal reached
+=> YES
+BABYLON> (send-kb :prolog-prove '(deep henry))
+
+
+
+   Subgoal: (LISP (SEND-KB :PROLOG-WHY))
+   needed to prove: (WHY HENRY)
+   by clause: (WHY _X) <-
+                (FATHER _X _Y)
+                (LISP (SEND-KB :PROLOG-WHY))
+***********************************************************************
+*        0 no selection                                               *
+*  MENU:    Further Explanation:                                      *
+*        1 WHY-GOAL                                                   *
+*        2 WHY-PATH                                                   *
+*        3 EXIT                                                       *
+***********************************************************************
+  --->   {3}
+=> YES
+BABYLON> (send-kb :read-clauses)
+
+***********************************************************************
+*        0 no selection                                               *
+*  MENU:                                                              *
+*           No develop environment available                          *
+***********************************************************************
+  --->   {0}
+=> NIL
+BABYLON> (with-output-to-string (stream) (send-prolog :print stream))
+=> "
+
+;; ********* C L A U S E S ************
+
+
+(DECLAUSES QUESTIONS
+   ((FATHER HENRY PETER))
+
+   ((WHY _X) <-
+     (FATHER _X _Y)
+     (LISP (SEND-KB :PROLOG-WHY)))
+
+   ((DEEP _X) <-
+     (WHY _X)))"

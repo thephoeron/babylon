@@ -39,7 +39,8 @@
 
 (defparameter *small-kb*
   "(def-kb-configuration smallc
-     (:procs normal-rule-mixin normal-frame-mixin normal-prolog-mixin lisp-mixin free-text-mixin)
+     (:procs normal-rule-mixin normal-frame-mixin normal-prolog-mixin normal-constraint-mixin
+             lisp-mixin free-text-mixin)
      (:interface normal-interface-mixin))
    (def-kb-instance small smallc)
    (defframe thing (slots (size - :possible-values :number) (color red)))

@@ -1,0 +1,291 @@
+The system's own menu, which holds the knowledge bases, in English and in German.
+
+BABYLON> (make-babylon 'mini-babylon)
+=> #<mcs-instance of MINI-BABYLON>
+BABYLON> (send-bab :system-status)
+
+===>  None KB current
+=> NIL
+BABYLON> (call-babylon)
+
+***********************************************************************
+*        0 no selection                                               *
+*  MENU:                                                              *
+*           Global Operations                                         *
+*        2  Status                                                    *
+*        3  Select Current KB                                         *
+*        4  Select any KB                                             *
+*        5  Load any File                                             *
+*        6  Kill any KB                                               *
+*        7  Exit                                                      *
+***********************************************************************
+  --->   {0}
+***********************************************************************
+*        0 no selection                                               *
+*  MENU:                                                              *
+*           Global Operations                                         *
+*        2  Status                                                    *
+*        3  Select Current KB                                         *
+*        4  Select any KB                                             *
+*        5  Load any File                                             *
+*        6  Kill any KB                                               *
+*        7  Exit                                                      *
+***********************************************************************
+  --->   {2}
+===>  None KB current
+
+***********************************************************************
+*        0 no selection                                               *
+*  MENU:                                                              *
+*           Global Operations                                         *
+*        2  Status                                                    *
+*        3  Select Current KB                                         *
+*        4  Select any KB                                             *
+*        5  Load any File                                             *
+*        6  Kill any KB                                               *
+*        7  Exit                                                      *
+***********************************************************************
+  --->   {3}
+===>  None KB current
+
+***********************************************************************
+*        0 no selection                                               *
+*  MENU:                                                              *
+*           Global Operations                                         *
+*        2  Status                                                    *
+*        3  Select Current KB                                         *
+*        4  Select any KB                                             *
+*        5  Load any File                                             *
+*        6  Kill any KB                                               *
+*        7  Exit                                                      *
+***********************************************************************
+  --->   {4}
+===>  None KB known
+
+***********************************************************************
+*        0 no selection                                               *
+*  MENU:                                                              *
+*           Global Operations                                         *
+*        2  Status                                                    *
+*        3  Select Current KB                                         *
+*        4  Select any KB                                             *
+*        5  Load any File                                             *
+*        6  Kill any KB                                               *
+*        7  Exit                                                      *
+***********************************************************************
+  --->   {6}
+===>  None KB known
+
+***********************************************************************
+*        0 no selection                                               *
+*  MENU:                                                              *
+*           Global Operations                                         *
+*        2  Status                                                    *
+*        3  Select Current KB                                         *
+*        4  Select any KB                                             *
+*        5  Load any File                                             *
+*        6  Kill any KB                                               *
+*        7  Exit                                                      *
+***********************************************************************
+  --->   {5}
+===> Enter Filename:  {babhome^samples>kbs>adder}
+
+***********************************************************************
+*        0 no selection                                               *
+*  MENU:                                                              *
+*           Global Operations                                         *
+*        2  Status                                                    *
+*        3  Select Current KB                                         *
+*        4  Select any KB                                             *
+*        5  Load any File                                             *
+*        6  Kill any KB                                               *
+*        7  Exit                                                      *
+***********************************************************************
+  --->   {2}
+===> Current KB: ADDER
+
+***********************************************************************
+*        0 no selection                                               *
+*  MENU:                                                              *
+*           Global Operations                                         *
+*        2  Status                                                    *
+*        3  Select Current KB                                         *
+*        4  Select any KB                                             *
+*        5  Load any File                                             *
+*        6  Kill any KB                                               *
+*        7  Exit                                                      *
+***********************************************************************
+  --->   {4}
+***********************************************************************
+*        0 no selection                                               *
+*  MENU:    Choose a KB                                               *
+*        1 ADDER                                                      *
+***********************************************************************
+  --->   {0}
+***********************************************************************
+*        0 no selection                                               *
+*  MENU:                                                              *
+*           Global Operations                                         *
+*        2  Status                                                    *
+*        3  Select Current KB                                         *
+*        4  Select any KB                                             *
+*        5  Load any File                                             *
+*        6  Kill any KB                                               *
+*        7  Exit                                                      *
+***********************************************************************
+  --->   {6}
+***********************************************************************
+*        0 no selection                                               *
+*  MENU:    Choose a KB                                               *
+*        1 ADDER                                                      *
+***********************************************************************
+  --->   {0}
+***********************************************************************
+*        0 no selection                                               *
+*  MENU:                                                              *
+*           Global Operations                                         *
+*        2  Status                                                    *
+*        3  Select Current KB                                         *
+*        4  Select any KB                                             *
+*        5  Load any File                                             *
+*        6  Kill any KB                                               *
+*        7  Exit                                                      *
+***********************************************************************
+  --->   {6}
+***********************************************************************
+*        0 no selection                                               *
+*  MENU:    Choose a KB                                               *
+*        1 ADDER                                                      *
+***********************************************************************
+  --->   {1}
+===>  Kill ADDER
+     [Type e to confirm]  {n}
+***********************************************************************
+*        0 no selection                                               *
+*  MENU:                                                              *
+*           Global Operations                                         *
+*        2  Status                                                    *
+*        3  Select Current KB                                         *
+*        4  Select any KB                                             *
+*        5  Load any File                                             *
+*        6  Kill any KB                                               *
+*        7  Exit                                                      *
+***********************************************************************
+  --->   {7}
+=> :EXIT
+BABYLON> (def-kb-configuration smallc (:procs lisp-mixin) (:interface normal-interface-mixin))
+=> SMALLC
+BABYLON> (def-kb-instance small smallc)
+=> SMALL
+BABYLON> (send-bab :select-current-kb)
+
+***********************************************************************
+*        0 no selection                                               *
+*  MENU:                                                              *
+*           KB Operations                                             *
+*        2  Start Current KB                                          *
+*        3  Reset Current KB                                          *
+*        4  Toggle System Trace                                       *
+*                                                                     *
+*        6  Describe Current KB                                       *
+*        7  Suspend                                                   *
+*        8  Exit                                                      *
+*          ------------------------                                   *
+*        10  Submenu                                                  *
+*          ------------------------                                   *
+***********************************************************************
+  --->   {8}
+=> :EXIT
+BABYLON> (call-babylon)
+
+***********************************************************************
+*        0 no selection                                               *
+*  MENU:                                                              *
+*           Global Operations                                         *
+*        2  Status                                                    *
+*        3  Select Current KB                                         *
+*        4  Select any KB                                             *
+*        5  Load any File                                             *
+*        6  Kill any KB                                               *
+*        7  Exit                                                      *
+***********************************************************************
+  --->   {4}
+***********************************************************************
+*        0 no selection                                               *
+*  MENU:    Choose a KB                                               *
+*        1 SMALL                                                      *
+*        2 ADDER                                                      *
+***********************************************************************
+  --->   {1}
+***********************************************************************
+*        0 no selection                                               *
+*  MENU:                                                              *
+*           KB Operations                                             *
+*        2  Start Current KB                                          *
+*        3  Reset Current KB                                          *
+*        4  Toggle System Trace                                       *
+*                                                                     *
+*        6  Describe Current KB                                       *
+*        7  Suspend                                                   *
+*        8  Exit                                                      *
+*          ------------------------                                   *
+*        10  Submenu                                                  *
+*          ------------------------                                   *
+***********************************************************************
+  --->   {8}
+=> :EXIT
+BABYLON> (send-bab :kill-any-kb)
+
+***********************************************************************
+*        0 no selection                                               *
+*  MENU:    Choose a KB                                               *
+*        1 SMALL                                                      *
+*        2 ADDER                                                      *
+***********************************************************************
+  --->   {1}
+===>  Kill SMALL
+     [Type e to confirm]  {e}
+=> T
+BABYLON> (send-bab :get-known-knowledge-bases)
+=> (ADDER)
+BABYLON> (make-babylon 'mini-babylon :language 'german)
+=> #<mcs-instance of MINI-BABYLON>
+BABYLON> (call-babylon)
+
+***********************************************************************
+*        0 no selection                                               *
+*  MENU:                                                              *
+*           Globale Operationen                                       *
+*        2  Status                                                    *
+*        3  Selektiere die aktuelle WB                                *
+*        4  Selektiere eine WB                                        *
+*        5  Lade eine Datei                                           *
+*        6  Loesche eine WB                                           *
+*        7  Exit                                                      *
+***********************************************************************
+  --->   {2}
+===> Aktuelle WB: ADDER
+
+***********************************************************************
+*        0 no selection                                               *
+*  MENU:                                                              *
+*           Globale Operationen                                       *
+*        2  Status                                                    *
+*        3  Selektiere die aktuelle WB                                *
+*        4  Selektiere eine WB                                        *
+*        5  Lade eine Datei                                           *
+*        6  Loesche eine WB                                           *
+*        7  Exit                                                      *
+***********************************************************************
+  --->   {7}
+=> :EXIT
+BABYLON> (send-bab :close-menu)
+=> :ACTIVATE
+BABYLON> (send-bab :get-menu-keys)
+=> (:TOP)
+BABYLON> (length (send-bab :get-sub-menu :top))
+=> 7
+BABYLON> (send-bab :clear-menu)
+=> NIL
+BABYLON> (send-bab :get-menu-keys)
+=> NIL

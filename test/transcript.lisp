@@ -159,9 +159,13 @@ What a Lisp says while it loads a file, and what LOAD returns, is its own affair
         (format nil "=> T~%")
         (format nil "~A~&=> ~S~%" printed value))))
 
+(defun without-bars (text)
+  "TEXT without the bars that some Lisps put around a symbol like _0, a potential number."
+  (remove #\| text))
+
 (defun differences (name &key (layout t))
   "Replay the transcript called NAME. Return a list of (FORM EXPECTED PRINTED),
-one for each step that differs. Lines are compared, blanks at their ends apart.
+one for each step that differs. Lines are compared, blanks at their ends and bars apart.
 With LAYOUT false, or on a Lisp that doesn't know the column, words are."
   (let ((split (if (and layout (columns-known-p)) #'lines #'words))
         (steps (steps (lines-of (format nil "transcripts/~A.txt" name)))))
@@ -172,8 +176,8 @@ With LAYOUT false, or on a Lisp that doesn't know the column, words are."
                                                (parse-step text)
                                              (setf *answers* answers)
                                              (list form
-                                                   (funcall split expected)
-                                                   (funcall split (run-form form))))
+                                                   (funcall split (without-bars expected))
+                                                   (funcall split (without-bars (run-form form)))))
              unless (equal expected printed)
                collect (list form expected printed)
              when *answers*

@@ -71,7 +71,6 @@ the transcript at the moment BABYLON starts to read it."))
        (named (remove-if-not (lambda (file)
                                (member (pathname-name file) arguments :test #'string=))
                              files)))
-  ;; BABYLON doesn't print the text of session-1992-print-rule yet: see defects.lisp.
-  (mapc #'record (or named (remove "session-1992-print-rule" files
-                                   :key #'pathname-name :test #'string=))))
+  ;; The files in to-repair/ hold what BABYLON doesn't print yet: see defects.lisp.
+  (mapc #'record (or named files)))
 (uiop:quit 0)

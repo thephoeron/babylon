@@ -1,0 +1,313 @@
+Possible values, active values and access to slots, with each kind of frame
+processor.
+
+BABYLON> (def-kb-configuration frametoolc
+           (:procs normal-frame-mixin normal-prolog-mixin lisp-mixin free-text-mixin)
+           (:interface normal-interface-mixin))
+=> FRAMETOOLC
+BABYLON> (def-kb-instance frametool-kb frametoolc)
+=> FRAMETOOL-KB
+BABYLON> (defframe room (slots (floor 1)))
+=> ROOM
+BABYLON> (defframe sample
+           (slots (between 5 :possible-values (:interval 1 9))
+                  (flag yes :possible-values :boolean)
+                  (amount 1 :possible-values :number)
+                  (note "none" :possible-values :string)
+                  (parts (a b) :possible-values :list)
+                  (word some :possible-values :symbol)
+                  (few a :possible-values (:some-of a b c))
+                  (free 1 :possible-values :any)
+                  (place - :possible-values (:instance-of room))
+                  (even-small 2 :possible-values (:and :number (:interval 0 10)))
+                  (either 1 :possible-values (:or :number :string))
+                  (neither word :possible-values (:not :number))))
+=> SAMPLE
+BABYLON> (definstance hall of room)
+=> HALL
+BABYLON> (definstance s of sample)
+=> S
+BABYLON> (list (<- s :check-value 'between 10) (<- s :check-value 'between 1) (<- s :check-value 'between 'x))
+=> (NIL (1) NIL)
+BABYLON> (mapcar (lambda (value) (<- s :check-value 'flag value)) '(y yes n no nil t maybe))
+=> ((Y) (YES) (N) (NO) (NIL) (T) NIL)
+BABYLON> (mapcar (lambda (slot) (list slot (<- s :check-value slot 7) (<- s :check-value slot "7")
+                                      (<- s :check-value slot '(7)) (<- s :check-value slot 'seven)))
+                 '(amount note parts word free either neither even-small))
+=> ((AMOUNT (7) NIL NIL NIL) (NOTE NIL ("7") NIL NIL) (PARTS NIL NIL ((7)) NIL) (WORD NIL NIL NIL (SEVEN)) (FREE (7) ("7") ((7)) (SEVEN)) (EITHER (7) ("7") NIL NIL) (NEITHER NIL ("7") ((7)) (SEVEN)) (EVEN-SMALL (7) NIL NIL NIL))
+BABYLON> (list (<- s :check-value 'few 'c) (<- s :check-value 'few 'd)
+               (<- s :check-value 'few '(:multiple-value a c)) (<- s :check-value 'few '(:multiple-value a d)))
+=> ((C) NIL ((:MULTIPLE-VALUE A C)) NIL)
+BABYLON> (list (<- s :check-value 'place 'hall) (<- s :check-value 'place 's) (<- s :check-value 'place 'nowhere))
+=> ((HALL) NIL NIL)
+BABYLON> (list (<- s :check-value 'amount '-) (<- s :check-value 'amount 'unknown))
+=> ((-) (UNKNOWN))
+BABYLON> (<- s :put 'between 12)
+
+The value 12 does not satisfy the constraints :INTERVAL  (1 9)
+for slot BETWEEN of instance S of frame FRAMETOOL-KB::SAMPLE.
+Do you want to give another value ? (Y or N) {y}y
+
+New value for S BETWEEN: {99}
+The value 99 does not satisfy the constraints :INTERVAL  (1 9)
+for slot BETWEEN of instance S of frame FRAMETOOL-KB::SAMPLE.
+Do you want to give another value ? (Y or N) {n}n
+=> NIL
+BABYLON> (<- s :put 'between 3)
+=> 3
+BABYLON> (<- s :put 'between 'low :comment)
+=> LOW
+BABYLON> (list (<- s between) (<- s between :comment) (<- s :get-properties 'between))
+=> (3 LOW (:VALUE :COMMENT :POSSIBLE-VALUES))
+BABYLON> (not (null (<- s :delete-property 'between :comment)))
+=> T
+BABYLON> (<- s :get-properties 'between)
+=> (:VALUE :POSSIBLE-VALUES)
+BABYLON> (list (<- s between /= 4) (<- s between /= 3) (<- s between /= (+ 1 2)))
+=> (T NIL T)
+BABYLON> (<- s :reset-slots)
+=> (BETWEEN FLAG AMOUNT NOTE PARTS WORD FEW FREE PLACE EVEN-SMALL EITHER NEITHER)
+BABYLON> (<- s :get 'amount)
+=> -
+BABYLON> (<- s :check-your-self)
+=> (BETWEEN FLAG AMOUNT NOTE PARTS WORD FEW FREE PLACE EVEN-SMALL EITHER NEITHER)
+BABYLON> (<- s :ask-for-slot-values '(amount word))
+
+   What's the value of AMOUNT of S: {5}
+   What's the value of WORD of S: {red}
+=> NIL
+BABYLON> (<- s :ask 'amount '(:unit = metre))
+
+   What's the value of :UNIT for AMOUNT of S: {metre}
+=> METRE
+BABYLON> (list (<- s amount) (<- s word) (<- s amount :unit))
+=> (5 RED METRE)
+BABYLON> (defframe clock
+           (slots (start (active-value (+ 1 2) :first-fetch))
+                  (mirror (active-value (hall floor) :get-indirect :put-indirect))
+                  (fixed (active-value 1 nil :no-update-permitted))
+                  (plain (active-value 4))))
+=> CLOCK
+BABYLON> (definstance c of clock)
+=> C
+BABYLON> (list (<- c :get-value-only 'start) (<- c start) (<- c :get-value-only 'start))
+=> ((ACTIVE-VALUE (+ 1 2) :FIRST-FETCH) 3 3)
+BABYLON> (<- c mirror)
+=> 1
+BABYLON> (<- c :put 'mirror 2)
+=> (ACTIVE-VALUE (HALL FLOOR) :GET-INDIRECT :PUT-INDIRECT)
+BABYLON> (list (<- hall floor) (<- c mirror))
+=> (2 2)
+BABYLON> (list (<- c fixed) (<- c plain))
+=> (1 4)
+BABYLON> (<- c :put 'plain 5)
+=> (ACTIVE-VALUE 5 :DEFAULT-GET-BEHAVIOR :DEFAULT-PUT-BEHAVIOR)
+BABYLON> (<- c plain)
+=> 5
+BABYLON> (send-kb :inspect-instances)
+
+***********************************************************************
+*        0 no selection                                               *
+*  MENU:    Describe which INSTANCE ?                                 *
+*        1 HALL                                                       *
+*        2 S                                                          *
+*        3 C                                                          *
+*        4 -- toggle mode --                                          *
+*        5 -- exit select --                                          *
+***********************************************************************
+  --->   {1}
+Instance: HALL of Frame: ROOM
+Slot: FLOOR  :VALUE 2
+
+***********************************************************************
+*        0 no selection                                               *
+*  MENU:    Describe which INSTANCE ?                                 *
+*        1 HALL                                                       *
+*        2 S                                                          *
+*        3 C                                                          *
+*        4 -- toggle mode --                                          *
+*        5 -- exit select --                                          *
+***********************************************************************
+  --->   {0}
+***********************************************************************
+*        0 no selection                                               *
+*  MENU:    Describe which INSTANCE ?                                 *
+*        1 HALL                                                       *
+*        2 S                                                          *
+*        3 C                                                          *
+*        4 -- toggle mode --                                          *
+*        5 -- exit select --                                          *
+***********************************************************************
+  --->   {4}
+***********************************************************************
+*        0 no selection                                               *
+*  MENU:    Describe which INSTANCE ?                                 *
+*        1 HALL                                                       *
+*        2 S                                                          *
+*        3 C                                                          *
+*        4 -- toggle mode --                                          *
+*        5 -- exit select --                                          *
+***********************************************************************
+  --->   {2}
+Instance: S of Frame: SAMPLE
+Slot: BETWEEN
+      :VALUE -
+      :POSSIBLE-VALUES (:INTERVAL 1 9)
+Slot: FLAG
+      :VALUE -
+      :POSSIBLE-VALUES :BOOLEAN
+Slot: AMOUNT
+      :VALUE 5
+      :UNIT METRE
+      :POSSIBLE-VALUES :NUMBER
+Slot: NOTE
+      :VALUE -
+      :POSSIBLE-VALUES :STRING
+Slot: PARTS
+      :VALUE -
+      :POSSIBLE-VALUES :LIST
+Slot: WORD
+      :VALUE RED
+      :POSSIBLE-VALUES :SYMBOL
+Slot: FEW
+      :VALUE -
+      :POSSIBLE-VALUES (:SOME-OF A B C)
+Slot: FREE
+      :VALUE -
+      :POSSIBLE-VALUES :ANY
+Slot: PLACE
+      :VALUE -
+      :POSSIBLE-VALUES (:INSTANCE-OF ROOM)
+Slot: EVEN-SMALL
+      :VALUE -
+      :POSSIBLE-VALUES (:AND :NUMBER (:INTERVAL 0 10))
+Slot: EITHER
+      :VALUE -
+      :POSSIBLE-VALUES (:OR :NUMBER :STRING)
+Slot: NEITHER
+      :VALUE -
+      :POSSIBLE-VALUES (:NOT :NUMBER)
+
+***********************************************************************
+*        0 no selection                                               *
+*  MENU:    Describe which INSTANCE ?                                 *
+*        1 HALL                                                       *
+*        2 S                                                          *
+*        3 C                                                          *
+*        4 -- toggle mode --                                          *
+*        5 -- exit select --                                          *
+***********************************************************************
+  --->   {4}
+***********************************************************************
+*        0 no selection                                               *
+*  MENU:    Describe which INSTANCE ?                                 *
+*        1 HALL                                                       *
+*        2 S                                                          *
+*        3 C                                                          *
+*        4 -- toggle mode --                                          *
+*        5 -- exit select --                                          *
+***********************************************************************
+  --->   {3}
+Instance: C of Frame: CLOCK
+Slot: START  :VALUE 3
+Slot: MIRROR  :VALUE (ACTIVE-VALUE (HALL FLOOR) :GET-INDIRECT :PUT-INDIRECT)
+Slot: FIXED  :VALUE (ACTIVE-VALUE 1 NIL :NO-UPDATE-PERMITTED)
+Slot: PLAIN  :VALUE (ACTIVE-VALUE 5 :DEFAULT-GET-BEHAVIOR :DEFAULT-PUT-BEHAVIOR)
+
+***********************************************************************
+*        0 no selection                                               *
+*  MENU:    Describe which INSTANCE ?                                 *
+*        1 HALL                                                       *
+*        2 S                                                          *
+*        3 C                                                          *
+*        4 -- toggle mode --                                          *
+*        5 -- exit select --                                          *
+***********************************************************************
+  --->   {5}
+=> T
+BABYLON> (send-fp :inspect-frame 'room)
+
+Frame: ROOM
+Slots: FLOOR
+Supers:
+Behaviors:
+Instances: HALL
+=> NIL
+BABYLON> (send-fp :inspect-instance 'hall)
+
+Instance: HALL
+Slot: FLOOR  Value: 2   Properties:
+=> NIL
+BABYLON> (list (send-fp :toggle-frcheck) (send-fp :toggle-frcheck))
+=> (T NIL)
+BABYLON> (send-kb :toggle-frcheck)
+=> T
+BABYLON> (send-kb :toggle-frcheck)
+=> NIL
+BABYLON> (send-fp :get-value-only 'hall 'floor)
+=> 2
+BABYLON> (send-fp :put 'hall 'floor 3)
+=> 3
+BABYLON> (send-fp :set 'hall 'floor 4)
+=> 4
+BABYLON> (send-fp :replace 'hall 'floor 5)
+=> 5
+BABYLON> (send-fp :put 'hall 'floor 'wood :made-of)
+=> WOOD
+BABYLON> (list (send-fp :get 'hall 'floor) (send-fp :get 'hall 'floor :made-of) (send-fp :type 'hall) (send-fp :type 'hall 'clock))
+=> (5 WOOD ROOM NIL)
+BABYLON> (not (null (send-fp :delete-property 'hall 'floor :made-of)))
+=> T
+BABYLON> (let ((one (send-fp :new-unnamed-instance 'one 'room '(with floor = 9))))
+           (list ($send one :get 'floor) (is-instance 'one)))
+=> (9 NIL)
+BABYLON> (defbehavior (room :above) (n) (+ n ($value 'floor)))
+=> (ROOM :ABOVE)
+BABYLON> (send-kb :prolog-mult-prove '(:above hall 2 _x))
+=> (((_X . 7)))
+BABYLON> (send-kb :prolog-mult-prove '(:above hall 2 7))
+=> T
+BABYLON> (def-kb-configuration miniframec
+           (:procs mini-frame-mixin lisp-mixin) (:interface normal-interface-mixin))
+=> MINIFRAMEC
+BABYLON> (def-kb-instance miniframe-kb miniframec)
+=> MINIFRAME-KB
+BABYLON> (defframe box (slots (size 1 :possible-values (:one-of 1 2 3)) (label -)))
+=> BOX
+BABYLON> (definstance b of box with size = 2)
+=> B
+BABYLON> (<- b :put 'size 3)
+=> 3
+BABYLON> (<- b :put 'size 4)
+
+The value 4 does not satisfy the constraints :ONE-OF  (1 2 3)
+for slot SIZE of instance B of frame MINIFRAME-KB::BOX.
+Do you want to give another value ? (Y or N) {n}n
+=> NIL
+BABYLON> (<- b :put 'label 'red)
+=> RED
+BABYLON> (<- b :put 'label 'big :kind)
+=> BIG
+BABYLON> (list (<- b size) (<- b label) (<- b label :kind))
+=> (3 RED BIG)
+BABYLON> (def-kb-configuration basicframec
+           (:procs basic-frame-mixin lisp-mixin) (:interface normal-interface-mixin))
+=> BASICFRAMEC
+BABYLON> (def-kb-instance basicframe-kb basicframec)
+=> BASICFRAME-KB
+BABYLON> (defframe bag (slots (size 1) (label -)))
+=> BAG
+BABYLON> (definstance g of bag with size = 2)
+=> G
+BABYLON> (<- g :put 'size 4)
+=> 4
+BABYLON> (<- g :ask 'label)
+
+   What's the value of LABEL of G: {blue}
+=> BLUE
+BABYLON> (<- g :ask 'label '(:colour = red))
+
+   What's the value of :COLOUR for LABEL of G: {red}
+=> RED
+BABYLON> (list (<- g size) (<- g label) (<- g label :colour) (<- g size = 4))
+=> (4 BLUE RED T)

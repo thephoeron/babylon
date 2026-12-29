@@ -35,6 +35,8 @@
   :documentation "The tables of messages, in English and in German.")
 (defsuite interface :parent all
   :documentation "The package, the systems and the documentation.")
+(defsuite mistakes :parent all
+  :documentation "What BABYLON says to a mistake.")
 (defsuite defects :parent all
   :documentation "Known defects, as they behave today.")
 
@@ -65,7 +67,8 @@
         babylon::*current-knowledge-base* nil))
 
 (defun call-in-babylon (function)
-  "Call FUNCTION with what BABYLON reads and prints with set to known values."
+  "Call FUNCTION with what BABYLON reads and prints with set to known values.
+The clauses that it defines are gone afterwards."
   (let ((*package* (find-package "BABYLON"))
         (*readtable* (copy-readtable nil))
         (*read-base* 10)
@@ -91,5 +94,6 @@
         (babylon::*babylon-modules* *loaded-modules*)
         (babylon::*axiom-sets* '())
         (babylon::*language* 'babylon::english))
-    (handler-bind ((warning #'muffle-warning))
-      (funcall function))))
+    (unwind-protect (handler-bind ((warning #'muffle-warning))
+                      (funcall function))
+      (mapc #'babylon::remove-all-clauses babylon::*axiom-sets*))))

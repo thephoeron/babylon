@@ -262,6 +262,7 @@
                              (:file "processors")
                              (:file "manuals")
                              (:file "messages")
+                             (:file "mistakes")
                              (:file "interface")
                              (:file "defects"))))
   :perform (test-op (op c)

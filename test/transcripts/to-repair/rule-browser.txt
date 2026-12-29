@@ -1,0 +1,160 @@
+Inspecting the rules for a term, with the two rules chosen. BABYLON doesn't print
+this yet: see test/defects.lisp. The text was recorded with that defect repaired.
+
+BABYLON> (def-kb-configuration ruletoolc
+           (:procs normal-rule-mixin normal-frame-mixin normal-prolog-mixin lisp-mixin free-text-mixin)
+           (:interface normal-interface-mixin))
+=> RULETOOLC
+BABYLON> (def-kb-instance ruletool-kb ruletoolc)
+=> RULETOOL-KB
+BABYLON> (defrule-set wiring
+           (w1 ($and (switch is on) (not (fuse is blown))) ($conclude (current flows)))
+           (w2 ($or (current flows) (battery works)) ($conclude (lamp is lit)))
+           (w3 ($and (lamp is lit)) ($conclude (hall is bright) (people can read))))
+=> (RULE-SET WIRING DEFINED FOR RULETOOL-KB)
+BABYLON> (defrule-set repairs
+           (r1 ($and (fuse is blown)) ($conclude (replace the fuse)))
+           (r2 (?and (bulb is dead)) ($conclude (replace the bulb))))
+=> (RULE-SET REPAIRS DEFINED FOR RULETOOL-KB)
+BABYLON> (send-kb :inspect-terms)
+
+***********************************************************************
+*        0 no selection                                               *
+*  MENU:    Which rule set to inspect ?                               *
+*        1  WIRING set                                                *
+*        2  REPAIRS set                                               *
+*                                                                     *
+*        4 Do nothing                                                 *
+***********************************************************************
+  --->   {1}
+***********************************************************************
+*        0 no selection                                               *
+*  MENU:    What match type do you want to select the terms ?         *
+*                                                                     *
+*        2  Find All Terms                                            *
+*        3  Match First Element                                       *
+*        4  Match Second Element                                      *
+*        5  Match First and Second                                    *
+*                                                                     *
+*                                                                     *
+*        8  E X I T                                                   *
+***********************************************************************
+  --->   {2}
+***********************************************************************
+* MENU:     There are 7 terms in the WIRING rules.
+
+ Which ones do you want to inspect ?
+                                                                      *
+*        1 (SWITCH IS ON)                                             *
+*        2 (NOT (FUSE IS BLOWN))                                      *
+*        3 (CURRENT FLOWS)                                            *
+*        4 (BATTERY WORKS)                                            *
+*        5 (LAMP IS LIT)                                              *
+*        6 (HALL IS BRIGHT)                                           *
+*        7 (PEOPLE CAN READ)                                          *
+***********************************************************************
+  ---> {1 3}
+***********************************************************************
+*        0 no selection                                               *
+*  MENU:    Print rules for which term ?                              *
+*        1 (SWITCH IS ON)                                             *
+*        2 (CURRENT FLOWS)                                            *
+*                                                                     *
+*        4 Do nothing                                                 *
+***********************************************************************
+  --->   {2}
+***********************************************************************
+* MENU:     Below You find the rules which use the term
+ (CURRENT FLOWS).
+ Choose the rules to display:                                         *
+*                                                                     *
+*          ------ Used as condition in: ------                        *
+*                                                                     *
+*        1        W2                                                  *
+*                                                                     *
+*          ------ Used as action in:    ------                        *
+*                                                                     *
+*        2        W1                                                  *
+*                                                                     *
+***********************************************************************
+  ---> {1 2}
+***********************************************************************
+*        0 no selection                                               *
+*  MENU:                                                              *
+*           RULE W2                                                   *
+*                                                                     *
+*           IF  $OR                                                   *
+*             (CURRENT FLOWS)                                         *
+*             (BATTERY WORKS)                                         *
+*                                                                     *
+*           THEN  $CONCLUDE                                           *
+*             (LAMP IS LIT)                                           *
+***********************************************************************
+  --->   {0}
+***********************************************************************
+*        0 no selection                                               *
+*  MENU:                                                              *
+*           RULE W1                                                   *
+*                                                                     *
+*           IF  $AND                                                  *
+*             (SWITCH IS ON)                                          *
+*             (NOT (FUSE IS BLOWN))                                   *
+*                                                                     *
+*           THEN  $CONCLUDE                                           *
+*             (CURRENT FLOWS)                                         *
+***********************************************************************
+  --->   {0}
+***********************************************************************
+*        0 no selection                                               *
+*  MENU:    Print rules for which term ?                              *
+*        1 (SWITCH IS ON)                                             *
+*        2 (CURRENT FLOWS)                                            *
+*                                                                     *
+*        4 Do nothing                                                 *
+***********************************************************************
+  --->   {4}
+***********************************************************************
+*        0 no selection                                               *
+*  MENU:    Which rule set to inspect ?                               *
+*        1  WIRING set                                                *
+*        2  REPAIRS set                                               *
+*                                                                     *
+*        4 Do nothing                                                 *
+***********************************************************************
+  --->   {4}
+=> T
+BABYLON> (send-rule :display-traced-rule (send-rule :get-rule 'wiring 'w1) (send-rule :get-rule-set 'wiring))
+
+***********************************************************************
+*        0 no selection                                               *
+*  MENU:                                                              *
+*           RULE W1                                                   *
+*                                                                     *
+*           IF  $AND                                                  *
+*             (SWITCH IS ON)                                          *
+*             (NOT (FUSE IS BLOWN))                                   *
+*                                                                     *
+*           THEN  $CONCLUDE                                           *
+*        8    (CURRENT FLOWS)                                         *
+***********************************************************************
+  --->   {4}
+***********************************************************************
+*        0 no selection                                               *
+*  MENU:                                                              *
+*           RULE W1                                                   *
+*                                                                     *
+*           IF  $AND                                                  *
+*             (SWITCH IS ON)                                          *
+*             (NOT (FUSE IS BLOWN))                                   *
+*                                                                     *
+*           THEN  $CONCLUDE                                           *
+*        8    (CURRENT FLOWS)                                         *
+***********************************************************************
+  --->   {0}
+***********************************************************************
+*        0 no selection                                               *
+*  MENU:                                                              *
+*           Display method not available                              *
+***********************************************************************
+  --->   {0}
+=> NIL

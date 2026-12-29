@@ -4,4 +4,4 @@
 *.lisp text eol=lf
 *.asd  text eol=lf
 *.kb   text eol=lf
-/test/transcripts/*.txt text eol=lf
+/test/transcripts/**/*.txt text eol=lf

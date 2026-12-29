@@ -25,6 +25,63 @@
      :claim "constraints, nets and restrictions on slots do what they do in 2.4.0")
   (expect-equal '() (differences "constraints")))
 
+(deftest prolog-tools
+    (:suite processors
+     :claim "the traces, menus, browser and explanations of the Prolog processor work as recorded")
+  (expect-equal '() (differences "prolog-tools")))
+
+(deftest rule-tools
+    (:suite processors
+     :claim "the traces, menus and explanations of the rule processor work as recorded")
+  (expect-equal '() (differences "rule-tools")))
+
+(deftest frame-tools
+    (:suite processors
+     :claim "possible values, active values and access to slots work as recorded with each kind of frame processor")
+  (expect-equal '() (differences "frame-tools")))
+
+(deftest constraint-tools
+    (:suite processors
+     :claim "the traces, menus and restrictions of the constraint processor work as recorded")
+  (expect-equal '() (differences "constraint-tools")))
+
+(deftest displayed-constraints
+    (:suite processors
+     :claim "the menu shows a primitive constraint and a net as DEFCONSTRAINT forms, in English and in German")
+  (dolist (language '("english" "german"))
+    (loop for (kind number form) in '(("3" "3" "(DEFCONSTRAINT AMPEL (:TYPE PRIMITIVE)")
+                                      ("4" "3" "(DEFCONSTRAINT SAME-SUM2 (:TYPE COMPOUND)"))
+          for shown = (printed-words (format nil "(load \"samples/kbs/adder.lisp\")
+                                                  (setq *language* '~A)
+                                                  (display-constraint)" language)
+                                     kind number)
+          do (expect (search (words form) shown :test #'string=) form))))
+
+(deftest traced-choices
+    (:suite processors
+     :claim "the trace of a constraint tells each choice for a variable, and that no value is left")
+  (let ((shown (printed-words "(def-kb-configuration choicec
+                                 (:procs normal-constraint-mixin) (:interface normal-interface-mixin))
+                               (def-kb-instance choice-kb choicec)
+                               (defconstraint differ
+                                 (:type primitive) (:interface p q)
+                                 (:relation (:tuple (blue red)) (:tuple (blue green))))
+                               (defconstraint pair
+                                 (:type compound) (:interface v w)
+                                 (:constraint-expressions (differ v w)))
+                               (trace-constraints)
+                               (satisfy pair :globally :with v = blue)"
+                              "4" "1")))
+    (expect-equal 2 (count "CHOICE:" shown :test #'string=))
+    (dolist (colour '("RED" "GREEN"))
+      (expect (search (list "CHOICE:" "W" "=" colour) shown :test #'string=) colour))
+    (expect (search '("FAIL:" "no" "more" "values") shown :test #'string=))))
+
+(deftest system
+    (:suite processors
+     :claim "the system's menu loads, selects and kills knowledge bases in English and in German")
+  (expect-equal '() (differences "system")))
+
 (deftest configurations
     (:suite processors
      :claim "the mini and the basic processors and interfaces answer as recorded")

@@ -49,9 +49,10 @@
 
 (deftest false-declaration-of-blanks
     (:suite defects
-     :claim "the menu Print Rule prints what it printed in 1992, or stops where the Lisp checks declarations (nr-devel.lisp)")
-  (expect-equal '() (handler-case (differences "session-1992-print-rule")
-                      (error () '()))))
+     :claim "the menus Print Rule and Inspect Rule Terms print what they printed in 1992 or were meant to print, or stop where the Lisp checks declarations (nr-devel.lisp)")
+  (dolist (name '("to-repair/session-1992-print-rule" "to-repair/rule-browser"))
+    (expect-equal '() (handler-case (differences name)
+                        (error () '())))))
 
 ;;; Constants that change
 
@@ -135,6 +136,17 @@
     (expect-equal '("(FACT).") (traced "(fact)"))
     (expect-equal '("FACT.") (traced "fact"))))
 
+(deftest why-not-stops
+    (:suite defects
+     :claim "the explanation why a hypothesis isn't true stops, since it calls the rule processor as a function (nr-expl.lisp)")
+  (expect-equal nil (functionp (small "(send-kb :rule-processor)")))
+  ;; ECL 21.2.1 doesn't signal the error: it ends with a segmentation fault.
+  #-ecl
+  (expect-equal :stops (small-outcome "(defrule-set rules (rule1 ($and (a fact)) ($conclude (goal fact))))
+                                       (test-hypotheses 1 '((goal fact)) 'rules)
+                                       (send-rule :why-not '(goal fact))"
+                                      "no")))
+
 (deftest keys-of-the-tables
     (:suite defects
      :claim "five entries of the tables have a wrong key or value: one lacks in English, three in German, and a German menu sends an unknown message")
@@ -198,6 +210,35 @@
                      "((= _x 1) (once (assume (guess a))) (fail))"))
       (expect-equal :stops (prove goals))
       (expect-equal 1 (left goals)))))
+
+;; DELETE may reuse the cells of the list that it gets. What becomes of a loop over
+;; that same list then depends on the Lisp: ABCL loses elements.
+
+(deftest retracting-clauses-in-use
+    (:suite defects
+     :claim "RETRACT takes a clause out of the list that a goal is still going through, so on some Lisps the goal misses others (axioms.lisp)")
+  (let ((found (evaluate "(def-kb-configuration likesc (:procs normal-prolog-mixin) (:interface normal-interface-mixin))
+                          (def-kb-instance likes-kb likesc)
+                          (defclauses facts ((likes a b)) ((likes a c)) ((likes a d)))
+                          (length (send-kb :prolog-mult-prove '(retract (likes a _x))))")))
+    (expect (member found '(2 3)))))
+
+(deftest defining-an-axiom-set-again
+    (:suite defects
+     :claim "an axiom set that is defined again has the new clauses alone, or on some Lisps old ones too (axioms.lisp)")
+  (let ((names (small "(defaxiom-set letters ((a 1)) ((b 1)) ((c 1)) ((d 1)))
+                          (defaxiom-set letters ((e 1)))
+                          (mapcar #'symbol-name (rest (get-preds 'letters)))")))
+    (expect (or (equal '("E") names)
+                (intersection '("A" "B" "C" "D") names :test #'string=)))))
+
+(deftest printed-clauses-cannot-be-read-back
+    (:suite defects
+     :claim "printing the clauses of a knowledge base writes DECLAUSES, which isn't defined, instead of DEFCLAUSES (axioms.lisp)")
+  (let ((text (small "(with-output-to-string (stream) (send-prolog :print stream))")))
+    (expect (search "(DECLAUSES CLAUSES" text))
+    (expect-equal nil (search "DEFCLAUSES" text)))
+  (expect-equal nil (macro-function (find-symbol "DECLAUSES" "BABYLON"))))
 
 ;;; The files of texi/
 
