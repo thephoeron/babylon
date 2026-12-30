@@ -53,6 +53,15 @@ Makes a knowledge base, stores it in the variable *name*, and makes it the
 current one. `:language` is `'english` or `'german`. If there is one with this
 name already, it asks whether to use that one.
 
+### babylon::knowledge-base
+
+**Syntax:** `(babylon::knowledge-base name {:procs (mixin …) | :interface (mixin …) | :special (mixin …) | :option value}*)`
+
+Makes a configuration and a knowledge base with it in one form. A part that is
+left out gets a default. Name at least one of the three: without any, it stops
+with an error, because the default configuration that it looks for doesn't exist.
+This is a known defect.
+
 ### babylon::use-kb-instance
 
 **Syntax:** `(babylon::use-kb-instance name)`
