@@ -363,13 +363,16 @@
 
 
 (defun add-to-behaviors (frame-name behavior-def)
+  "adds <behavior-def> to the behaviors of the frame <frame-name>, in the place of
+one with the same specification. the definitions themselves aren't changed, since
+they are constants of the program."
   (let* ((frame-internal-name (get-frame-name frame-name))
 	 (behavior-specification (first behavior-def))
 	 (behaviors-so-far (frame-behaviors frame-internal-name))
 	 (previous-def (assoc behavior-specification behaviors-so-far :test #'equal)))
-    (if previous-def
-	(setf (rest previous-def) (rest behavior-def))
-	(setf (frame-behaviors frame-internal-name)
+    (setf (frame-behaviors frame-internal-name)
+	  (if previous-def
+	      (substitute behavior-def previous-def behaviors-so-far)
 	      `(,@behaviors-so-far ,behavior-def)))))
 
 (defun get-frame-name-or-signal-error

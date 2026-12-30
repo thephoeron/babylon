@@ -149,3 +149,37 @@ error is signaled again, but a compiler may handle the one of the question itsel
                   (small-outcome (format nil "(defrule-set rules (rule1 ($and (a fact)) ($conclude (goal fact))))
                                               (obtain 1 '~A 'rules)" goal)
                                  "yes"))))
+
+;;; 2.4.2: definitions that changed the constants of the program
+
+(defun defined-in-turn (first second value)
+  "The outcome of VALUE after compiled code evaluates the definitions FIRST, SECOND and
+FIRST again, in the small knowledge base. All three are texts."
+  (small-outcome (format nil "(let ((first (compile nil '(lambda () ~A)))
+                                    (second (compile nil '(lambda () ~A))))
+                                (funcall first) (funcall second) (funcall first)
+                                ~A)"
+                         first second value)))
+
+(deftest rule-sets-leave-the-program-alone
+    (:suite repairs
+     :claim "defining, changing or shortening a rule set doesn't change a definition inside the program (br-mixin.lisp)")
+  (let ((first "(defrule-set twice (rule1 ($true) ($conclude (first set))))")
+        (expected (evaluate "'((rule1 ($true) ($conclude (first set))))")))
+    (dolist (second '("(defrule-set twice (rule2 ($true) ($conclude (second set))))"
+                      "(send-rule :modify-rule 'twice '(rule1 ($false) ($conclude (other set))))"
+                      "(let ((set (send-rule :get-rule-set 'twice)))
+                          (send-rule :add-rule '(rule3 ($true) ($conclude (third set))) set)
+                          (send-rule :kill-rule (second set) set))"))
+      (expect-equal expected
+                    (defined-in-turn first second "(rest (send-rule :get-rule-set 'twice))")))))
+
+(deftest behaviors-leave-the-program-alone
+    (:suite repairs
+     :claim "defining a behavior again doesn't change the first definition inside the program (frames.lisp)")
+  (expect-equal (evaluate "'(((thing :walk) () 0) ((thing :run) () 1) ((thing :stop) () 0))")
+                (defined-in-turn "(progn (defbehavior (thing :walk) () 0)
+                                         (defbehavior (thing :run) () 1)
+                                         (defbehavior (thing :stop) () 0))"
+                                 "(defbehavior (thing :run) () 2)"
+                                 "(get-frame-behaviors 'thing)")))

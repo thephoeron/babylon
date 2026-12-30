@@ -9,30 +9,6 @@
 ;;; defect also has to change its test. Where the standard leaves the result of
 ;;; a mistake open, Lisps differ, and the test accepts what each may do.
 
-;;; Constants that change
-
-(deftest rule-sets-change-the-program
-    (:suite defects
-     :claim "defining a rule set again changes the first definition inside the program (br-mixin.lisp)")
-  (expect-equal (evaluate "'((rule2 ($true) ($conclude (second set))))")
-                (small-outcome "(let ((first (compile nil '(lambda ()
-                                                               (defrule-set twice
-                                                                 (rule1 ($true) ($conclude (first set)))))))
-                                      (second (compile nil '(lambda ()
-                                                               (defrule-set twice
-                                                                 (rule2 ($true) ($conclude (second set))))))))
-                                  (funcall first) (funcall second) (funcall first)
-                                  (rest (send-rule :get-rule-set 'twice)))")))
-
-(deftest behaviors-change-the-program
-    (:suite defects
-     :claim "defining a behavior again changes the first definition inside the program (frames.lisp)")
-  (expect-equal (evaluate "'((thing :run) () 2)")
-                (small-outcome "(let ((first (compile nil '(lambda () (defbehavior (thing :run) () 1))))
-                                      (second (compile nil '(lambda () (defbehavior (thing :run) () 2)))))
-                                  (funcall first) (funcall second) (funcall first)
-                                  (assoc '(thing :run) (get-frame-behaviors 'thing) :test #'equal))")))
-
 ;;; Input
 
 (deftest return-does-not-end-a-proof

@@ -72,14 +72,17 @@
 	      (rule-set-rules a-rule-set)))))
 
 (def$method (basic-rule-mixin :add-to-rules) (a-rule-set)
-  "Add a rule set to rules."
-  (let ((previous-set (assoc (first a-rule-set) rules)))
+  "Add a rule set to rules, or replace the one with the same name.
+rules gets a copy, since a rule set can be changed later, and the one that
+DEFRULE-SET passes is a constant of the program."
+  (let ((new-set (copy-tree a-rule-set))
+	(previous-set (assoc (first a-rule-set) rules)))
     (cond ((null rules)
-	   (setf rules `(,a-rule-set))
+	   (setf rules `(,new-set))
 	   ($send rule-processor :set-rules rules))
 	  ((null previous-set)
-	   (setf rules (nconc rules `(,a-rule-set))))
-	  (t (setf (rest previous-set) (rest a-rule-set))))))
+	   (setf rules (nconc rules `(,new-set))))
+	  (t (setf (rest previous-set) (rest new-set))))))
 
 (defmacro DEFRULE-SET (rule-set-name &rest rules)
   `(and (current-kb-typep 'basic-rule-mixin)
