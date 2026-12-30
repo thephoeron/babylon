@@ -35,7 +35,7 @@
 
 (defparameter *sources*
   '("babylon.asd" "VERSION" "*.lisp" "*.kb" "kernel/**/*.*" "tty/**/*.*" "samples/**/*.*"
-    "texi/**/*.lisp" "test/*.lisp" "test/kbs/**/*.*" "test/transcripts/**/*.txt")
+    "texi/**/*.lisp" "docs/**/*.*" "test/*.lisp" "test/kbs/**/*.*" "test/transcripts/**/*.txt")
   "The files that a copy of the repository needs.")
 
 (defparameter *child*
@@ -81,11 +81,13 @@ those that are falsified.")
   (dolist (source (loop for name in *sources*
                         append (remove-if-not #'pathname-name
                                               (directory (merge-pathnames name *root*)))))
-    (let ((name (enough-namestring source (truename *root*))))
-      (write-text (if (equal name file)
-                      (with-fault (text-of source) old new)
-                      (text-of source))
-                  (merge-pathnames name directory)))))
+    (let* ((name (enough-namestring source (truename *root*)))
+           (copy (merge-pathnames name directory)))
+      (cond ((equal name file)
+             (write-text (with-fault (text-of source) old new) copy))
+            ((member (pathname-type source) '("pdf" "png") :test #'equal)
+             (uiop:copy-file source (ensure-directories-exist copy)))
+            (t (write-text (text-of source) copy))))))
 
 (defun falsified (names &optional file old new)
   "The tests among NAMES that are falsified with the fault, and whether the

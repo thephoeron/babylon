@@ -2,7 +2,8 @@
 (;; Faults in what works
  ("the question about a fact changes" "kernel/freetext/ft-tab-e.lisp"
   "~5TIs this true: ~{~S ~}" "~5TIs it true: ~{~S ~}"
-  "ANIMALS" "RULE-TOOLS")
+  "ANIMALS" "RULE-TOOLS" "OVERVIEW-PAGE" "BASIC-USAGE-PAGE" "RULES-PAGE" "PROLOG-PAGE"
+  "FREE-TEXT-PAGE" "TERMINAL-PAGE")
  ("a reset keeps the facts of the last consultation" "kernel/freetext/ft-proc.lisp"
   "  (setf true-facts nil)
   (setf	false-facts nil))" "  (setf	false-facts nil))"
@@ -44,13 +45,13 @@
        (:interface . ,interface)
        (:relation . ,relation)" "       (:interface . ,interface)
        (:relation . ,relation)"
-  "PRETTY-PRINTING-IN-1992" "DISPLAYED-CONSTRAINTS")
+  "PRETTY-PRINTING-IN-1992" "DISPLAYED-CONSTRAINTS" "CONSTRAINTS-PAGE")
  ("a dash as the value of a slot counts as a value" "kernel/consat/normal/restrict.lisp"
   "(member slot-value '(- unknown))" "(member slot-value '(unknown))"
   "TRAFFIC" "CONSTRAINT-TOOLS")
  (":PUT stores nothing after its check" "kernel/frames/normal/act-vals.lisp"
   "(if (not (eq '$ABORT$ check-result))" "(if (eq '$ABORT$ check-result)"
-  "READING-AND-SETTING-A-SLOT")
+  "READING-AND-SETTING-A-SLOT" "FRAMES-PAGE" "API-REFERENCE-PAGE")
  ("a string that is too long stays as it is" "kernel/common/c-fns.lisp"
   "(concatenate 'string (subseq str 0 (+ (length str) nr -3)) \"...\")" "str"
   "TEXT-TO-A-LENGTH")
@@ -201,6 +202,18 @@
   "(defbehavior (compound-unit :define-region-constraint) (slot all-slots constraint)"
   "(defbehavior (compound-unit :define-region-constraint) (slot all-slots the-constraint)"
   "A-PARAMETER-HIDES-A-FLAVOR")
+ ("REPAIR: a default configuration exists" "tty/customs.lisp"
+  "(load-user-babylon-init-file)"
+  "(def-kb-configuration globalc (:procs mini-rule-mixin) (:interface normal-interface-mixin))
+(load-user-babylon-init-file)"
+  "DEFAULT-CONFIGURATION-IS-MISSING")
+ ("REPAIR: Prolog doesn't get the condition :OR" "kernel/consat/basic/cstrbase.lisp"
+  "(cons 'or (select-local-conditions relation))"
+  "`(not (and ,@(mapcar (lambda (condition) `(not ,condition)) (select-local-conditions relation))))"
+  "PROLOG-TAKES-CONDITIONS-OF-CONSTRAINTS")
+ ("REPAIR: a guarded slot is guarded" "kernel/consat/normal/restrict.lisp"
+  "(cond ((not (eq test :test))" "(cond ((not (or guarded (eq test :test)))"
+  "GUARDED-SLOTS-ARE-NOT-GUARDED")
  ;; What a repair put right, wrong again
  ("the home directory is stored as a form" "tty/extens.lisp"
   "(push (list \"babhome^\" (namestring" "(push (list \"babhome^\" '(namestring"
@@ -216,4 +229,17 @@
   "DEFINED-WHILE-COMPILING")
  ("the package TIME isn't defined before its file is read" "samples/configs/time.lisp"
   "(defpackage \"TIME\"" "(defpackage \"THYME\""
-  "EXAMPLES-THROUGH-ASDF"))
+  "EXAMPLES-THROUGH-ASDF")
+ ;; Mistakes in the manual
+ ("a page shows another value" "docs/overview.md" "=> ((LIGHT THE STOVE))" "=> ((LIGHT THE LAMP))"
+  "OVERVIEW-PAGE")
+ ("the reference forgets an exported name" "docs/api-reference.md"
+  "`retract`, `abolish`" "`retract`"
+  "NAMES-IN-THE-REFERENCE")
+ ("the reference takes an internal name for an exported one" "packages.lisp"
+  "#:send-kb
+" "#:send-kb #:send-bab
+"
+  "NAMES-IN-THE-REFERENCE")
+ ("a link leads nowhere" "docs/index.md" "(frames.md)" "(frame.md)"
+  "LINKS-BETWEEN-THE-PAGES"))
