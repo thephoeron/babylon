@@ -3,9 +3,6 @@
 
 (in-package "BABYLON")
 
-#+sbcl
-(named-readtables:in-readtable :fare-quasiquote)
-
 ;
 ;	CONSTRAINT-MIXIN
 ;
@@ -508,8 +505,5 @@
 		  (getentry do-nothing-items constraint-io-table)
 		  (getentry choose-type-items constraint-io-table))
 		(getentry choose-type constraint-io-table)))))))
-
-#+sbcl
-(named-readtables:in-readtable :standard)
 
 ;;; eof

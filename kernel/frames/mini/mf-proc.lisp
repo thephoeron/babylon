@@ -20,9 +20,6 @@
 ;;           which allow that possible values are specified for the
 ;;           :value property of their slots.
 
-#+sbcl
-(named-readtables:in-readtable :fare-quasiquote)
-
 ;;--------------------------------------------------------------------
 ;;                   MINI-FRAME-PROCESSOR
 ;;--------------------------------------------------------------------
@@ -46,10 +43,5 @@ with possible value feature."))
 	(poss-val-mixin frame-core)
   (:documentation "flavor to be used as base flavor of each frame
 instead of frame-core, if possible values are to be supported."))
-
-#-:FMCS(compile-$flavor-$methods  mini-frame-processor)
-
-#+sbcl
-(named-readtables:in-readtable :standard)
 
 ;;; eof

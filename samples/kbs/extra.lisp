@@ -17,9 +17,12 @@
 ;;; ------------------------------------------------------------------------------
 
 
-(defframe SessionFrame
-  (slots
-   (sessiontime -)))
+;; The compiler needs this frame for the behaviors below.
+
+(eval-when (:compile-toplevel :load-toplevel :execute)
+  (defframe SessionFrame
+    (slots
+     (sessiontime -))))
 
 
 (defbehavior (SessionFrame :set-old-ask-time) (neuerlokw aktivierw propname my-slotname)

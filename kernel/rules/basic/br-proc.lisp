@@ -17,9 +17,6 @@
 ;;                        rules>basic>rules
 ;;                        rules>basic>br-inter
 
-#+sbcl
-(named-readtables:in-readtable :fare-quasiquote)
-
 ;;-----------------------------------------------------------------------------
 ;;                   FLAVOR BASIC-RULE-PROCESSOR
 ;;-----------------------------------------------------------------------------
@@ -41,10 +38,5 @@ and the standard methods for processors."))
 (def$method (basic-rule-processor :kb-inform) (&optional (stream *standard-output*))
   "Print statistics about rules and rulesets on <stream>."
   ($send self :rule-statistics stream))
-
-#-:FMCS(compile-$flavor-$methods basic-rule-processor)
-
-#+sbcl
-(named-readtables:in-readtable :standard)
 
 ;;; eof

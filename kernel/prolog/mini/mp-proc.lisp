@@ -19,9 +19,6 @@
 ;; contents: a flavor combining basic-prolog-processor with a component
 ;;           which provides trace facilities.
 
-#+sbcl
-(named-readtables:in-readtable :fare-quasiquote)
-
 ;;--------------------------------------------------------------------------
 ;;                  FLAVOR MINI-PROLOG-PROCESSOR
 ;;--------------------------------------------------------------------------
@@ -45,10 +42,5 @@ which provides trace facilities."))
          basic-goalbox)
   (:documentation "this flavor combines goalbox-core with a component
 which provides trace facilities."))
-
-#-:FMCS(compile-$flavor-$methods mini-prolog-processor mini-goalbox)
-
-#+sbcl
-(named-readtables:in-readtable :standard)
 
 ;;; eof

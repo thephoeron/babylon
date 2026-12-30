@@ -24,9 +24,6 @@
 ;;           i.e. the plain or the encapsulated version is held on the
 ;;           same property list using the indicator CURR-PROLOG-METHOD.
 
-#+sbcl
-(named-readtables:in-readtable :fare-quasiquote)
-
 ;;--------------------------------------------------------------------------
 ;;                  FLAVOR GOALBOX-TRACE-MIXIN
 ;;--------------------------------------------------------------------------
@@ -411,6 +408,3 @@
 (defprolog-trace-methods retract :trace-normal-before :trace-ext-after)
 
 (defprolog-trace-methods clause :trace-normal-before :trace-ext-after)
-
-#+sbcl
-(named-readtables:in-readtable :standard)

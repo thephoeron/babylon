@@ -1,0 +1,302 @@
+The rule processor: every junctor and action, the strategies of forward chaining,
+hypotheses, traces, and the explanations how and why.
+
+BABYLON> (def-kb-configuration rulec
+           (:procs normal-rule-mixin normal-frame-mixin normal-prolog-mixin lisp-mixin free-text-mixin)
+           (:interface normal-interface-mixin))
+=> RULEC
+BABYLON> (def-kb-instance rule-kb rulec)
+=> RULE-KB
+BABYLON> (defframe lamp (slots (state - :possible-values (:one-of on off)) (steps 0)))
+=> LAMP
+BABYLON> (definstance lamp1 of lamp)
+=> LAMP1
+BABYLON> (defrule-set junctors
+           (r-true ($true) ($conclude (branch true fires)))
+           (r-false ($false) ($conclude (branch false fires)))
+           (r-and ($and (branch true fires) (evenp 2)) ($conclude (branch and fires)))
+           (r-or ($or (branch false fires) (branch true fires)) ($conclude (branch or fires)))
+           (r-not ($and (not (branch false fires))) ($conclude (branch not fires)))
+           (r-execute ($true) ($execute (say "~%executed") (lamp1 state = on)))
+           (r-frame ($and (lamp1 state = on)) ($conclude (lamp1 steps = 1))))
+=> (RULE-SET JUNCTORS DEFINED FOR RULE-KB)
+BABYLON> (find-implications 'junctors)
+
+executed
+=> (LAMP1 STEPS = 1)
+BABYLON> (send-kb :print-true-facts)
+
+following assertions are true:
+   (LAMP1 STEPS = 1)
+   (LAMP1 STATE = ON)
+   (BRANCH OR FIRES)
+   (BRANCH AND FIRES)
+   (BRANCH TRUE FIRES)
+=> NIL
+BABYLON> (list (<- lamp1 state) (<- lamp1 steps))
+=> (ON 1)
+BABYLON> (send-kb :reset-kb)
+=> T
+BABYLON> (list (<- lamp1 state) (<- lamp1 steps))
+=> (- 0)
+BABYLON> (find-implications 'junctors :do-one)
+=> (BRANCH TRUE FIRES)
+BABYLON> (send-kb :print-true-facts)
+
+following assertions are true:
+   (BRANCH TRUE FIRES)
+=> NIL
+BABYLON> (defrule-set questions
+           (q1 (?and (door is open) (door is red)) ($conclude (use the door)))
+           (q2 (?or (window is open) (window is blue)) ($conclude (use the window)))
+           (q3 ($true) ($ask (wall is white))))
+=> (RULE-SET QUESTIONS DEFINED FOR RULE-KB)
+BABYLON> (find-implications 'questions :do-all)
+
+     Is this true: DOOR IS OPEN {yes}
+     Is this true: DOOR IS RED {yes}
+     Is this true: WINDOW IS OPEN {no}
+     Is this true: WINDOW IS BLUE {yes}
+     Is this true: WALL IS WHITE {yes}
+=> T
+BABYLON> (send-kb :print-true-facts)
+
+following assertions are true:
+   (WALL IS WHITE)
+   (USE THE WINDOW)
+   (WINDOW IS BLUE)
+   (USE THE DOOR)
+   (DOOR IS RED)
+   (DOOR IS OPEN)
+   (BRANCH TRUE FIRES)
+=> NIL
+BABYLON> (defrule-set combined
+           (m1 (and (window is blue) (door is red)) ($conclude (both of them hold)))
+           (m2 (or (window is open) (door is red)) ($conclude (one of them holds))))
+=> (RULE-SET COMBINED DEFINED FOR RULE-KB)
+BABYLON> (find-implications 'combined)
+=> (ONE OF THEM HOLDS)
+BABYLON> (send-kb :print-true-facts)
+
+following assertions are true:
+   (ONE OF THEM HOLDS)
+   (BOTH OF THEM HOLD)
+   (WALL IS WHITE)
+   (USE THE WINDOW)
+   (WINDOW IS BLUE)
+   (USE THE DOOR)
+   (DOOR IS RED)
+   (DOOR IS OPEN)
+   (BRANCH TRUE FIRES)
+=> NIL
+BABYLON> (defrule-set counting
+           (c1 ($and (lamp1 steps < 3))
+               ($execute (<- lamp1 :put 'steps (1+ (<- lamp1 :get 'steps))))))
+=> (RULE-SET COUNTING DEFINED FOR RULE-KB)
+BABYLON> (<- lamp1 :set 'steps 0)
+=> 0
+BABYLON> (find-implications 'counting :while-one)
+=> T
+BABYLON> (<- lamp1 :get 'steps)
+=> 3
+BABYLON> (<- lamp1 :set 'steps 0)
+=> 0
+BABYLON> (find-implications 'counting :while-all '(< (<- lamp1 :get 'steps) 2))
+=> T
+BABYLON> (<- lamp1 :get 'steps)
+=> 2
+BABYLON> (defrule-set once-only
+           (o1 ($one-shot) ($execute (say "~%one shot"))))
+=> (RULE-SET ONCE-ONLY DEFINED FOR RULE-KB)
+BABYLON> (find-implications 'once-only)
+
+one shot
+=> T
+BABYLON> (find-implications 'once-only)
+=> NIL
+BABYLON> (defrule-set travel
+           (t1 ($and (it rains) (bus runs)) ($conclude (take the bus)))
+           (t2 ($or (sun shines) (it is warm)) ($conclude (take the bike)))
+           (t3 ($and (take the bike) (not (tyre is flat))) ($conclude (have fun))))
+=> (RULE-SET TRAVEL DEFINED FOR RULE-KB)
+BABYLON> (send-kb :reset-kb)
+=> T
+BABYLON> (test-hypotheses :all '((take the bus) (have fun)) 'travel)
+
+     Is this true: IT RAINS {no}
+     Is this true: SUN SHINES {no}
+     Is this true: IT IS WARM {h}
+
+ Now I am evaluating rule TRAVEL T2.
+ If (IT IS WARM) is true,
+ $OR (SUN SHINES) is true
+ then I can $CONCLUDE
+ (TAKE THE BIKE)
+***********************************************************************
+*        0 no selection                                               *
+*  MENU:   further explanations                                       *
+*        1  No.                                                       *
+*        2  How all ?                                                 *
+*        3  Print Rule                                                *
+***********************************************************************
+  --->   {1}
+     Is this true: IT IS WARM {yes}
+     Is this true: TYRE IS FLAT {no}
+=> ((HAVE FUN))
+BABYLON> (send-kb :print-hypotheses-verified)
+
+hypotheses verified:
+   (HAVE FUN)
+=> NIL
+BABYLON> (hypotheses (have fun))
+=> (HYPOTHESES DEFINED FOR RULE-KB)
+BABYLON> (send-kb :explain-results)
+
+ The results are :
+ 1 (HAVE FUN)
+ 2 (TAKE THE BIKE)
+ 3 (IT IS WARM)
+***********************************************************************
+*        0 no selection                                               *
+*  MENU:   further explanations                                       *
+*        1  No.                                                       *
+*        2  How ?                                                     *
+*        3  How all ?                                                 *
+*        4  Print Rule                                                *
+***********************************************************************
+  --->   {2}
+***********************************************************************
+*        0 no selection                                               *
+*  MENU:   How which fact ?                                           *
+*        1  ****  E X I T ****                                        *
+*                                                                     *
+*        3 (HAVE FUN)                                                 *
+*        4 (TAKE THE BIKE)                                            *
+*        5 (IT IS WARM)                                               *
+***********************************************************************
+  --->   {1}
+***********************************************************************
+*        0 no selection                                               *
+*  MENU:   further explanations                                       *
+*        1  No.                                                       *
+*        2  How ?                                                     *
+*        3  How all ?                                                 *
+*        4  Print Rule                                                *
+***********************************************************************
+  --->   {1}
+=> T
+BABYLON> (send-kb :list-rule 't3 'travel)
+
+Rule: T3 of Rule Set: TRAVEL
+IF    $AND
+      (TAKE THE BIKE)
+      (NOT (TYRE IS FLAT))
+THEN  $CONCLUDE
+      (HAVE FUN)
+=> NIL
+BABYLON> (send-kb :list-rules)
+
+***********************************************************************
+*        0 no selection                                               *
+*  MENU:    Select rule set                                           *
+*        1 JUNCTORS                                                   *
+*        2 QUESTIONS                                                  *
+*        3 COMBINED                                                   *
+*        4 COUNTING                                                   *
+*        5 ONCE-ONLY                                                  *
+*        6 TRAVEL                                                     *
+*        7 -- EXIT MENUE --                                           *
+***********************************************************************
+  --->   {6}
+***********************************************************************
+*        0 no selection                                               *
+*  MENU:    List Which Rule Of TRAVEL ?                               *
+*        1 T1                                                         *
+*        2 T2                                                         *
+*        3 T3                                                         *
+*        4 - SUSPEND MENU -                                           *
+*        5 -- EXIT MENUE --                                           *
+***********************************************************************
+  --->   {3}
+
+Rule: T3 of Rule Set: TRAVEL
+IF    $AND
+      (TAKE THE BIKE)
+      (NOT (TYRE IS FLAT))
+THEN  $CONCLUDE
+      (HAVE FUN)
+
+***********************************************************************
+*        0 no selection                                               *
+*  MENU:    List Which Rule Of TRAVEL ?                               *
+*        1 T1                                                         *
+*        2 T2                                                         *
+*        3 T3                                                         *
+*        4 - SUSPEND MENU -                                           *
+*        5 -- EXIT MENUE --                                           *
+***********************************************************************
+  --->   {5}
+=> T
+BABYLON> (send-rule :get-rule-set-names)
+=> (JUNCTORS QUESTIONS COMBINED COUNTING ONCE-ONLY TRAVEL)
+BABYLON> (send-kb :prolog-mult-prove '(has-rule once-only _rule))
+=> (((_RULE O1 ($ONE-SHOT) ($EXECUTE (SAY "~%one shot")))))
+BABYLON> (send-kb :prolog-mult-prove '(rule-set _set))
+=> (((_SET . JUNCTORS)) ((_SET . QUESTIONS)) ((_SET . COMBINED)) ((_SET . COUNTING)) ((_SET . ONCE-ONLY)) ((_SET . TRAVEL)))
+BABYLON> (send-kb :prolog-prove '(rule-set-def _definition) 'vars)
+=> ((_DEFINITION DEFRULE-SET JUNCTORS (R-TRUE ($TRUE) ($CONCLUDE (BRANCH TRUE FIRES))) (R-FALSE ($FALSE) ($CONCLUDE (BRANCH FALSE FIRES))) (R-AND ($AND (BRANCH TRUE FIRES) (EVENP 2)) ($CONCLUDE (BRANCH AND FIRES))) (R-OR ($OR (BRANCH FALSE FIRES) (BRANCH TRUE FIRES)) ($CONCLUDE (BRANCH OR FIRES))) (R-NOT ($AND (NOT (BRANCH FALSE FIRES))) ($CONCLUDE (BRANCH NOT FIRES))) (R-EXECUTE ($TRUE) ($EXECUTE (SAY "~%executed") (LAMP1 STATE = ON))) (R-FRAME ($AND (LAMP1 STATE = ON)) ($CONCLUDE (LAMP1 STEPS = 1)))))
+BABYLON> (send-kb :prolog-mult-prove '(free-text (tyre is _state)))
+=> (((_STATE . FLAT)))
+BABYLON> (send-kb :prolog-mult-prove '(free-text (take the _vehicle)))
+=> (((_VEHICLE . BIKE)))
+BABYLON> (send-kb :reset-kb)
+=> T
+BABYLON> (obtain 1 '(take) 'travel)
+
+     Is this true: IT RAINS {yes}
+     Is this true: BUS RUNS {yes}
+=> ((TAKE THE BUS))
+BABYLON> (send-kb :toggle-rule-trace)
+=> T
+BABYLON> (find-implications 'junctors)
+
+ -> Trying Rule [JUNCTORS R-TRUE] FORWARD
+ -> Rule [JUNCTORS R-TRUE] $CONCLUDEs (BRANCH TRUE FIRES).
+ -> Trying Rule [JUNCTORS R-FALSE] FORWARD
+ -> Trying Rule [JUNCTORS R-AND] FORWARD
+ -> Rule [JUNCTORS R-AND] $CONCLUDEs (BRANCH AND FIRES).
+ -> Trying Rule [JUNCTORS R-OR] FORWARD
+ -> Rule [JUNCTORS R-OR] $CONCLUDEs (BRANCH OR FIRES).
+ -> Trying Rule [JUNCTORS R-NOT] FORWARD
+ -> Trying Rule [JUNCTORS R-EXECUTE] FORWARD
+ -> Rule [JUNCTORS R-EXECUTE] $EXECUTEs (SAY "~%executed").
+executed
+ -> Rule [JUNCTORS R-EXECUTE] $EXECUTEs (LAMP1 STATE = ON).
+ -> Trying Rule [JUNCTORS R-FRAME] FORWARD
+ -> Rule [JUNCTORS R-FRAME] $CONCLUDEs (LAMP1 STEPS = 1).
+=> (LAMP1 STEPS = 1)
+BABYLON> (send-kb :toggle-rule-trace)
+=> NIL
+BABYLON> (send-kb :describe-kb)
+
+
+****** State of Knowledge Base RULE-KB ******
+
+- Number of RULE SETS:                6
+  - Number of RULES in rule set
+    JUNCTORS                          7
+  - Number of RULES in rule set
+    QUESTIONS                         3
+  - Number of RULES in rule set
+    COMBINED                          2
+  - Number of RULES in rule set
+    COUNTING                          1
+  - Number of RULES in rule set
+    ONCE-ONLY                         1
+  - Number of RULES in rule set
+    TRAVEL                            3
+- Total number of RULES:              17
+- Number of FRAMES:                   1
+- Number of INSTANCES:                1
+- Number of CLAUSES:                  0
+=> RULE-KB

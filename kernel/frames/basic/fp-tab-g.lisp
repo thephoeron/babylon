@@ -16,9 +16,6 @@
 ;This is the German version of all the strings and menu-item-lists of
 ;the frame processor.
 
-#+sbcl
-(named-readtables:in-readtable :fare-quasiquote)
-
 (defbabylon-table frame-io-table german :size 100)
 
 (defbabylon-entry no-delete-permit-error-fstr frame-io-table german
@@ -211,14 +208,10 @@
 	  " META -> FRAME ~S")
 
 (defbabylon-entry exit-select-item frame-io-table german
-  '("-- Ende Auswahl --" :value exit
-    #+:lispm :font #+:lispm fonts:cptfontb
-    ))
+  '("-- Ende Auswahl --" :value exit))
 
 (defbabylon-entry toggle-mode-item frame-io-table german
-  '("-- Aendere Modus --" :value mode
-    #+:lispm :font #+:lispm fonts:cptfontb
-    ))
+  '("-- Aendere Modus --" :value mode))
 
 (defbabylon-entry unknown-frame-while-defining-fstr frame-io-table german
   "Bei der Definition von ~A ~S:~%~A ist kein bekannter Frame der Wissensbasis ~S")
@@ -228,8 +221,5 @@
 
 (defbabylon-entry ask-slot-fstr  frame-io-table german
   "~%~3TWelchen Wert hat ~S von ~S: ")
-
-#+sbcl
-(named-readtables:in-readtable :standard)
 
 ;;; eof

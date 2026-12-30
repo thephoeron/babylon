@@ -23,9 +23,6 @@
 ;;           mini-prolog-processor adds trace facilities to those of
 ;;           basic-prolog-processor.
 
-#+sbcl
-(named-readtables:in-readtable :fare-quasiquote)
-
 ;;--------------------------------------------------------------------------
 ;;                  FLAVOR MINI-PROLOG-MIXIN
 ;;--------------------------------------------------------------------------
@@ -208,8 +205,5 @@ the instance is bound to the instance variable prolog-processor."
 (defun set-prolog-trace-options ()
   (and (warn-if-no-prolog)
        (send-kb :set-prolog-trace-options)))
-
-#+sbcl
-(named-readtables:in-readtable :standard)
 
 ;;; eof

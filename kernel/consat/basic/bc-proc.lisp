@@ -3,9 +3,6 @@
 
 (in-package "BABYLON")
 
-#+sbcl
-(named-readtables:in-readtable :fare-quasiquote)
-
 ;
 ;
 ;		constraint processor
@@ -63,10 +60,5 @@
     (cond ((get-object-of-c-assoc primitive-c-assoc))
 	  ((get-object-of-c-assoc compound-c-assoc))
 	  (t nil))))
-
-#-:FMCS(compile-$flavor-$methods basic-constraint-processor)
-
-#+sbcl
-(named-readtables:in-readtable :standard)
 
 ;;; eof

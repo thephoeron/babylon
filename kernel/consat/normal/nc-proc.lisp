@@ -3,9 +3,6 @@
 
 (in-package "BABYLON")
 
-#+sbcl
-(named-readtables:in-readtable :fare-quasiquote)
-
 
 
 
@@ -66,10 +63,5 @@
 	  ((get-object-of-c-assoc compound-c-assoc))
 	  (($send self :get-restrictions c-name))
 	  (t nil))))
-
-#-:FMCS(compile-$flavor-$methods normal-constraint-processor)
-
-#+sbcl
-(named-readtables:in-readtable :standard)
 
 ;;; eof

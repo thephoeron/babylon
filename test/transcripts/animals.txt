@@ -1,0 +1,202 @@
+samples/kbs/animals.lisp: rules that chain backward over free text. The user
+thinks of a giraffe, then of a tiger, with every trace on.
+
+BABYLON> (load "samples/kbs/animals.lisp")
+=> T
+BABYLON> (send-kb :start-kb)
+
+     Is this true: ANIMAL HAS HAIR {no}
+     Is this true: ANIMAL GIVES MILK {yes}
+     Is this true: ANIMAL EATS MEAT {no}
+     Is this true: ANIMAL HAS POINTED TEETH {yes}
+     Is this true: ANIMAL HAS CLAWS {no}
+     Is this true: ANIMAL HAS HOOFS {yes}
+     Is this true: ANIMAL HAS LONG NECK {yes}
+     Is this true: ANIMAL HAS LONG LEGS {yes}
+     Is this true: ANIMAL HAS DARK SPOTS {yes}
+
+hypotheses verified:
+   (ANIMAL IS GIRAFFE)
+
+following assertions are true:
+   (ANIMAL IS GIRAFFE)
+   (ANIMAL HAS DARK SPOTS)
+   (ANIMAL HAS LONG LEGS)
+   (ANIMAL HAS LONG NECK)
+   (ANIMAL IS UNGULATE)
+   (ANIMAL HAS HOOFS)
+   (ANIMAL HAS POINTED TEETH)
+   (ANIMAL IS MAMMAL)
+   (ANIMAL GIVES MILK)
+=> NIL
+BABYLON> (send-kb :reset-kb)
+=> T
+BABYLON> (send-kb :toggle-system-trace)
+=> T
+BABYLON> (send-kb :toggle-rule-trace)
+=> T
+BABYLON> (send-kb :start-kb)
+
+
+ ->> Hypothesis = (ANIMAL IS TIGER).
+
+ META <- RULE: :RECALL (ANIMAL IS TIGER)
+ META -> FREE-TEXT :RECALL  (ANIMAL IS TIGER)
+ Attempt to verify (ANIMAL IS TIGER).
+ -> Trying Rule [IDENTIFY IDENTIFY10] FORWARD
+ META <- RULE: :RECALL (ANIMAL IS MAMMAL)
+ META -> FREE-TEXT :RECALL  (ANIMAL IS MAMMAL)
+ -> Trying Rule [IDENTIFY IDENTIFY10] BACKWARD
+ META <- RULE: :RECALL (ANIMAL IS MAMMAL)
+ META -> FREE-TEXT :RECALL  (ANIMAL IS MAMMAL)
+ Attempt to verify (ANIMAL IS MAMMAL).
+ -> Trying Rule [IDENTIFY IDENTIFY1] FORWARD
+ META <- RULE: :RECALL (ANIMAL HAS HAIR)
+ META -> FREE-TEXT :RECALL  (ANIMAL HAS HAIR)
+ -> Trying Rule [IDENTIFY IDENTIFY2] FORWARD
+ META <- RULE: :RECALL (ANIMAL GIVES MILK)
+ META -> FREE-TEXT :RECALL  (ANIMAL GIVES MILK)
+ -> Trying Rule [IDENTIFY IDENTIFY1] BACKWARD
+ META <- RULE: :RECALL (ANIMAL HAS HAIR)
+ META -> FREE-TEXT :RECALL  (ANIMAL HAS HAIR)
+ Attempt to verify (ANIMAL HAS HAIR).
+ ## [IDENTIFY IDENTIFY1] asks user for (ANIMAL HAS HAIR)
+ META <- RULE: :ASK (ANIMAL HAS HAIR)
+ META -> FREE-TEXT :ASK  (ANIMAL HAS HAIR)
+     Is this true: ANIMAL HAS HAIR {yes}
+ META <- RULE: :RECALL (ANIMAL HAS HAIR)
+ META -> FREE-TEXT :RECALL  (ANIMAL HAS HAIR)
+ -> Rule [IDENTIFY IDENTIFY1] $CONCLUDEs (ANIMAL IS MAMMAL).
+ META <- RULE: :REMEMBER (ANIMAL IS MAMMAL)
+ META -> FREE-TEXT :REMEMBER  (ANIMAL IS MAMMAL)
+ META <- RULE: :RECALL (ANIMAL IS CARNIVORE)
+ META -> FREE-TEXT :RECALL  (ANIMAL IS CARNIVORE)
+ Attempt to verify (ANIMAL IS CARNIVORE).
+ -> Trying Rule [IDENTIFY IDENTIFY5] FORWARD
+ META <- RULE: :RECALL (ANIMAL EATS MEAT)
+ META -> FREE-TEXT :RECALL  (ANIMAL EATS MEAT)
+ -> Trying Rule [IDENTIFY IDENTIFY6] FORWARD
+ META <- RULE: :RECALL (ANIMAL HAS POINTED TEETH)
+ META -> FREE-TEXT :RECALL  (ANIMAL HAS POINTED TEETH)
+ -> Trying Rule [IDENTIFY IDENTIFY5] BACKWARD
+ META <- RULE: :RECALL (ANIMAL EATS MEAT)
+ META -> FREE-TEXT :RECALL  (ANIMAL EATS MEAT)
+ Attempt to verify (ANIMAL EATS MEAT).
+ ## [IDENTIFY IDENTIFY5] asks user for (ANIMAL EATS MEAT)
+ META <- RULE: :ASK (ANIMAL EATS MEAT)
+ META -> FREE-TEXT :ASK  (ANIMAL EATS MEAT)
+     Is this true: ANIMAL EATS MEAT {yes}
+ META <- RULE: :RECALL (ANIMAL EATS MEAT)
+ META -> FREE-TEXT :RECALL  (ANIMAL EATS MEAT)
+ -> Rule [IDENTIFY IDENTIFY5] $CONCLUDEs (ANIMAL IS CARNIVORE).
+ META <- RULE: :REMEMBER (ANIMAL IS CARNIVORE)
+ META -> FREE-TEXT :REMEMBER  (ANIMAL IS CARNIVORE)
+ META <- RULE: :RECALL (ANIMAL HAS TAWNY COLOR)
+ META -> FREE-TEXT :RECALL  (ANIMAL HAS TAWNY COLOR)
+ Attempt to verify (ANIMAL HAS TAWNY COLOR).
+ ## [IDENTIFY IDENTIFY10] asks user for (ANIMAL HAS TAWNY COLOR)
+ META <- RULE: :ASK (ANIMAL HAS TAWNY COLOR)
+ META -> FREE-TEXT :ASK  (ANIMAL HAS TAWNY COLOR)
+     Is this true: ANIMAL HAS TAWNY COLOR {yes}
+ META <- RULE: :RECALL (ANIMAL HAS TAWNY COLOR)
+ META -> FREE-TEXT :RECALL  (ANIMAL HAS TAWNY COLOR)
+ META <- RULE: :RECALL (ANIMAL HAS BLACK STRIPES)
+ META -> FREE-TEXT :RECALL  (ANIMAL HAS BLACK STRIPES)
+ Attempt to verify (ANIMAL HAS BLACK STRIPES).
+ ## [IDENTIFY IDENTIFY10] asks user for (ANIMAL HAS BLACK STRIPES)
+ META <- RULE: :ASK (ANIMAL HAS BLACK STRIPES)
+ META -> FREE-TEXT :ASK  (ANIMAL HAS BLACK STRIPES)
+     Is this true: ANIMAL HAS BLACK STRIPES {yes}
+ META <- RULE: :RECALL (ANIMAL HAS BLACK STRIPES)
+ META -> FREE-TEXT :RECALL  (ANIMAL HAS BLACK STRIPES)
+ -> Rule [IDENTIFY IDENTIFY10] $CONCLUDEs (ANIMAL IS TIGER).
+ META <- RULE: :REMEMBER (ANIMAL IS TIGER)
+ META -> FREE-TEXT :REMEMBER  (ANIMAL IS TIGER)
+
+hypotheses verified:
+   (ANIMAL IS TIGER)
+
+following assertions are true:
+   (ANIMAL IS TIGER)
+   (ANIMAL HAS BLACK STRIPES)
+   (ANIMAL HAS TAWNY COLOR)
+   (ANIMAL IS CARNIVORE)
+   (ANIMAL EATS MEAT)
+   (ANIMAL IS MAMMAL)
+   (ANIMAL HAS HAIR)
+=> NIL
+BABYLON> (send-kb :toggle-system-trace)
+=> NIL
+BABYLON> (send-kb :explain-results)
+
+ The results are :
+ 1 (ANIMAL IS TIGER)
+ 2 (ANIMAL HAS BLACK STRIPES)
+ 3 (ANIMAL HAS TAWNY COLOR)
+ 4 (ANIMAL IS CARNIVORE)
+ 5 (ANIMAL EATS MEAT)
+ 6 (ANIMAL IS MAMMAL)
+ 7 (ANIMAL HAS HAIR)
+***********************************************************************
+*        0 no selection                                               *
+*  MENU:   further explanations                                       *
+*        1  No.                                                       *
+*        2  How ?                                                     *
+*        3  How all ?                                                 *
+*        4  Print Rule                                                *
+***********************************************************************
+  --->   {2}
+***********************************************************************
+*        0 no selection                                               *
+*  MENU:   How which fact ?                                           *
+*        1  ****  E X I T ****                                        *
+*                                                                     *
+*        3 (ANIMAL IS TIGER)                                          *
+*        4 (ANIMAL HAS BLACK STRIPES)                                 *
+*        5 (ANIMAL HAS TAWNY COLOR)                                   *
+*        6 (ANIMAL IS CARNIVORE)                                      *
+*        7 (ANIMAL EATS MEAT)                                         *
+*        8 (ANIMAL IS MAMMAL)                                         *
+*        9 (ANIMAL HAS HAIR)                                          *
+***********************************************************************
+  --->   {3}
+ (ANIMAL IS TIGER) was $CONCLUDEd by IDENTIFY IDENTIFY10.
+***********************************************************************
+*        0 no selection                                               *
+*  MENU:   How which fact ?                                           *
+*        1  ****  E X I T ****                                        *
+*                                                                     *
+*        3 (ANIMAL IS TIGER)                                          *
+*        4 (ANIMAL HAS BLACK STRIPES)                                 *
+*        5 (ANIMAL HAS TAWNY COLOR)                                   *
+*        6 (ANIMAL IS CARNIVORE)                                      *
+*        7 (ANIMAL EATS MEAT)                                         *
+*        8 (ANIMAL IS MAMMAL)                                         *
+*        9 (ANIMAL HAS HAIR)                                          *
+***********************************************************************
+  --->   {7}
+ You said that (ANIMAL EATS MEAT) is true.
+***********************************************************************
+*        0 no selection                                               *
+*  MENU:   How which fact ?                                           *
+*        1  ****  E X I T ****                                        *
+*                                                                     *
+*        3 (ANIMAL IS TIGER)                                          *
+*        4 (ANIMAL HAS BLACK STRIPES)                                 *
+*        5 (ANIMAL HAS TAWNY COLOR)                                   *
+*        6 (ANIMAL IS CARNIVORE)                                      *
+*        7 (ANIMAL EATS MEAT)                                         *
+*        8 (ANIMAL IS MAMMAL)                                         *
+*        9 (ANIMAL HAS HAIR)                                          *
+***********************************************************************
+  --->   {1}
+***********************************************************************
+*        0 no selection                                               *
+*  MENU:   further explanations                                       *
+*        1  No.                                                       *
+*        2  How ?                                                     *
+*        3  How all ?                                                 *
+*        4  Print Rule                                                *
+***********************************************************************
+  --->   {1}
+=> T

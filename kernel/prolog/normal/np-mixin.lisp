@@ -11,9 +11,6 @@
 
 ;; AUTHOR:   Eckehard Gross
 
-#+sbcl
-(named-readtables:in-readtable :fare-quasiquote)
-
 
 
 (def$flavor normal-prolog-mixin
@@ -58,6 +55,3 @@
 (defun display-prooftree ()
   (and (warn-if-no-prolog)
        (send-current-knowledge-base :display-prooftree)))
-
-#+sbcl
-(named-readtables:in-readtable :standard)

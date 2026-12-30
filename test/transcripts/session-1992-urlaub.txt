@@ -1,0 +1,279 @@
+From a session with BABYLON 2.2 on a Unix workstation, recorded by dribble and
+kept in this repository's history. Three applications for leave, through the menus.
+
+BABYLON> (load "samples/kbs/urlaub.lisp")
+=> T
+BABYLON> (send-kb :apropos "RUN")
+=> (:RUN)
+BABYLON> (send-kb :run)
+
+***********************************************************************
+*        0 no selection                                               *
+*  MENU:                                                              *
+*           KB Operations                                             *
+*        2  Start Current KB                                          *
+*        3  Reset Current KB                                          *
+*        4  Toggle System Trace                                       *
+*                                                                     *
+*        6  Describe Current KB                                       *
+*        7  Suspend                                                   *
+*        8  Exit                                                      *
+*        9  Object Operations                                         *
+*        10  Rule Operations                                          *
+*        11  Clause Operations                                        *
+*          ------------------------                                   *
+*        13  Submenu                                                  *
+*          ------------------------                                   *
+***********************************************************************
+  --->   {6}
+
+****** State of Knowledge Base URLAUB ******
+
+- Number of FRAMES:                   6
+- Number of INSTANCES:                12
+- Number of RULE SETS:                3
+  - Number of RULES in rule set
+    :EINGANGS-KONTROLLE               4
+  - Number of RULES in rule set
+    :GENEHMIGUNG                      4
+  - Number of RULES in rule set
+    :AUSGANG                          2
+- Total number of RULES:              10
+- Number of CLAUSES:                  1
+
+***********************************************************************
+*        0 no selection                                               *
+*  MENU:                                                              *
+*           KB Operations                                             *
+*        2  Start Current KB                                          *
+*        3  Reset Current KB                                          *
+*        4  Toggle System Trace                                       *
+*                                                                     *
+*        6  Describe Current KB                                       *
+*        7  Suspend                                                   *
+*        8  Exit                                                      *
+*        9  Object Operations                                         *
+*        10  Rule Operations                                          *
+*        11  Clause Operations                                        *
+*          ------------------------                                   *
+*        13  Submenu                                                  *
+*          ------------------------                                   *
+***********************************************************************
+  --->   {2}
+===>  Start URLAUB
+      System Trace OFF
+      Rule Trace OFF
+      Prolog Trace OFF
+
+     [Type e to confirm]  {e}
+
+          ******  STARTING URLAUB  ******
+
+
+doing :Eingangs-Kontrolle
+----- aktueller Antrag --------
+
+  Antragssteller   =  Franco di Primio
+  Urlaubsvertreter =  Peter Henne
+Ist der Antrag vom Institutsleiter unterzeichnet worden ? {ja}
+Wieviele Tage Urlaub sind von Franco di Primio beantragt ? {23}
+doing :Genehmigung
+Der Antrag von Franco di Primio fuer 23 Tage Urlaub ist genehmigt.
+Rest Urlaub = 7 Tage.
+doing :Ausgang
+Bearbeitung des Antrages abgeschlossen.
+
+***********************************************************************
+*        0 no selection                                               *
+*  MENU:                                                              *
+*           KB Operations                                             *
+*        2  Start Current KB                                          *
+*        3  Reset Current KB                                          *
+*        4  Toggle System Trace                                       *
+*                                                                     *
+*        6  Describe Current KB                                       *
+*        7  Suspend                                                   *
+*        8  Exit                                                      *
+*        9  Object Operations                                         *
+*        10  Rule Operations                                          *
+*        11  Clause Operations                                        *
+*          ------------------------                                   *
+*        13  Submenu                                                  *
+*          ------------------------                                   *
+***********************************************************************
+  --->   {2}
+===>  Start URLAUB
+      System Trace OFF
+      Rule Trace OFF
+      Prolog Trace OFF
+
+     [Type e to confirm]  {e}
+
+          ******  STARTING URLAUB  ******
+
+
+doing :Eingangs-Kontrolle
+----- aktueller Antrag --------
+
+  Antragssteller   =  Peter Henne
+  Urlaubsvertreter =  Franco di Primio
+Ist der Antrag vom Institutsleiter unterzeichnet worden ? {ja}
+Wieviele Tage Urlaub sind von Peter Henne beantragt ? {50}
+doing :Genehmigung
+doing :Ausgang
+Der Urlaub beantragt von Peter Henne mit Vertreter Franco di Primio ist NICHT-GENEHMIGT.
+Urlaubsvertreter selbst in Urlaub.
+beantragte Tage > Urlaubs-Konto.
+Der Antrag muss neu gestellt werden.
+
+***********************************************************************
+*        0 no selection                                               *
+*  MENU:                                                              *
+*           KB Operations                                             *
+*        2  Start Current KB                                          *
+*        3  Reset Current KB                                          *
+*        4  Toggle System Trace                                       *
+*                                                                     *
+*        6  Describe Current KB                                       *
+*        7  Suspend                                                   *
+*        8  Exit                                                      *
+*        9  Object Operations                                         *
+*        10  Rule Operations                                          *
+*        11  Clause Operations                                        *
+*          ------------------------                                   *
+*        13  Submenu                                                  *
+*          ------------------------                                   *
+***********************************************************************
+  --->   {9}
+***********************************************************************
+*        0 no selection                                               *
+*  MENU:                                                              *
+*           KB Operations                                             *
+*        2  Start Current KB                                          *
+*        3  Reset Current KB                                          *
+*        4  Toggle System Trace                                       *
+*                                                                     *
+*        6  Describe Current KB                                       *
+*        7  Suspend                                                   *
+*        8  Exit                                                      *
+*        9  Object Operations                                         *
+*        10  Rule Operations                                          *
+*        11  Clause Operations                                        *
+*          ------------------------                                   *
+*        13  Submenu                                                  *
+*          ------------------------                                   *
+*        15 Inspect Frames                                            *
+*        16 Inspect Instances                                         *
+***********************************************************************
+  --->   {15}
+***********************************************************************
+*        0 no selection                                               *
+*  MENU:    Describe which FRAME ?                                    *
+*        1 INSTITUT-FRAME                                             *
+*        2 MITARBEITER-FRAME                                          *
+*        3 ANTRAG-STELLER-FRAME                                       *
+*        4 URLAUBS-ANTRAG-FRAME                                       *
+*        5 EINGANGS-FRAME                                             *
+*        6 AUSGANGS-FRAME                                             *
+*        7 -- exit select --                                          *
+***********************************************************************
+  --->   {2}
+Frame: MITARBEITER-FRAME
+Slots: NAME TELEFON INSTITUT
+Supers:
+Behaviors:  :IST-IN-URLAUB
+Instances: URLAUBS-VERTRETER
+
+***********************************************************************
+*        0 no selection                                               *
+*  MENU:    Describe which FRAME ?                                    *
+*        1 INSTITUT-FRAME                                             *
+*        2 MITARBEITER-FRAME                                          *
+*        3 ANTRAG-STELLER-FRAME                                       *
+*        4 URLAUBS-ANTRAG-FRAME                                       *
+*        5 EINGANGS-FRAME                                             *
+*        6 AUSGANGS-FRAME                                             *
+*        7 -- exit select --                                          *
+***********************************************************************
+  --->   {5}
+Frame: EINGANGS-FRAME
+Slots: ANTRAG-SCHLANGE LAUFENDES-PAAR
+Supers:
+Behaviors:  :NEXT   :EMPTY   :DEQUEUE
+Instances: EINGANGSKORB
+
+***********************************************************************
+*        0 no selection                                               *
+*  MENU:    Describe which FRAME ?                                    *
+*        1 INSTITUT-FRAME                                             *
+*        2 MITARBEITER-FRAME                                          *
+*        3 ANTRAG-STELLER-FRAME                                       *
+*        4 URLAUBS-ANTRAG-FRAME                                       *
+*        5 EINGANGS-FRAME                                             *
+*        6 AUSGANGS-FRAME                                             *
+*        7 -- exit select --                                          *
+***********************************************************************
+  --->   {7}
+***********************************************************************
+*        0 no selection                                               *
+*  MENU:                                                              *
+*           KB Operations                                             *
+*        2  Start Current KB                                          *
+*        3  Reset Current KB                                          *
+*        4  Toggle System Trace                                       *
+*                                                                     *
+*        6  Describe Current KB                                       *
+*        7  Suspend                                                   *
+*        8  Exit                                                      *
+*        9  Object Operations                                         *
+*        10  Rule Operations                                          *
+*        11  Clause Operations                                        *
+*          ------------------------                                   *
+*        13  Submenu                                                  *
+*          ------------------------                                   *
+*        15 Inspect Frames                                            *
+*        16 Inspect Instances                                         *
+***********************************************************************
+  --->   {2}
+===>  Start URLAUB
+      System Trace OFF
+      Rule Trace OFF
+      Prolog Trace OFF
+
+     [Type e to confirm]  {e}
+
+          ******  STARTING URLAUB  ******
+
+
+doing :Eingangs-Kontrolle
+----- aktueller Antrag --------
+
+  Antragssteller   =  Karl Wittur
+  Urlaubsvertreter =  Tom Gordon
+Ist der Antrag vom Institutsleiter unterzeichnet worden ? {nein}
+Der Urlaub beantragt von Karl Wittur mit Vertreter Tom Gordon ist NICHT-GENEHMIGT.
+Unterschrift des Institutsleiters fehlt.
+Der Antrag muss neu gestellt werden.
+
+***********************************************************************
+*        0 no selection                                               *
+*  MENU:                                                              *
+*           KB Operations                                             *
+*        2  Start Current KB                                          *
+*        3  Reset Current KB                                          *
+*        4  Toggle System Trace                                       *
+*                                                                     *
+*        6  Describe Current KB                                       *
+*        7  Suspend                                                   *
+*        8  Exit                                                      *
+*        9  Object Operations                                         *
+*        10  Rule Operations                                          *
+*        11  Clause Operations                                        *
+*          ------------------------                                   *
+*        13  Submenu                                                  *
+*          ------------------------                                   *
+*        15 Inspect Frames                                            *
+*        16 Inspect Instances                                         *
+***********************************************************************
+  --->   {8}
+=> :EXIT

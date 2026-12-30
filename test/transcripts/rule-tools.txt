@@ -1,0 +1,614 @@
+The rule processor's traces, browser and explanations.
+
+BABYLON> (def-kb-configuration ruletoolc
+           (:procs normal-rule-mixin normal-frame-mixin normal-prolog-mixin lisp-mixin free-text-mixin)
+           (:interface normal-interface-mixin))
+=> RULETOOLC
+BABYLON> (def-kb-instance ruletool-kb ruletoolc)
+=> RULETOOL-KB
+BABYLON> (defrule-set wiring
+           (w1 ($and (switch is on) (not (fuse is blown))) ($conclude (current flows)))
+           (w2 ($or (current flows) (battery works)) ($conclude (lamp is lit)))
+           (w3 ($and (lamp is lit)) ($conclude (hall is bright) (people can read))))
+=> (RULE-SET WIRING DEFINED FOR RULETOOL-KB)
+BABYLON> (defrule-set repairs
+           (r1 ($and (fuse is blown)) ($conclude (replace the fuse)))
+           (r2 (?and (bulb is dead)) ($conclude (replace the bulb))))
+=> (RULE-SET REPAIRS DEFINED FOR RULETOOL-KB)
+BABYLON> (send-kb :toggle-rule-trace)
+=> T
+BABYLON> (send-kb :rule-trace)
+=> T
+BABYLON> (send-kb :set-rule-trace-mode 'back)
+=> BACK
+BABYLON> (test-hypotheses 1 '((people can read)) 'wiring)
+
+     Is this true: SWITCH IS ON {yes}
+     Is this true: FUSE IS BLOWN {no}
+=> ((PEOPLE CAN READ))
+BABYLON> (send-kb :display-rule-trace)
+
+
+
+ ->> Hypothesis = (PEOPLE CAN READ).
+
+ Attempt to verify (PEOPLE CAN READ).
+ -> Trying Rule [WIRING W3] FORWARD
+ -> Trying Rule [WIRING W3] BACKWARD
+ Attempt to verify (LAMP IS LIT).
+ -> Trying Rule [WIRING W2] FORWARD
+ -> Trying Rule [WIRING W2] BACKWARD
+ Attempt to verify (CURRENT FLOWS).
+ -> Trying Rule [WIRING W1] FORWARD
+ -> Trying Rule [WIRING W1] BACKWARD
+ Attempt to verify (SWITCH IS ON).
+ ## [WIRING W1] asks user for (SWITCH IS ON)
+ Attempt to verify (FUSE IS BLOWN).
+ ## [WIRING W1] asks user for (FUSE IS BLOWN)
+ -> Rule [WIRING W1] $CONCLUDEs (CURRENT FLOWS).
+ -> Rule [WIRING W2] $CONCLUDEs (LAMP IS LIT).
+ -> Rule [WIRING W3] $CONCLUDEs (HALL IS BRIGHT).
+ -> Rule [WIRING W3] $CONCLUDEs (PEOPLE CAN READ).
+=> T
+BABYLON> (send-kb :display-rules-used)
+
+
+ -> Rule [WIRING W1] $CONCLUDEs (CURRENT FLOWS).
+ -> Rule [WIRING W2] $CONCLUDEs (LAMP IS LIT).
+ -> Rule [WIRING W3] $CONCLUDEs (HALL IS BRIGHT).
+ -> Rule [WIRING W3] $CONCLUDEs (PEOPLE CAN READ).
+=> T
+BABYLON> (send-kb :display-rules-tried)
+
+
+ -> Trying Rule [WIRING W3] FORWARD
+ -> Trying Rule [WIRING W3] BACKWARD
+ -> Trying Rule [WIRING W2] FORWARD
+ -> Trying Rule [WIRING W2] BACKWARD
+ -> Trying Rule [WIRING W1] FORWARD
+ -> Trying Rule [WIRING W1] BACKWARD
+=> T
+BABYLON> (send-kb :display-rules-asking)
+
+
+ ## [WIRING W1] asks user for (SWITCH IS ON)
+ ## [WIRING W1] asks user for (FUSE IS BLOWN)
+=> T
+BABYLON> (send-kb :call-rule-trace-displayer)
+
+
+
+ ->> Hypothesis = (PEOPLE CAN READ).
+
+ Attempt to verify (PEOPLE CAN READ).
+ -> Trying Rule [WIRING W3] FORWARD
+ -> Trying Rule [WIRING W3] BACKWARD
+ Attempt to verify (LAMP IS LIT).
+ -> Trying Rule [WIRING W2] FORWARD
+ -> Trying Rule [WIRING W2] BACKWARD
+ Attempt to verify (CURRENT FLOWS).
+ -> Trying Rule [WIRING W1] FORWARD
+ -> Trying Rule [WIRING W1] BACKWARD
+ Attempt to verify (SWITCH IS ON).
+ ## [WIRING W1] asks user for (SWITCH IS ON)
+ Attempt to verify (FUSE IS BLOWN).
+ ## [WIRING W1] asks user for (FUSE IS BLOWN)
+ -> Rule [WIRING W1] $CONCLUDEs (CURRENT FLOWS).
+ -> Rule [WIRING W2] $CONCLUDEs (LAMP IS LIT).
+ -> Rule [WIRING W3] $CONCLUDEs (HALL IS BRIGHT).
+ -> Rule [WIRING W3] $CONCLUDEs (PEOPLE CAN READ).
+=> T
+BABYLON> (send-kb :set-rule-trace-options)
+
+***********************************************************************
+*        0 no selection                                               *
+*  MENU:   Select Rule Trace Options                                  *
+*        1 - Exit -                                                   *
+*        2 Immediate Trace                                            *
+*        3 Background Trace                                           *
+*        4 Combined Trace                                             *
+*                                                                     *
+*        6 Mark all Rules                                             *
+*        7 Select Rules                                               *
+*        8 Modify Selection                                           *
+*                                                                     *
+*        10 Complete Trace                                            *
+*        11 Rules Used                                                *
+*        12 Rules Tried                                               *
+*          -----------------------                                    *
+*        14 Display Rule Trace                                        *
+***********************************************************************
+  --->   {0}
+***********************************************************************
+*        0 no selection                                               *
+*  MENU:   Select Rule Trace Options                                  *
+*        1 - Exit -                                                   *
+*        2 Immediate Trace                                            *
+*        3 Background Trace                                           *
+*        4 Combined Trace                                             *
+*                                                                     *
+*        6 Mark all Rules                                             *
+*        7 Select Rules                                               *
+*        8 Modify Selection                                           *
+*                                                                     *
+*        10 Complete Trace                                            *
+*        11 Rules Used                                                *
+*        12 Rules Tried                                               *
+*          -----------------------                                    *
+*        14 Display Rule Trace                                        *
+***********************************************************************
+  --->   {1}
+=> NIL
+BABYLON> (send-kb :select-rules-for-tracing)
+
+***********************************************************************
+*        0 no selection                                               *
+*  MENU:    Select rule set                                           *
+*        1 WIRING                                                     *
+*        2 REPAIRS                                                    *
+*        3 -- EXIT MENUE --                                           *
+***********************************************************************
+  --->   {1}
+***********************************************************************
+*        0 no selection                                               *
+*  MENU:    Mark rules from rule set WIRING                           *
+*        1 Show all                                                   *
+*        2 Hide all                                                   *
+*        3 Toggle mark                                                *
+*        4 Exit                                                       *
+***********************************************************************
+  --->   {1}
+***********************************************************************
+*        0 no selection                                               *
+*  MENU:    Select rule set                                           *
+*        1 WIRING                                                     *
+*        2 REPAIRS                                                    *
+*        3 -- EXIT MENUE --                                           *
+***********************************************************************
+  --->   {2}
+***********************************************************************
+*        0 no selection                                               *
+*  MENU:    Mark rules from rule set REPAIRS                          *
+*        1 Show all                                                   *
+*        2 Hide all                                                   *
+*        3 Toggle mark                                                *
+*        4 Exit                                                       *
+***********************************************************************
+  --->   {3}
+***********************************************************************
+* MENU:     toggle mark for rules from REPAIRS                        *
+*          Rules marked by # will occur in trace                      *
+*        1 # R1                                                       *
+*        2 # R2                                                       *
+***********************************************************************
+  ---> {1}
+***********************************************************************
+*        0 no selection                                               *
+*  MENU:    Select rule set                                           *
+*        1 WIRING                                                     *
+*        2 REPAIRS                                                    *
+*        3 -- EXIT MENUE --                                           *
+***********************************************************************
+  --->   {2}
+***********************************************************************
+*        0 no selection                                               *
+*  MENU:    Mark rules from rule set REPAIRS                          *
+*        1 Show all                                                   *
+*        2 Hide all                                                   *
+*        3 Toggle mark                                                *
+*        4 Exit                                                       *
+***********************************************************************
+  --->   {2}
+***********************************************************************
+*        0 no selection                                               *
+*  MENU:    Select rule set                                           *
+*        1 WIRING                                                     *
+*        2 REPAIRS                                                    *
+*        3 -- EXIT MENUE --                                           *
+***********************************************************************
+  --->   {1}
+***********************************************************************
+*        0 no selection                                               *
+*  MENU:    Mark rules from rule set WIRING                           *
+*        1 Show all                                                   *
+*        2 Hide all                                                   *
+*        3 Toggle mark                                                *
+*        4 Exit                                                       *
+***********************************************************************
+  --->   {4}
+=> T
+BABYLON> (send-kb :mark-all 'show)
+=> T
+BABYLON> (send-kb :set-rule-trace-mode 'comb)
+=> COMB
+BABYLON> (find-implications 'repairs)
+
+ -> Trying Rule [REPAIRS R1] FORWARD
+ -> Trying Rule [REPAIRS R2] FORWARD
+ ## [REPAIRS R2] asks user for (BULB IS DEAD)
+     Is this true: BULB IS DEAD {no}
+=> NIL
+BABYLON> (send-kb :display-rule-trace)
+
+
+
+ ->> Hypothesis = (PEOPLE CAN READ).
+
+ Attempt to verify (PEOPLE CAN READ).
+ -> Trying Rule [WIRING W3] FORWARD
+ -> Trying Rule [WIRING W3] BACKWARD
+ Attempt to verify (LAMP IS LIT).
+ -> Trying Rule [WIRING W2] FORWARD
+ -> Trying Rule [WIRING W2] BACKWARD
+ Attempt to verify (CURRENT FLOWS).
+ -> Trying Rule [WIRING W1] FORWARD
+ -> Trying Rule [WIRING W1] BACKWARD
+ Attempt to verify (SWITCH IS ON).
+ ## [WIRING W1] asks user for (SWITCH IS ON)
+ Attempt to verify (FUSE IS BLOWN).
+ ## [WIRING W1] asks user for (FUSE IS BLOWN)
+ -> Rule [WIRING W1] $CONCLUDEs (CURRENT FLOWS).
+ -> Rule [WIRING W2] $CONCLUDEs (LAMP IS LIT).
+ -> Rule [WIRING W3] $CONCLUDEs (HALL IS BRIGHT).
+ -> Rule [WIRING W3] $CONCLUDEs (PEOPLE CAN READ).
+ -> Trying Rule [REPAIRS R1] FORWARD
+ -> Trying Rule [REPAIRS R2] FORWARD
+ ## [REPAIRS R2] asks user for (BULB IS DEAD)
+=> T
+BABYLON> (send-kb :inspect-terms)
+
+***********************************************************************
+*        0 no selection                                               *
+*  MENU:    Which rule set to inspect ?                               *
+*        1  WIRING set                                                *
+*        2  REPAIRS set                                               *
+*                                                                     *
+*        4 Do nothing                                                 *
+***********************************************************************
+  --->   {1}
+***********************************************************************
+*        0 no selection                                               *
+*  MENU:    What match type do you want to select the terms ?         *
+*                                                                     *
+*        2  Find All Terms                                            *
+*        3  Match First Element                                       *
+*        4  Match Second Element                                      *
+*        5  Match First and Second                                    *
+*                                                                     *
+*                                                                     *
+*        8  E X I T                                                   *
+***********************************************************************
+  --->   {0}
+***********************************************************************
+*        0 no selection                                               *
+*  MENU:    What match type do you want to select the terms ?         *
+*                                                                     *
+*        2  Find All Terms                                            *
+*        3  Match First Element                                       *
+*        4  Match Second Element                                      *
+*        5  Match First and Second                                    *
+*                                                                     *
+*                                                                     *
+*        8  E X I T                                                   *
+***********************************************************************
+  --->   {2}
+***********************************************************************
+* MENU:     There are 7 terms in the WIRING rules.
+
+ Which ones do you want to inspect ?
+                                                                      *
+*        1 (SWITCH IS ON)                                             *
+*        2 (NOT (FUSE IS BLOWN))                                      *
+*        3 (CURRENT FLOWS)                                            *
+*        4 (BATTERY WORKS)                                            *
+*        5 (LAMP IS LIT)                                              *
+*        6 (HALL IS BRIGHT)                                           *
+*        7 (PEOPLE CAN READ)                                          *
+***********************************************************************
+  ---> {1 3}
+***********************************************************************
+*        0 no selection                                               *
+*  MENU:    Print rules for which term ?                              *
+*        1 (SWITCH IS ON)                                             *
+*        2 (CURRENT FLOWS)                                            *
+*                                                                     *
+*        4 Do nothing                                                 *
+***********************************************************************
+  --->   {0}
+***********************************************************************
+*        0 no selection                                               *
+*  MENU:    Print rules for which term ?                              *
+*        1 (SWITCH IS ON)                                             *
+*        2 (CURRENT FLOWS)                                            *
+*                                                                     *
+*        4 Do nothing                                                 *
+***********************************************************************
+  --->   {4}
+***********************************************************************
+*        0 no selection                                               *
+*  MENU:    Which rule set to inspect ?                               *
+*        1  WIRING set                                                *
+*        2  REPAIRS set                                               *
+*                                                                     *
+*        4 Do nothing                                                 *
+***********************************************************************
+  --->   {2}
+***********************************************************************
+*        0 no selection                                               *
+*  MENU:    What match type do you want to select the terms ?         *
+*                                                                     *
+*        2  Find All Terms                                            *
+*        3  Match First Element                                       *
+*        4  Match Second Element                                      *
+*        5  Match First and Second                                    *
+*                                                                     *
+*                                                                     *
+*        8  E X I T                                                   *
+***********************************************************************
+  --->   {3}
+***********************************************************************
+*        0 no selection                                               *
+*  MENU:    Choose a first element for match:                         *
+*        1 FUSE                                                       *
+*        2 REPLACE                                                    *
+*        3 BULB                                                       *
+*                                                                     *
+*        5 Do nothing                                                 *
+***********************************************************************
+  --->   {0}
+***********************************************************************
+*        0 no selection                                               *
+*  MENU:    Choose a first element for match:                         *
+*        1 FUSE                                                       *
+*        2 REPLACE                                                    *
+*        3 BULB                                                       *
+*                                                                     *
+*        5 Do nothing                                                 *
+***********************************************************************
+  --->   {2}
+***********************************************************************
+* MENU:     There are 2 terms in the REPAIRS rules.
+
+ Which ones do you want to inspect ?
+                                                                      *
+*        1 (REPLACE THE FUSE)                                         *
+*        2 (REPLACE THE BULB)                                         *
+***********************************************************************
+  ---> {1 2}
+***********************************************************************
+*        0 no selection                                               *
+*  MENU:    Print rules for which term ?                              *
+*        1 (REPLACE THE FUSE)                                         *
+*        2 (REPLACE THE BULB)                                         *
+*                                                                     *
+*        4 Do nothing                                                 *
+***********************************************************************
+  --->   {4}
+***********************************************************************
+*        0 no selection                                               *
+*  MENU:    Which rule set to inspect ?                               *
+*        1  WIRING set                                                *
+*        2  REPAIRS set                                               *
+*                                                                     *
+*        4 Do nothing                                                 *
+***********************************************************************
+  --->   {2}
+***********************************************************************
+*        0 no selection                                               *
+*  MENU:    What match type do you want to select the terms ?         *
+*                                                                     *
+*        2  Find All Terms                                            *
+*        3  Match First Element                                       *
+*        4  Match Second Element                                      *
+*        5  Match First and Second                                    *
+*                                                                     *
+*                                                                     *
+*        8  E X I T                                                   *
+***********************************************************************
+  --->   {4}
+***********************************************************************
+*        0 no selection                                               *
+*  MENU:    Choose one of the slots:                                  *
+*        1 IS                                                         *
+*        2 THE                                                        *
+*                                                                     *
+*        4 Do nothing                                                 *
+***********************************************************************
+  --->   {2}
+***********************************************************************
+* MENU:     There are 2 terms in the REPAIRS rules.
+
+ Which ones do you want to inspect ?
+                                                                      *
+*        1 (REPLACE THE FUSE)                                         *
+*        2 (REPLACE THE BULB)                                         *
+***********************************************************************
+  ---> {1 2}
+***********************************************************************
+*        0 no selection                                               *
+*  MENU:    Print rules for which term ?                              *
+*        1 (REPLACE THE FUSE)                                         *
+*        2 (REPLACE THE BULB)                                         *
+*                                                                     *
+*        4 Do nothing                                                 *
+***********************************************************************
+  --->   {4}
+***********************************************************************
+*        0 no selection                                               *
+*  MENU:    Which rule set to inspect ?                               *
+*        1  WIRING set                                                *
+*        2  REPAIRS set                                               *
+*                                                                     *
+*        4 Do nothing                                                 *
+***********************************************************************
+  --->   {2}
+***********************************************************************
+*        0 no selection                                               *
+*  MENU:    What match type do you want to select the terms ?         *
+*                                                                     *
+*        2  Find All Terms                                            *
+*        3  Match First Element                                       *
+*        4  Match Second Element                                      *
+*        5  Match First and Second                                    *
+*                                                                     *
+*                                                                     *
+*        8  E X I T                                                   *
+***********************************************************************
+  --->   {5}
+***********************************************************************
+*        0 no selection                                               *
+*  MENU:    Choose a first element for match:                         *
+*        1 FUSE                                                       *
+*        2 REPLACE                                                    *
+*        3 BULB                                                       *
+*                                                                     *
+*        5 Do nothing                                                 *
+***********************************************************************
+  --->   {2}
+***********************************************************************
+*        0 no selection                                               *
+*  MENU:    Choose one of the slots:                                  *
+*        1 THE                                                        *
+*                                                                     *
+*        3 Do nothing                                                 *
+***********************************************************************
+  --->   {1}
+***********************************************************************
+* MENU:     There are 2 terms in the REPAIRS rules.
+
+ Which ones do you want to inspect ?
+                                                                      *
+*        1 (REPLACE THE FUSE)                                         *
+*        2 (REPLACE THE BULB)                                         *
+***********************************************************************
+  ---> {1 2}
+***********************************************************************
+*        0 no selection                                               *
+*  MENU:    Print rules for which term ?                              *
+*        1 (REPLACE THE FUSE)                                         *
+*        2 (REPLACE THE BULB)                                         *
+*                                                                     *
+*        4 Do nothing                                                 *
+***********************************************************************
+  --->   {4}
+***********************************************************************
+*        0 no selection                                               *
+*  MENU:    Which rule set to inspect ?                               *
+*        1  WIRING set                                                *
+*        2  REPAIRS set                                               *
+*                                                                     *
+*        4 Do nothing                                                 *
+***********************************************************************
+  --->   {1}
+***********************************************************************
+*        0 no selection                                               *
+*  MENU:    What match type do you want to select the terms ?         *
+*                                                                     *
+*        2  Find All Terms                                            *
+*        3  Match First Element                                       *
+*        4  Match Second Element                                      *
+*        5  Match First and Second                                    *
+*                                                                     *
+*                                                                     *
+*        8  E X I T                                                   *
+***********************************************************************
+  --->   {8}
+***********************************************************************
+*        0 no selection                                               *
+*  MENU:    Which rule set to inspect ?                               *
+*        1  WIRING set                                                *
+*        2  REPAIRS set                                               *
+*                                                                     *
+*        4 Do nothing                                                 *
+***********************************************************************
+  --->   {4}
+=> T
+BABYLON> (send-kb :print-rule)
+
+***********************************************************************
+*        0 no selection                                               *
+*  MENU:    In which rule set is the rule to print ?                  *
+*        1  WIRING set                                                *
+*        2  REPAIRS set                                               *
+*                                                                     *
+*        4 Do nothing                                                 *
+***********************************************************************
+  --->   {0}
+***********************************************************************
+*        0 no selection                                               *
+*  MENU:    In which rule set is the rule to print ?                  *
+*        1  WIRING set                                                *
+*        2  REPAIRS set                                               *
+*                                                                     *
+*        4 Do nothing                                                 *
+***********************************************************************
+  --->   {4}
+=> NIL
+BABYLON> (send-rule :needed-to-show '(current flows) nil)
+
+***********************************************************************
+*        0 no selection                                               *
+*  MENU:                                                              *
+*           (CURRENT FLOWS) is hypothesis                             *
+***********************************************************************
+  --->   {0}
+=> NIL
+BABYLON> (send-rule :needed-to-show '(current flows) '($conclude (hall is bright)))
+
+***********************************************************************
+*        0 no selection                                               *
+*  MENU:    (CURRENT FLOWS) is needed to $CONCLUDE:                   *
+*          (HALL IS BRIGHT)                                           *
+***********************************************************************
+  --->   {0}
+=> NIL
+BABYLON> (send-rule :get-last-status-identifier '(switch is on))
+=> :USER-YES
+BABYLON> (send-rule :get-last-status-identifier '(moon is full))
+=> :UNDETERMINED
+BABYLON> (send-rule :get-last-status-identifier '(current flows))
+=> :RULE-ACTION
+BABYLON> (send-rule :get-input-type '(switch is on))
+=> (("<INPUT USER>"))
+BABYLON> (send-rule :get-input-type '(current flows))
+=> (("<INPUT WIRING>"))
+BABYLON> (send-rule :compute-tree '(current flows) (send-rule :get-rule-set 'wiring))
+=> ("(CURRENT FLOWS)" ("<W1> $AND" ("(SWITCH IS ON)" ("<INPUT USER>")) ("NOT" ("(FUSE IS BLOWN)" ("<INPUT USER>")))))
+BABYLON> (send-rule :compute-why-not-tree '(replace the fuse) (send-rule :get-rule-set 'repairs)
+             (lambda (message term) (send-rule message term)))
+=> ("(REPLACE THE FUSE) :UNDETERMINED" ("<R1> $AND" ("(FUSE IS BLOWN) :USER-NO")))
+BABYLON> (send-rule :how-ultimately '(current flows))
+
+===> [Type e to continue]  {e}
+=> :OK
+BABYLON> (let ((rules (send-rule :get-rule-set 'wiring)))
+           (send-rule :why '(hall is bright) (third (rest rules)) rules :action))
+
+ Now I am evaluating rule WIRING W3.
+ Since $AND
+ (LAMP IS LIT)
+ I have to $CONCLUDE
+ (HALL IS BRIGHT)
+ (PEOPLE CAN READ)
+***********************************************************************
+*        0 no selection                                               *
+*  MENU:   further explanations                                       *
+*        1  No.                                                       *
+*        2  How ?                                                     *
+*        3  How all ?                                                 *
+*        4  Print Rule                                                *
+***********************************************************************
+  --->   {1}
+=> T
+BABYLON> (send-rule :get-current-rule-set-name)
+=> NIL
+BABYLON> (let ((rules (copy-tree (send-rule :get-rule-set 'wiring))))
+           (send-rule :add-rule (list 'w4 '($true) '($conclude (day breaks))) rules)
+           (send-rule :kill-rule (fourth rules) rules)
+           (mapcar #'first (rest rules)))
+=> (W1 W2 W4)
+BABYLON> (progn (send-rule :modify-rule 'repairs '(r2 ($true) ($conclude (replace the bulb))))
+                (send-rule :get-rule 'repairs 'r2))
+=> (R2 ($TRUE) ($CONCLUDE (REPLACE THE BULB)))
+BABYLON> (send-rule :get-rule-names 'wiring)
+=> (W1 W2 W3)

@@ -2,9 +2,6 @@
 
 (in-package "BABYLON")
 
-#+sbcl
-(named-readtables:in-readtable :fare-quasiquote)
-
 ;
 ;		ABARBEITUNG VON RESTRICTION NETS
 ;
@@ -396,8 +393,5 @@
 	      (get-net-var info-assoc)
 	      (get-var-info-values info-assoc))))
 	net-spec))
-
-#+sbcl
-(named-readtables:in-readtable :standard)
 
 ;;; eof

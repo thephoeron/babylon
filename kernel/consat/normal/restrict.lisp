@@ -3,9 +3,6 @@
 
 (in-package "BABYLON")
 
-#+sbcl
-(named-readtables:in-readtable :fare-quasiquote)
-
 
 ;
 ;		HILFSFUNKTIONEN FUER RESTRICTION NETS
@@ -378,9 +375,6 @@ Jeder Slot in einem Restriction-Net erhaelt einen solchen."))
   (cond ((undetermined-slot-value-p slot-value)
 	 'unconstrained)
 	(T (list slot-value))))
-
-#+sbcl
-(named-readtables:in-readtable :standard)
 
 
 ;;; eof

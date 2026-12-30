@@ -11,9 +11,6 @@
 
 ;; AUTHOR:   F. di P R I M I O, J. W A L T H E R
 
-#+sbcl
-(named-readtables:in-readtable :fare-quasiquote)
-
 
 
 
@@ -328,16 +325,14 @@ It provides the development environment for the rule paradigma."))
   (declare (fixnum item-len))
   (let ((str (format nil (getentry rule-fstr rule-io-table) rule-name)))
     `(,(COMPLETE-TO-N str (- item-len (length str)))
-      :no-select t #+:lispm :font #+:lispm fonts:medfnb
-      )))
+      :no-select t)))
 
 
 (defun make-op-header (op item-len side)
   (declare (fixnum item-len))
   (let ((str (format nil " ~S  ~S" side op)))
     `(,(COMPLETE-TO-N str (- item-len (length str)))
-      :no-select t #+:lispm :font #+:lispm fonts:medfnb
-      )))
+      :no-select t)))
 
 
 (defun make-term-item (term mode rules item-len spaces-for-item)
@@ -441,9 +436,6 @@ It provides the development environment for the rule paradigma."))
     (when rule-choice
       ($send self :display-rule rule-choice rule-set-choice)
       ($send self :print-rule rule-set-choice))))
-
-#+sbcl
-(named-readtables:in-readtable :standard)
 
 
 ;;; eof

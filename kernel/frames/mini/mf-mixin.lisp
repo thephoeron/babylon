@@ -25,9 +25,6 @@
 ;;           generating frames which allow that possible values are specified
 ;;           for the :value property of their slots.
 
-#+sbcl
-(named-readtables:in-readtable :fare-quasiquote)
-
 ;;--------------------------------------------------------------------------
 ;;                   FLAVOR MINI-FRAME-MIXIN
 ;;--------------------------------------------------------------------------
@@ -46,6 +43,3 @@ that possible values are specified for the :value property of their slots."))
 				       :meta-processor self)))
 
 (assign-typefkt 'frame-type 'mini-frame-mixin)
-
-#+sbcl
-(named-readtables:in-readtable :standard)

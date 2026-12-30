@@ -1,0 +1,7 @@
+# Lisp sources and transcripts have LF on every platform. The tables of messages
+# hold strings with ~ or ~@ at the end of a line, and FORMAT on SBCL, CMUCL, CLISP
+# and ABCL refuses such a string when a carriage return stands there.
+*.lisp text eol=lf
+*.asd  text eol=lf
+*.kb   text eol=lf
+/test/transcripts/**/*.txt text eol=lf

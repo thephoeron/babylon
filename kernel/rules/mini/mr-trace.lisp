@@ -13,9 +13,6 @@
 ;; DATE:     December 1988
 ;;
 
-#+sbcl
-(named-readtables:in-readtable :fare-quasiquote)
-
 
 ;; contents: a flavor which realizes tracing for the rule processor.
 
@@ -285,6 +282,3 @@ rule-interpreter."))
 	  ($send meta-processor :display-trace-element trace-element)))))
 
 ;;;------------------------------------------------------------------------
-
-#+sbcl
-(named-readtables:in-readtable :standard)

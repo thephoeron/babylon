@@ -12,9 +12,6 @@
 
 ;; AUTHORS:  Franco di Primio, Eckehard Gross, Juergen Walther
 
-#+sbcl
-(named-readtables:in-readtable :fare-quasiquote)
-
 
 (def$flavor normal-rule-mixin
 	((explanation-window nil)
@@ -86,8 +83,5 @@ Actually only the results of rule processor actions are explained."
 Actually only the results of rule processor actions are explained."
   (declare (ignore ignore))
   (send-kb :explain-results))
-
-#+sbcl
-(named-readtables:in-readtable :standard)
 
 ;;; eof

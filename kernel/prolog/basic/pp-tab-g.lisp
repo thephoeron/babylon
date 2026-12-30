@@ -11,9 +11,6 @@
 
 ;; AUTHOR:   Eckehard Gross
 
-#+sbcl
-(named-readtables:in-readtable :fare-quasiquote)
-
 
 ;;; generate hash-table ;;;;;;;;;;;;;;;;;;
 
@@ -254,27 +251,19 @@
   "~S KLAUSEL (oder ~:C) = ")
 
 (defbabylon-entry suspend-item prolog-io-table german
-  '("- SUSPEND MENUE -" :value suspend
-    #+:lispm :font #+:lispm fonts:cptfontb
-    ))
+  '("- SUSPEND MENUE -" :value suspend))
 
 (defbabylon-entry exit-listing-item prolog-io-table german
-  '("- EXIT LISTING -" :value exit
-    #+:lispm :font #+:lispm fonts:cptfontb
-    ))
+  '("- EXIT LISTING -" :value exit))
 
 (defbabylon-entry select-axset-str prolog-io-table german
   " Waehle Klauselmenge aus ")
 
 (defbabylon-entry all-item prolog-io-table german
-  '("--- ALLE ---" :value all
-    #+:lispm :font #+:lispm fonts:cptfontb
-    ))
+  '("--- ALLE ---" :value all))
 
 (defbabylon-entry exit-menu-item prolog-io-table german
-  '("-- EXIT MENUE --" :value exit
-    #+:lispm :font #+:lispm fonts:cptfontb
-    ))
+  '("-- EXIT MENUE --" :value exit))
 
 (defbabylon-entry which-pred-fstr prolog-io-table german
   " Welches Praedikat aus ~S ?")
@@ -298,14 +287,10 @@
   " ZURUECK zu ~S ")
 
 (defbabylon-entry exit-inspect-item prolog-io-table german
-  '("-- EXIT INSPECT --" :value exit
-    #+:lispm :font #+:lispm fonts:cptfontb
-    ))
+  '("-- EXIT INSPECT --" :value exit))
 
 (defbabylon-entry exit-list-item prolog-io-table german
-  '("-- EXIT LIST --" :value exit
-    #+:lispm :font #+:lispm fonts:cptfontb
-    ))
+  '("-- EXIT LIST --" :value exit))
 
 (defbabylon-entry edit-clauses-str prolog-io-table german
   " Editiere Klauseln der Klauselmenge: ")
@@ -469,8 +454,5 @@
     (" " :no-select t)
     ("Zeige Einstellung" :value :show-trace-status
      :documentation "Zeige ausgewaehlte Optionen an")))
-
-#+sbcl
-(named-readtables:in-readtable :standard)
 
 ;;; eof

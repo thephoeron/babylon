@@ -1,0 +1,113 @@
+From a session with BABYLON 2.2 on a Unix workstation, recorded by dribble and
+kept in this repository's history. The user asks for help at the first question,
+for the menu at most others, and once types a word that is no answer.
+
+BABYLON> (load "samples/kbs/reactor.lisp")
+=> T
+BABYLON> (send-kb :start-kb)
+
+   What's the value of TEMPERATURE of PRIMARY-COOLING-SYSTEM: {?}
+***********************************************************************
+* MENU:     Show Explanations on                                      *
+*        1  CONTEXT                                                   *
+***********************************************************************
+  ---> {1}
+
+ Now I am evaluating rule :CHECK RULE2.
+ If (PRIMARY-COOLING-SYSTEM TEMPERATURE = INCREASING) is true,
+ then I can $CONCLUDE
+ (SECONDARY-COOLING-SYSTEM HEAT-TRANSFER = INADEQUATE)
+===> [Type e to continue]  {e}
+   What's the value of TEMPERATURE of PRIMARY-COOLING-SYSTEM: {!}
+***********************************************************************
+*        0 no selection                                               *
+*  MENU:    Choose one of:                                            *
+*        1  EXPLAIN                                                   *
+*           Expected Value  = INCREASING                              *
+*                                                                     *
+*        4 DECREASING                                                 *
+*        5 INCREASING                                                 *
+***********************************************************************
+  --->   {5}INCREASING
+   What's the value of FLOW of FEEDWATER-PUMP1: {!}
+***********************************************************************
+*        0 no selection                                               *
+*  MENU:    Choose one of:                                            *
+*        1  EXPLAIN                                                   *
+*           Expected Value  = LOW                                     *
+*                                                                     *
+*        4 LOW                                                        *
+*        5 HIGH                                                       *
+***********************************************************************
+  --->   {5}HIGH
+   What's the value of LEVEL of STEAM-GENERATOR1: {!}
+***********************************************************************
+*        0 no selection                                               *
+*  MENU:    Choose one of:                                            *
+*        1  EXPLAIN                                                   *
+*           Expected Value  = DECREASING                              *
+*                                                                     *
+*        4 DECREASING                                                 *
+*        5 INCREASING                                                 *
+***********************************************************************
+  --->   {4}DECREASING
+   What's the value of PRESSURE of PRIMARY-COOLING-SYSTEM: {!}
+***********************************************************************
+*        0 no selection                                               *
+*  MENU:    Choose one of:                                            *
+*        1  EXPLAIN                                                   *
+*           Expected Value  = DECREASING                              *
+*                                                                     *
+*        4 DECREASING                                                 *
+*        5 INCREASING                                                 *
+***********************************************************************
+  --->   {4}DECREASING
+   What's the value of STATUS of HPIS: {unsinn}
+***********************************************************************
+*        0 no selection                                               *
+*  MENU:    Choose one of:                                            *
+*        1  EXPLAIN                                                   *
+*           Expected Value  = ON                                      *
+*                                                                     *
+*        4 ON                                                         *
+*        5 OFF                                                        *
+***********************************************************************
+  --->   {4}ON
+   What's the value of RADIATION of CONTAINMENT-VESSEL1: {!}
+***********************************************************************
+*        0 no selection                                               *
+*  MENU:    Choose one of:                                            *
+*        1  EXPLAIN                                                   *
+*           Expected Value  = HIGH                                    *
+*                                                                     *
+*        4 HIGH                                                       *
+*        5 LOW                                                        *
+***********************************************************************
+  --->   {4}HIGH
+   What's the value of PRESSURE of CONTAINMENT-VESSEL1: {!}
+***********************************************************************
+*        0 no selection                                               *
+*  MENU:    Choose one of:                                            *
+*        1  EXPLAIN                                                   *
+*           Expected Value  = HIGH                                    *
+*                                                                     *
+*        4 HIGH                                                       *
+*        5 LOW                                                        *
+***********************************************************************
+  --->   {4}HIGH
+
+following assertions are true:
+   (ACCIDENT1 TYPE = LOSS-OF-COOLANT)
+   (CONTAINMENT-VESSEL1 INTEGRITY = CHALLENGED)
+   (CONTAINMENT-VESSEL1 PRESSURE = HIGH)
+   (CONTAINMENT-VESSEL1 RADIATION = HIGH)
+   (PRIMARY-COOLING-SYSTEM INTEGRITY = CHALLENGED)
+   (HPIS STATUS = ON)
+   (PRIMARY-COOLING-SYSTEM PRESSURE = DECREASING)
+   (STEAM-GENERATOR1 INVENTORY = INADEQUATE)
+   (STEAM-GENERATOR1 LEVEL = DECREASING)
+   (SECONDARY-COOLING-SYSTEM HEAT-TRANSFER = INADEQUATE)
+   (PRIMARY-COOLING-SYSTEM TEMPERATURE = INCREASING)
+
+the type of accident is loss of coolant.
+=> NIL

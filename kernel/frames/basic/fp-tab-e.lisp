@@ -16,9 +16,6 @@
 ;This is the English version of all the strings and menu-item-lists of
 ;the  frame processor.
 
-#+sbcl
-(named-readtables:in-readtable :fare-quasiquote)
-
 (defbabylon-table frame-io-table english :size 100)
 
 (defbabylon-entry no-delete-permit-error-fstr frame-io-table english
@@ -211,14 +208,10 @@
 	  " META -> FRAME ~S")
 
 (defbabylon-entry exit-select-item frame-io-table english
-  '("-- exit select --" :value exit
-    #+:lispm :font #+:lispm fonts:cptfontb
-    ))
+  '("-- exit select --" :value exit))
 
 (defbabylon-entry toggle-mode-item frame-io-table english
-  '("-- toggle mode --" :value mode
-    #+:lispm :font #+:lispm fonts:cptfontb
-    ))
+  '("-- toggle mode --" :value mode))
 
 (defbabylon-entry unknown-frame-while-defining-fstr frame-io-table english
   "While defining ~A ~S:~%~A is not a known frame of knowledge base ~S")
@@ -228,8 +221,5 @@
 
 (defbabylon-entry ask-slot-fstr  frame-io-table english
   "~%~3TWhat's the value of ~S of ~S: ")
-
-#+sbcl
-(named-readtables:in-readtable :standard)
 
 ;;; eof

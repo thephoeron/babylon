@@ -14,9 +14,6 @@
 ;; This file depends on:  common>*
 ;;                        prolog>basic>axioms
 
-#+sbcl
-(named-readtables:in-readtable :fare-quasiquote)
-
 ;;---------------------------------------------------------------------------
 
 (def$flavor proc-sc-mixin
@@ -389,58 +386,29 @@ a proof of goal."))
 ;;               MACROS FOR RESETTING
 ;;---------------------------------------------------------------------------
 
-#+:SABN(defmacro prepare-reset ()
-  "prepares a goal for backtracking."
-  `(setf init-env-depth ($send prolog-processor :env-depth)))
-
-
-#-:SABN(defmacro prepare-reset ()
+(defmacro prepare-reset ()
   "prepares a goal for backtracking."
   `(setf ($slot 'init-env-depth) ($send ($slot 'prolog-processor) :env-depth)))
 
 
-#+:SABN(defmacro prepare-side-reset ()
-  "prepares a goal causing backtrackable side effects for backtracking."
-  `(progn (setf init-env-depth ($send prolog-processor :env-depth))
-	  ($send prolog-processor :push-goalbox self)))
-
-
-#-:SABN(defmacro prepare-side-reset ()
+(defmacro prepare-side-reset ()
   "prepares a goal causing backtrackable side effects for backtracking."
   `(progn (setf ($slot 'init-env-depth)
 		($send ($slot 'prolog-processor) :env-depth))
 	  ($send ($slot 'prolog-processor) :push-goalbox self)))
 
 
-#+:SABN(defmacro normal-reset ()
-  "resets a goal."
-  `($send prolog-processor :reset-env init-env-depth))
-
-
-#-:SABN(defmacro normal-reset ()
+(defmacro normal-reset ()
   "resets a goal."
   `($send ($slot 'prolog-processor) :reset-env ($slot 'init-env-depth)))
 
 
-#+:SABN(defmacro cut-reset ()
-  "resets a goal in case of cut."
-  `($send prolog-processor :cut-reset init-env-depth))
-
-
-#-:SABN(defmacro cut-reset ()
+(defmacro cut-reset ()
   "resets a goal in case of cut."
   `($send ($slot 'prolog-processor) :cut-reset ($slot 'init-env-depth)))
 
-#+:SABN(defmacro side-reset ()
-  "resets a goal causing backtrackable side effects."
-  `($send prolog-processor :side-reset init-env-depth))
-
-
-#-:SABN(defmacro side-reset ()
+(defmacro side-reset ()
   "resets a goal causing backtrackable side effects."
   `($send ($slot 'prolog-processor) :side-reset ($slot 'init-env-depth)))
-
-#+sbcl
-(named-readtables:in-readtable :standard)
 
 ;;; eof

@@ -1,0 +1,232 @@
+The frame processor: frames, their inheritance, instances, behaviors, possible
+values, active values, questions for a value, and what Prolog can ask about them.
+
+BABYLON> (def-kb-configuration framec
+           (:procs normal-frame-mixin normal-prolog-mixin lisp-mixin)
+           (:interface normal-interface-mixin))
+=> FRAMEC
+BABYLON> (def-kb-instance frame-kb framec)
+=> FRAME-KB
+BABYLON> (defframe thing
+           (slots (color grey :possible-values :symbol)
+                  (weight - :possible-values :number)))
+=> THING
+BABYLON> (defframe vessel
+           (supers thing)
+           (slots (volume 1 :possible-values (:interval 0 100))
+                  (content - :possible-values (:one-of water wine))))
+=> VESSEL
+BABYLON> (defframe jug
+           (supers vessel)
+           (slots (color blue)))
+=> JUG
+BABYLON> (definstance jug1 of jug with weight = 3 content = wine)
+=> JUG1
+BABYLON> (definstance jug2 of jug)
+=> JUG2
+BABYLON> (definstance barrel of vessel with volume = 50)
+=> BARREL
+BABYLON> (list (get-supers 'jug) (sort (copy-list (get-all-supers 'jug)) #'string<)
+               (get-subframes 'thing) (sort (copy-list (get-all-subframes 'thing)) #'string<))
+=> ((VESSEL) (THING VESSEL) (VESSEL) (JUG VESSEL))
+BABYLON> (list (is-frame 'jug) (is-frame 'jug1) (is-frame 'nothing) (is-instance 'jug1) (is-instance 'jug))
+=> (T NIL NIL T NIL)
+BABYLON> (list (sort (copy-list (get-instance-list 'jug)) #'string<)
+               (sort (copy-list (get-all-instances 'vessel)) #'string<))
+=> ((JUG1 JUG2) (BARREL JUG1 JUG2))
+BABYLON> (list (<- jug1 :get 'color) (<- jug1 :get 'weight) (<- jug1 :get 'volume) (<- jug2 :get 'weight))
+=> (BLUE 3 1 -)
+BABYLON> (list (<- jug1 color) (<- jug1 content = wine) (<- jug1 content = water) (<- jug1 color :possible-values))
+=> (BLUE T NIL NIL)
+BABYLON> (list (<- jug1 weight > 2) (<- jug1 weight >= 3) (<- jug1 weight < 3) (<- jug1 weight <= 3))
+=> (T T NIL T)
+BABYLON> (list (<- jug1 weight between (2 4)) (<- jug1 color one-of (red blue)) (<- jug1 color is blue))
+=> (T T T)
+BABYLON> (list (<- jug1 :slots) (<- jug1 :type) (<- jug1 :type 'vessel) (<- jug1 :type 'thing))
+=> ((COLOR WEIGHT VOLUME CONTENT) JUG T T)
+BABYLON> (<- jug1 :set 'color 'red)
+=> RED
+BABYLON> (<- jug1 :put 'weight 4)
+=> 4
+BABYLON> (<- jug1 :put 'weight 'heavy)
+
+The value HEAVY does not satisfy the constraints :NUMBER
+for slot WEIGHT of instance JUG1 of frame FRAME-KB::JUG.
+Do you want to give another value ? (Y or N) {no}n
+=> NIL
+BABYLON> (<- jug1 :put 'weight 'heavy)
+
+The value HEAVY does not satisfy the constraints :NUMBER
+for slot WEIGHT of instance JUG1 of frame FRAME-KB::JUG.
+Do you want to give another value ? (Y or N) {y}y
+
+New value for JUG1 WEIGHT: {7}
+=> 7
+BABYLON> (<- jug1 :get 'weight)
+=> 7
+BABYLON> (<- jug1 weight = 8 :remember)
+=> 8
+BABYLON> (<- jug1 weight = 8 :remember)
+=> NIL
+BABYLON> (<- jug1 weight = 9 :store)
+=> 9
+BABYLON> (defbehavior (vessel :fill) (liquid)
+           (setf ($value 'content) liquid)
+           (<- self :get 'content))
+=> (VESSEL :FILL)
+BABYLON> (defbehavior (jug :before :fill) (liquid)
+           (say "~%Filling a jug with ~A." liquid))
+=> (JUG :BEFORE :FILL)
+BABYLON> (defbehavior (jug :after :fill) (liquid)
+           (say "~%There is ~A in it." liquid))
+=> (JUG :AFTER :FILL)
+BABYLON> (<- jug1 :fill 'water)
+
+Filling a jug with WATER.
+There is WATER in it.
+=> WATER
+BABYLON> (<- jug1 content)
+=> WATER
+BABYLON> (<- barrel :fill 'wine)
+=> WINE
+BABYLON> (define-possible-values-behavior (thing :even) (value) (evenp value))
+=> (FRAME-KB::THING :EVEN)
+BABYLON> (defframe pair (supers thing) (slots (count 2 :possible-values :even)))
+=> PAIR
+BABYLON> (definstance pair1 of pair)
+=> PAIR1
+BABYLON> (<- pair1 :put 'count 4)
+=> 4
+BABYLON> (<- pair1 :put 'count 5)
+
+The value 5 does not satisfy the constraints :EVEN
+for slot COUNT of instance PAIR1 of frame FRAME-KB::PAIR.
+Do you want to give another value ? (Y or N) {n}n
+=> NIL
+BABYLON> (defframe guest
+           (slots (name - :ask ("~%Who is it? "))
+                  (age - :possible-values :number)
+                  (mood - :possible-values (:one-of good bad)
+                          :explain-answers ((good "The guest smiles.") (bad "The guest doesn't.")))
+                  (languages - :possible-values (:some-of english german french))))
+=> GUEST
+BABYLON> (definstance guest1 of guest)
+=> GUEST1
+BABYLON> (<- guest1 :ask 'name)
+
+Who is it? {anna}
+=> ANNA
+BABYLON> (<- guest1 :ask 'age)
+
+   What's the value of AGE of GUEST1: {old}
+The value is expected to satisfy the restriction :NUMBER
+For explanations enter ?
+   What's the value of AGE of GUEST1: {40}
+=> 40
+BABYLON> (<- guest1 :ask 'mood)
+
+   What's the value of MOOD of GUEST1: {!}
+***********************************************************************
+*        0 no selection                                               *
+*  MENU:    Choose one of:                                            *
+*        1  EXPLAIN                                                   *
+*                                                                     *
+*        3 GOOD                                                       *
+*        4 BAD                                                        *
+***********************************************************************
+  --->   {4}BAD
+=> BAD
+BABYLON> (<- guest1 :ask 'languages)
+
+   What's the value of LANGUAGES of GUEST1: {!}
+***********************************************************************
+* MENU:     Choose some of:                                           *
+*        1  EXPLAIN                                                   *
+*                                                                     *
+*        2  ENGLISH                                                   *
+*        3  GERMAN                                                    *
+*        4  FRENCH                                                    *
+***********************************************************************
+  ---> {2 3}(:MULTIPLE-VALUE ENGLISH GERMAN)
+=> (:MULTIPLE-VALUE ENGLISH GERMAN)
+BABYLON> (list (<- guest1 name) (<- guest1 age) (<- guest1 mood) (<- guest1 languages))
+=> (ANNA 40 BAD (:MULTIPLE-VALUE ENGLISH GERMAN))
+BABYLON> (get-value 'guest1 'age)
+=> 40
+BABYLON> (put-value 'guest1 'age 41)
+=> 41
+BABYLON> (defframe counter
+           (slots (count (active-value 0 :count-get :count-put))))
+=> COUNTER
+BABYLON> (defbehavior (counter :count-get) (value active-value property slot)
+           (declare (ignore active-value property slot))
+           (say "~%get ~S" value) value)
+=> (COUNTER :COUNT-GET)
+BABYLON> (defbehavior (counter :count-put) (value active-value property slot)
+           (declare (ignore active-value property slot))
+           (say "~%put ~S" value) value)
+=> (COUNTER :COUNT-PUT)
+BABYLON> (definstance counter1 of counter)
+=> COUNTER1
+BABYLON> (<- counter1 :put 'count 5)
+
+put 5
+=> (ACTIVE-VALUE 5 :COUNT-GET :COUNT-PUT)
+BABYLON> (<- counter1 :get 'count)
+
+get 5
+=> 5
+BABYLON> (reset-instance counter1)
+=> COUNTER1
+BABYLON> (<- counter1 :get 'count)
+
+get 0
+=> 0
+BABYLON> (send-kb :prolog-mult-prove '(guest _x))
+=> (((_X . GUEST1)))
+BABYLON> (send-kb :prolog-mult-prove '(thing jug1))
+=> T
+BABYLON> (send-kb :prolog-mult-prove '(weight jug1 _weight))
+=> (((_WEIGHT . 9)))
+BABYLON> (send-kb :prolog-mult-prove '((frame jug) (instance jug1) (has-super vessel _super)))
+=> (((_SUPER . THING)))
+BABYLON> (send-kb :prolog-mult-prove '(has-slot jug1 _slot))
+=> (((_SLOT . COLOR)) ((_SLOT . WEIGHT)) ((_SLOT . VOLUME)) ((_SLOT . CONTENT)))
+BABYLON> (send-kb :prolog-mult-prove '(has-property weight jug1 _property))
+=> (((_PROPERTY . :VALUE)) ((_PROPERTY . :POSSIBLE-VALUES)))
+BABYLON> (send-kb :prolog-prove '(frame-def _definition) 'vars)
+=> ((_DEFINITION DEFFRAME THING (SLOTS (COLOR GREY :POSSIBLE-VALUES :SYMBOL) (WEIGHT - :POSSIBLE-VALUES :NUMBER))))
+BABYLON> (send-kb :prolog-prove '(instance-def _definition) 'vars)
+=> ((_DEFINITION DEFINSTANCE JUG1 OF JUG WITH WEIGHT = 3 CONTENT = WINE))
+BABYLON> (send-kb :describe-frame 'vessel)
+
+Frame: VESSEL
+Slots: VOLUME CONTENT
+Supers: THING
+Behaviors:  :FILL
+Instances: BARREL
+=> NIL
+BABYLON> (send-kb :describe-instance 'jug1)
+
+Instance: JUG1 of Frame: JUG
+Slot: COLOR
+      :VALUE RED
+Slot: WEIGHT
+      :VALUE 9
+      :POSSIBLE-VALUES :NUMBER
+Slot: VOLUME
+      :VALUE 1
+      :POSSIBLE-VALUES (:INTERVAL 0 100)
+Slot: CONTENT
+      :VALUE WATER
+      :POSSIBLE-VALUES (:ONE-OF WATER WINE)
+=> NIL
+BABYLON> (send-kb :describe-kb)
+
+
+****** State of Knowledge Base FRAME-KB ******
+
+- Number of FRAMES:                   6
+- Number of INSTANCES:                6
+- Number of CLAUSES:                  0
+=> FRAME-KB

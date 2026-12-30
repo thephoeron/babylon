@@ -16,9 +16,6 @@
 ;; contents: a flavor combining basic-rule-processor with a component
 ;;           which provides trace facilities.
 
-#+sbcl
-(named-readtables:in-readtable :fare-quasiquote)
-
 ;;-----------------------------------------------------------------------------
 ;;                   FLAVOR MINI-RULE-PROCESSOR
 ;;-----------------------------------------------------------------------------
@@ -27,10 +24,5 @@
 	    ()
   (rule-trace-mixin basic-rule-processor))
 
-
-#-:FMCS(compile-$flavor-$methods mini-rule-processor)
-
-#+sbcl
-(named-readtables:in-readtable :standard)
 
 ;;; eof

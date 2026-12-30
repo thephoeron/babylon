@@ -31,9 +31,6 @@
 ;;           $TRUE     :BACKWARD                   :true
 ;;           $AND      :FORWARD                    :and-forward
 
-#+sbcl
-(named-readtables:in-readtable :fare-quasiquote)
-
 ;;-----------------------------------------------------------------------------
 ;;                     AUXILARY FUNCTIONS
 ;;-----------------------------------------------------------------------------
@@ -502,8 +499,5 @@ The value of :execute is always true."
                  ($send self :recall action)))
         ((not (IS-UNDETERMINED result)) t)
       ($send self :ask-user action rule rule-set nil :ACTION))))
-
-#+sbcl
-(named-readtables:in-readtable :standard)
 
 ;;; eof

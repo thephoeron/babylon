@@ -1,0 +1,153 @@
+The Prolog processor: system predicates, control, and the ways to ask for a proof.
+
+BABYLON> (def-kb-configuration prologc
+           (:procs normal-prolog-mixin lisp-mixin free-text-mixin)
+           (:interface normal-interface-mixin))
+=> PROLOGC
+BABYLON> (def-kb-instance prolog-kb prologc)
+=> PROLOG-KB
+BABYLON> (defclauses family
+           ((father henry peter))
+           ((father henry mary))
+           ((father peter paul))
+           ((grandfather _x _z) <- (father _x _y) (father _y _z))
+           ((parent _x _y) <- (father _x _y)))
+=> FAMILY
+BABYLON> (load "samples/axsets/set-ax.lisp")
+=> T
+BABYLON> (send-kb :add-axiom-set 'set-axioms)
+=> SET-AXIOMS
+BABYLON> (send-kb :prolog-prove '(father henry _child) 'vars)
+=> ((_CHILD . PETER))
+BABYLON> (send-kb :prolog-prove nil 'vars)
+=> ((_CHILD . MARY))
+BABYLON> (send-kb :prolog-prove nil 'vars)
+=> NIL
+BABYLON> (send-kb :prolog-prove '(grandfather _who paul) 'form)
+=> (GRANDFATHER HENRY PAUL)
+BABYLON> (send-kb :prolog-prove '(grandfather paul _who) 'form)
+=> NIL
+BABYLON> (send-kb :prolog-prove '((member _x (1 2)) (member _y (3 4))) 'bound)
+=> ((_X . 1) (_Y . 3))
+BABYLON> (send-kb :prolog-mult-prove '(parent _x _y))
+=> (((_X . HENRY) (_Y . PETER)) ((_X . HENRY) (_Y . MARY)) ((_X . PETER) (_Y . PAUL)))
+BABYLON> (send-kb :prolog-mult-prove '((member _x (1 2 3)) (member _x (3 2))) 2)
+=> (((_X . 2)) ((_X . 3)))
+BABYLON> (send-kb :prolog-mult-prove '(append _front _back (1 2)))
+=> (((_FRONT) (_BACK 1 2)) ((_FRONT 1) (_BACK 2)) ((_FRONT 1 2) (_BACK)))
+BABYLON> (send-kb :prolog-mult-prove '((member _x (1 2 3)) (cut) (member _y (4 5))))
+=> (((_X . 1) (_Y . 4)) ((_X . 1) (_Y . 5)))
+BABYLON> (send-kb :prolog-mult-prove '(or (= _x 1) (= _x 2) (fail)))
+=> (((_X . 1)) ((_X . 2)))
+BABYLON> (send-kb :prolog-mult-prove '(and (member _x (1 2 3)) (not (= _x 2))))
+=> (((_X . 1)) ((_X . 3)))
+BABYLON> (send-kb :prolog-mult-prove '(once (member _x (1 2 3))))
+=> (((_X . 1)))
+BABYLON> (send-kb :prolog-mult-prove '(cond (member _x (1 2)) (member _y (3 4))))
+=> (((_X . 1) (_Y . 3)) ((_X . 1) (_Y . 4)))
+BABYLON> (send-kb :prolog-mult-prove '((= _goal (member _x (1 2))) (call _goal)))
+=> (((_GOAL MEMBER 1 (1 2)) (_X . 1)) ((_GOAL MEMBER 2 (1 2)) (_X . 2)))
+BABYLON> (send-kb :prolog-mult-prove '((= _goal (member _x (1 2))) _goal))
+=> (((_GOAL MEMBER 1 (1 2)) (_X . 1)) ((_GOAL MEMBER 2 (1 2)) (_X . 2)))
+BABYLON> (send-kb :prolog-mult-prove '((= _pred member) (callpred _pred _x (1 2))))
+=> (((_PRED . MEMBER) (_X . 1)) ((_PRED . MEMBER) (_X . 2)))
+BABYLON> (send-kb :prolog-mult-prove '((= _pred member) (_pred _x (1 2))))
+=> (((_PRED . MEMBER) (_X . 1)) ((_PRED . MEMBER) (_X . 2)))
+BABYLON> (send-kb :prolog-prove '((repeat) (true) (= _x done)) 'vars)
+=> ((_X . DONE))
+BABYLON> (send-kb :prolog-mult-prove '(bagof _child (father henry _child) _children))
+=> (((_CHILD . _CHILD) (_CHILDREN PETER MARY)))
+BABYLON> (send-kb :prolog-mult-prove '(= (_x _y) (a (b _x))))
+=> (((_X . A) (_Y B A)))
+BABYLON> (send-kb :prolog-mult-prove '(/= a b))
+=> T
+BABYLON> (send-kb :prolog-mult-prove '(/= a a))
+=> NIL
+BABYLON> (send-kb :prolog-mult-prove '((== a a) (/== a b)))
+=> T
+BABYLON> (send-kb :prolog-mult-prove '((=.= 2 (+ 1 1)) (=/= 1 2) (< 1 2) (> 2 1) (>= 2 2) (=< 1 2)))
+=> T
+BABYLON> (send-kb :prolog-mult-prove '((is _x (* 6 7)) (integer _x) (atomic _x)))
+=> (((_X . 42)))
+BABYLON> (send-kb :prolog-mult-prove '(integer a))
+=> NIL
+BABYLON> (send-kb :prolog-mult-prove '((atom a) (atomic a) (var _x)))
+=> (((_X . _X)))
+BABYLON> (send-kb :prolog-mult-prove '((= _x a) (var _x)))
+=> NIL
+BABYLON> (send-kb :prolog-mult-prove '(lisp (numberp 1)))
+=> T
+BABYLON> (send-kb :prolog-mult-prove '((= _x (a list)) (write _x) (format "~%~A and ~S" "text" "text")))
+
+(A LIST)
+text and "text"
+=> (((_X A LIST)))
+BABYLON> (send-kb :prolog-mult-prove '((assertz (likes mary wine)) (asserta (likes mary food))))
+=> T
+BABYLON> (send-kb :prolog-mult-prove '(likes mary _x))
+=> (((_X . FOOD)) ((_X . WINE)))
+BABYLON> (send-kb :prolog-mult-prove '(retract (likes mary wine)))
+=> T
+BABYLON> (send-kb :prolog-mult-prove '(likes mary _x))
+=> (((_X . FOOD)))
+BABYLON> (send-kb :prolog-mult-prove '(abolish likes))
+=> T
+BABYLON> (send-kb :prolog-mult-prove '(likes mary _x))
+=> NIL
+BABYLON> (send-kb :prolog-mult-prove '((assume (likes paul tea)) (likes _who tea)))
+=> (((_WHO . PAUL)))
+BABYLON> (send-kb :prolog-mult-prove '(clause (grandfather _x _z)))
+=> NIL
+BABYLON> (send-kb :prolog-mult-prove '(clause ((grandfather _x _z) <- _first _second)))
+=> (((_X . _X) (_Z . _Z) (_FIRST FATHER _X _Y) (_SECOND FATHER _Y _Z)))
+BABYLON> (send-kb :prove-display '(father henry _child) 'vars)
+
+_CHILD = PETER
+=> SUCC
+BABYLON> (send-kb :prove-display '(father henry _child) 'form)
+
+Result: (FATHER HENRY PETER)
+=> SUCC
+BABYLON> (send-kb :prove-display '(father henry nobody) 'vars)
+
+NO
+=> FAIL
+BABYLON> (send-kb :prove-display '(father henry peter) 'vars)
+
+YES
+=> SUCC
+BABYLON> (send-kb :prove-display '(father henry peter) 'status)
+
+Status: SUCC
+=> SUCC
+BABYLON> (send-kb :prove-display '(father henry peter) 'no)
+=> SUCC
+BABYLON> (send-kb :prolog-prove-loop '(father henry _child) 'all 'vars)
+
+_CHILD = PETER
+_CHILD = MARY
+NO
+=> DONE
+BABYLON> (send-kb :prolog-prove-loop '(father henry _child) 1 'vars)
+
+_CHILD = PETER
+=> DONE
+BABYLON> (?- (father henry _child))
+
+_CHILD = PETER{;}
+_CHILD = MARY{;}
+NO
+=> DONE
+BABYLON> (?- (father henry _child))
+
+_CHILD = PETER{.}
+=> DONE
+BABYLON> (send-kb :prolog-mult-prove '(likes _x))
+=> NIL
+BABYLON> (send-kb :describe-kb)
+
+
+****** State of Knowledge Base PROLOG-KB ******
+
+- Number of CLAUSES:                  18
+=> PROLOG-KB

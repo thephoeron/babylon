@@ -21,9 +21,6 @@
 ;; contents: a mixin making the facilities of basic-rule-processor available
 ;;           for a knowledge base.
 
-#+sbcl
-(named-readtables:in-readtable :fare-quasiquote)
-
 ;;-----------------------------------------------------------------------------
 ;;                   FLAVOR BASIC-RULE-MIXIN
 ;;-----------------------------------------------------------------------------
@@ -323,6 +320,3 @@ interpreter is reset."
 (defun send-rule (selector &rest args)
   "Send to current rule-processor."
   (lexpr-$send (send-kb :rule-processor) selector args))
-
-#+sbcl
-(named-readtables:in-readtable :standard)

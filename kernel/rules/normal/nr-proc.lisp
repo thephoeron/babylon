@@ -11,9 +11,6 @@
 
 ;; AUTHOR:   F. di P R I M I O, J. W A L T H E R
 
-#+sbcl
-(named-readtables:in-readtable :fare-quasiquote)
-
 ;; ************** RULE-PROCESSOR *****************
 
 (def$flavor normal-rule-processor
@@ -26,10 +23,5 @@ This flavor combines the rule-interpreter with all those optional
 mixins, the user is wanting to be available. The available mixins include
 the rule-trace-mixin for tracing, rule-explain-mixin for explanations
 and rule-develop-mixin for development support."))
-
-#-:FMCS(compile-$flavor-$methods normal-rule-processor)
-
-#+sbcl
-(named-readtables:in-readtable :standard)
 
 ;;; eof

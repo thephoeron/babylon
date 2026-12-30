@@ -48,42 +48,6 @@ fstr corresponds to the control-string of the format function."
 ;;-----------------------------------------------------------------------------
 
 
-#+(or :LISPM :MCL)
-(def$method (tty-dialog-mixin :babylon-read) (&optional special-keys)
-  "reads in a character or a lisp form from dialog-stream.
-only those characters occurring  in the list special-keys are read."
-  
-  (let ((char (peek-char nil dialog-stream)))
-    (cond ((member char special-keys :test 'char-equal)
-           (clear-input dialog-stream)
-           char)
-          (t (prog1 (read dialog-stream)
-               (clear-input dialog-stream))))))
-
-#+(and :CCL (not :MCL))
-(def$method (tty-dialog-mixin :babylon-read) (&optional (key-list NIL))
-  (ask *top-listener*
-       (loop
-         (multiple-value-bind (message modifiers)
-                              (get-next-key-event 
-                               (format nil "enter ~{~C or ~}type in" key-list))
-           (let ((key (code-char (event-keystroke message modifiers))))
-             (if (not (null key))
-               (if (member key key-list :test 'char-equal) 
-                 (return key)
-                 (progn
-                   (ask *top-listener*
-                        (ed-insert-char key)
-                        (window-update))
-                   (return (read-from-string (read-line)))))))))))
-
-#+:CCL
-(def$method (tty-dialog-mixin :after :babylon-read) (&optional (key-list NIL))
-  #+:MCL (set-mini-buffer *top-listener* " Busy")     
-  #-:MCL(ask *top-listener* (set-mini-buffer " Busy")))
-
-
-#-(or :CCL :LISPM)
 (def$method (tty-dialog-mixin :babylon-read) (&optional special-keys)
   "reads in a character or a lisp form from dialog-stream.
 only those characters occurring  in the list special-keys are read."

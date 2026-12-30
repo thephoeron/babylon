@@ -17,8 +17,7 @@
   :bug-tracker "https://github.com/thephoeron/babylon/issues"
   :license "MIT"
   :version (:read-file-form "VERSION")
-  :depends-on (fmcs
-               (:feature :sbcl fare-quasiquote-extras))
+  :depends-on ((:version "fmcs" "2.4.1"))
   :serial t
   :components ((:file "packages")
                (:module metakernel
@@ -203,7 +202,8 @@
                                                          (:file "ksources")
                                                          (:file "tasks")))))))
                (:file "babylon")
-               (:file "bab-init")))
+               (:file "bab-init"))
+  :in-order-to ((test-op (test-op babylon/test))))
 
 (defsystem babylon/examples
   :description "Examples for the BABYLON system."
@@ -242,14 +242,29 @@
 
 (defsystem babylon/test
   :description "Test suite for the BABYLON system."
-  :author "\"the Phoeron\" Colin J.E. Lupton <thephoeron@protonmail.com>"
+  :author "Claude (Anthropic)"
+  :maintainer "\"the Phoeron\" Colin J.E. Lupton <thephoeron@protonmail.com>"
   :mailto "thephoeron@protonmail.com"
   :homepage "https://thephoeron.github.io/babylon/"
   :source-control (:git "https://github.com/thephoeron/babylon.git")
   :bug-tracker "https://github.com/thephoeron/babylon/issues"
   :license "MIT"
   :version (:read-file-form "VERSION")
-  :depends-on (babylon)
+  :depends-on (babylon "cl-falsify")
   :serial t
   :components ((:module "test"
-                :components ((:file "suite")))))
+                :serial t
+                :components ((:file "package")
+                             (:file "suite")
+                             (:file "transcript")
+                             (:file "consultations")
+                             (:file "processors")
+                             (:file "manuals")
+                             (:file "pages")
+                             (:file "messages")
+                             (:file "mistakes")
+                             (:file "interface")
+                             (:file "repairs")
+                             (:file "defects"))))
+  :perform (test-op (op c)
+             (uiop:symbol-call '#:cl-falsify '#:test-system "BABYLON/TEST:ALL")))

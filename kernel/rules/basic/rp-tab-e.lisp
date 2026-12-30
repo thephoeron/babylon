@@ -15,9 +15,6 @@
 ;;This is the English version of all the strings and menu-item-lists of
 ;;the rule processor.
 
-#+sbcl
-(named-readtables:in-readtable :fare-quasiquote)
-
 
 (defbabylon-table rule-io-table english :size 200)
 
@@ -456,15 +453,11 @@
 
 
 (defbabylon-entry suspend-item rule-io-table  english
-  '("- SUSPEND MENU -" :value suspend
-    #+:lispm :font #+:lispm fonts:cptfontb
-    ))
+  '("- SUSPEND MENU -" :value suspend))
 
 
 (defbabylon-entry exit-menu-item rule-io-table  english
-  '("-- EXIT MENUE --" :value exit
-    #+:lispm :font #+:lispm fonts:cptfontb
-    ))
+  '("-- EXIT MENUE --" :value exit))
 
 
 (defbabylon-entry type-end-to-continue-str rule-io-table  english
@@ -539,8 +532,5 @@
     ("-----------------------" :no-select t)
     ("Display Rule Trace" :value :call-rule-trace-displayer
      :documentation "Display stored rule trace according to the display options set.")))
-
-#+sbcl
-(named-readtables:in-readtable :standard)
 
 ;;; eof

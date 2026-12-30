@@ -2,9 +2,6 @@
 
 (in-package "BABYLON")
 
-#+sbcl
-(named-readtables:in-readtable :fare-quasiquote)
-
 ;;           Copyright   1986, 1985 and 1984    BY
 ;;           G M D
 ;;           Postfach 1240
@@ -256,8 +253,5 @@
 (defun translate-answer (answer)
   (or (car (rassoc answer (getentry possible-answers babylon-io-table)))
       answer))
-
-#+sbcl
-(named-readtables:in-readtable :standard)
 
 ;;; eof

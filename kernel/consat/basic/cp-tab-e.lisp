@@ -2,9 +2,6 @@
 
 (in-package "BABYLON")
 
-#+sbcl
-(named-readtables:in-readtable :fare-quasiquote)
-
 ;;;     TABELLE FUER CONSTRAINT-MELDUNGEN (english)
 ;;;
 
@@ -21,7 +18,6 @@
 (defbabylon-entry main-constraint-item constraint-io-table english
 	  '("Constraint Operations"
 	    :funcall constraint-operations
-	    #+:LISPM :font #+:LISPM fonts:hl12b
 	    :documentation "a menue of constraint operations"))
 
 
@@ -236,6 +232,3 @@
 
 (defbabylon-entry toggle-trace-modes constraint-io-table english
     "select constraints to toggle trace mode")
-
-#+sbcl
-(named-readtables:in-readtable :standard)

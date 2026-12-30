@@ -13,9 +13,6 @@
 ;;  ted required
 ;;
 
-#+sbcl
-(named-readtables:in-readtable :fare-quasiquote)
-
 ;;-----------------------------------------------------------------------------
 ;;                   FLAVOR RULE-EXPLAIN-MIXIN
 ;;-----------------------------------------------------------------------------
@@ -477,8 +474,5 @@
            (cons (concatenate 'string
                               (getentry rule-ted-str rule-io-table) ": " root-name)
                  (cons root-name (rest string-tree))))))
-
-#+sbcl
-(named-readtables:in-readtable :standard)
 
 ;;; eof

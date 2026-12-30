@@ -12,9 +12,6 @@
 
 ;; AUTHORS:  Franco di Primio, Eckehard Gross, Juergen Walther
 
-#+sbcl
-(named-readtables:in-readtable :fare-quasiquote)
-
 ;;;;;;;;; MIXIN FOR POSSIBLE and active VALUES ;;;;;;;;;;;;;;;;;;;;;;;;
 
 (def$flavor normal-frame-mixin
@@ -29,6 +26,3 @@ generates a different type of frame processor."))
 				       :meta-processor self)))
 
 (assign-typefkt 'frame-type 'normal-frame-mixin)
-
-#+sbcl
-(named-readtables:in-readtable :standard)

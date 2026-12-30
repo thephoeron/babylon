@@ -13,9 +13,6 @@
 
 ;; provisorisch   rest in np-devel-rest
 
-#+sbcl
-(named-readtables:in-readtable :fare-quasiquote)
-
 (def$flavor ax-develop-mixin
 	   ()
 	   ()
@@ -87,8 +84,7 @@
 		(,(format nil
 			  (getentry clauses-for-pred prolog-io-table)
 			  (first goal))
-		 :no-select t
-		 #+:lispm :font #+:lispm fonts:medfnb)
+		 :no-select t)
 		("" :no-select t)
 		,@(mapcan #'(lambda (a-clause)
 			      (make-rec-clause-items a-clause
@@ -102,10 +98,8 @@
 		      `((,(format nil
 				  (getentry back-to-fstr prolog-io-table)
 				  previous-predicate)
-			 :value :back
-			 #+:lispm :font #+:lispm fonts:medfnb)))
-		(" EXIT " :value :exit
-		 #+:lispm :font #+:lispm fonts:medfnb)
+			 :value :back)))
+		(" EXIT " :value :exit)
 		("" :no-select t)))
 
      A  (setq choice ($send meta-processor :choose-from-menu item-list))
@@ -155,8 +149,5 @@ to select a predicate from the selected axiom set."
   "displays in a momentary menu the clauses
    of predicate <predicate> in axiom set <axiom-set>"
   ($send self :mom-show-premise (list predicate) (list axiom-set)))
-
-#+sbcl
-(named-readtables:in-readtable :standard)
 
 ;;; eof

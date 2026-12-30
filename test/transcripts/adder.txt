@@ -1,0 +1,14 @@
+samples/kbs/adder.lisp: constraints on numbers.
+
+BABYLON> (load "samples/kbs/adder.lisp")
+=> T
+BABYLON> (satisfy adder :globally :with a = (:one-of 1 2 3 4) b = (:one-of 9 10))
+=> (((A 1) (B 9) (C 10)) ((A 1) (B 10) (C 11)) ((A 2) (B 9) (C 11)) ((A 2) (B 10) (C 12)) ((A 3) (B 9) (C 12)) ((A 3) (B 10) (C 13)) ((A 4) (B 9) (C 13)) ((A 4) (B 10) (C 14)))
+BABYLON> (send-kb :describe-kb)
+
+
+****** State of Knowledge Base ADDER ******
+
+- Number of PRIMITIVE CONSTRAINTS:    4
+- Number of CONSTRAINT NETS:          2
+=> ADDER

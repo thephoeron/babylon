@@ -1,0 +1,136 @@
+From a session with BABYLON 2.2 on a Unix workstation, recorded by dribble and
+kept in this repository's history. The pretty printer of each Lisp breaks these
+lines in its own places. In 1992 the package of ISIT was MCS, not FMCS.
+
+BABYLON> (load "samples/kbs/adder.lisp")
+=> T
+BABYLON> (send-kb :run)
+
+***********************************************************************
+*        0 no selection                                               *
+*  MENU:                                                              *
+*           KB Operations                                             *
+*        2  Start Current KB                                          *
+*        3  Reset Current KB                                          *
+*        4  Toggle System Trace                                       *
+*                                                                     *
+*        6  Describe Current KB                                       *
+*        7  Suspend                                                   *
+*        8  Exit                                                      *
+*        9  Constraint Operations                                     *
+*          ------------------------                                   *
+*        11  Submenu                                                  *
+*          ------------------------                                   *
+***********************************************************************
+  --->   {9}
+***********************************************************************
+*        0 no selection                                               *
+*  MENU:                                                              *
+*           KB Operations                                             *
+*        2  Start Current KB                                          *
+*        3  Reset Current KB                                          *
+*        4  Toggle System Trace                                       *
+*                                                                     *
+*        6  Describe Current KB                                       *
+*        7  Suspend                                                   *
+*        8  Exit                                                      *
+*        9  Constraint Operations                                     *
+*          ------------------------                                   *
+*        11  Submenu                                                  *
+*          ------------------------                                   *
+*        13 Define Constraint                                         *
+*        14 Display Constraint                                        *
+*        15 Satisfy Constraint Locally                                *
+*        16 Satisfy Constraint Globally                               *
+*        17 Trace Mode                                                *
+***********************************************************************
+  --->   {14}
+***********************************************************************
+*        0 no selection                                               *
+*  MENU:   choose type                                                *
+*        1 do nothing                                                 *
+*                                                                     *
+*        3 primitive                                                  *
+*        4 compound                                                   *
+***********************************************************************
+  --->   {3}
+***********************************************************************
+*        0 no selection                                               *
+*  MENU:   enter constraint name                                      *
+*        1 do nothing                                                 *
+*                                                                     *
+*        3 AMPEL                                                      *
+*        4 EQUAL                                                      *
+*        5 MULTIPLIER                                                 *
+*        6 ADDER                                                      *
+***********************************************************************
+  --->   {6}
+
+(DEFCONSTRAINT ADDER (:TYPE PRIMITIVE) (:INTERFACE A B C)
+               (:RELATION (:PATTERN (A B (+ A B)) :IF (CONSTRAINED-P A B))
+                (:PATTERN (A (- C A) C) :IF (CONSTRAINED-P A C))
+                (:PATTERN ((- C B) B C) :IF (CONSTRAINED-P B C)))
+               (:CONDITION :OR))
+
+***********************************************************************
+*        0 no selection                                               *
+*  MENU:                                                              *
+*           KB Operations                                             *
+*        2  Start Current KB                                          *
+*        3  Reset Current KB                                          *
+*        4  Toggle System Trace                                       *
+*                                                                     *
+*        6  Describe Current KB                                       *
+*        7  Suspend                                                   *
+*        8  Exit                                                      *
+*        9  Constraint Operations                                     *
+*          ------------------------                                   *
+*        11  Submenu                                                  *
+*          ------------------------                                   *
+*        13 Define Constraint                                         *
+*        14 Display Constraint                                        *
+*        15 Satisfy Constraint Locally                                *
+*        16 Satisfy Constraint Globally                               *
+*        17 Trace Mode                                                *
+***********************************************************************
+  --->   {8}
+=> :EXIT
+BABYLON> (load "samples/kbs/reactor.lisp")
+=> T
+BABYLON> (send-kb :start-kb)
+
+   What's the value of TEMPERATURE of PRIMARY-COOLING-SYSTEM: {increasing}
+   What's the value of FLOW of FEEDWATER-PUMP1: {high}
+   What's the value of LEVEL of STEAM-GENERATOR1: {decreasing}
+   What's the value of PRESSURE of PRIMARY-COOLING-SYSTEM: {decreasing}
+   What's the value of STATUS of HPIS: {on}
+   What's the value of RADIATION of CONTAINMENT-VESSEL1: {high}
+   What's the value of PRESSURE of CONTAINMENT-VESSEL1: {high}
+
+following assertions are true:
+   (ACCIDENT1 TYPE = LOSS-OF-COOLANT)
+   (CONTAINMENT-VESSEL1 INTEGRITY = CHALLENGED)
+   (CONTAINMENT-VESSEL1 PRESSURE = HIGH)
+   (CONTAINMENT-VESSEL1 RADIATION = HIGH)
+   (PRIMARY-COOLING-SYSTEM INTEGRITY = CHALLENGED)
+   (HPIS STATUS = ON)
+   (PRIMARY-COOLING-SYSTEM PRESSURE = DECREASING)
+   (STEAM-GENERATOR1 INVENTORY = INADEQUATE)
+   (STEAM-GENERATOR1 LEVEL = DECREASING)
+   (SECONDARY-COOLING-SYSTEM HEAT-TRANSFER = INADEQUATE)
+   (PRIMARY-COOLING-SYSTEM TEMPERATURE = INCREASING)
+
+the type of accident is loss of coolant.
+=> NIL
+BABYLON> (<- primary-cooling-system :describe)
+#<mcs-instance of REACTOR::COOLING-SYSTEM>, an object of class REACTOR::COOLING-SYSTEM,
+ has instance variable values:
+
+       FMCS::ISIT:         #<mcs-class REACTOR::COOLING-SYSTEM>
+       SLOTS:              (PRESSURE INTEGRITY TEMPERATURE HEAT-TRANSFER)
+       OBJECT-NAME:        PRIMARY-COOLING-SYSTEM
+       PRESSURE:           (DECREASING :POSSIBLE-VALUES (:ONE-OF DECREASING INCREASING))
+       INTEGRITY:          (CHALLENGED :POSSIBLE-VALUES (:ONE-OF CHALLENGED OK))
+       TEMPERATURE:        (INCREASING :POSSIBLE-VALUES (:ONE-OF DECREASING INCREASING))
+       HEAT-TRANSFER:      (- :POSSIBLE-VALUES (:ONE-OF ADEQUATE INADEQUATE) :ASPECT -)
+=> NIL

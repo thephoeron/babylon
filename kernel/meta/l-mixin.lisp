@@ -11,9 +11,6 @@
 
 ;; AUTHORS:  Franco di Primio, Eckehard Gross, Juergen Walther
 
-#+sbcl
-(named-readtables:in-readtable :fare-quasiquote)
-
 
 (def$flavor lisp-mixin
 	   ()
@@ -66,6 +63,3 @@ of a knowledge base."))
 		(setf clauses (cons `((,fn ,@args ,a-value)) clauses)))
 	      ;; else T or NIL
 	      (not (null (member result call-result))))))))
-
-#+sbcl
-(named-readtables:in-readtable :standard)

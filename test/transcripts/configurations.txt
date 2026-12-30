@@ -1,0 +1,217 @@
+Smaller configurations: the mini mixins with the mini interface, then the basic ones.
+
+BABYLON> (def-kb-configuration minic
+           (:procs mini-rule-mixin mini-frame-mixin mini-prolog-mixin mini-constraint-mixin
+                   lisp-mixin free-text-mixin)
+           (:interface mini-interface-mixin))
+=> MINIC
+BABYLON> (def-kb-instance mini-kb minic)
+=> MINI-KB
+BABYLON> (list (flavor-typep *current-knowledge-base* 'meta-processor-core)
+               (flavor-typep *current-knowledge-base* 'kb-processor-core))
+=> (T T)
+BABYLON> (list (send-kb :kb-name) (send-current-knowledge-base :kb-name)
+               ($send *current-knowledge-base* :kb-name)
+               (lexpr-$send *current-knowledge-base* :send-if-handles '(:kb-name)))
+=> (MINI-KB MINI-KB MINI-KB MINI-KB)
+BABYLON> (defframe room (slots (size 20) (doors 1) (uses - :possible-values (:some-of work sleep eat))))
+=> ROOM
+BABYLON> (definstance kitchen of room with uses = (:multiple-value work eat))
+=> KITCHEN
+BABYLON> (list (<- kitchen uses all-of (work eat)) (<- kitchen uses all-of (work sleep)))
+=> (T NIL)
+BABYLON> (list (<- kitchen size = ($eval (* 4 5))) (<-- kitchen doors) (<-- kitchen :get 'doors))
+=> (T 1 1)
+BABYLON> (let ((here nil)) (set-instance-pointer here 'kitchen) here)
+=> HERE
+BABYLON> (list (is-instance 'here) (eq (get-instance 'here) (get-instance 'kitchen)))
+=> (T T)
+BABYLON> (defrelations house ((next kitchen hall)) ((next hall garden)))
+=> HOUSE
+BABYLON> (defaxiom-set ways ((way _x _y) <- (next _x _y)) ((way _x _z) <- (next _x _y) (way _y _z)))
+=> WAYS
+BABYLON> (send-kb :add-axiom-set 'ways)
+=> WAYS
+BABYLON> (send-kb :prolog-mult-prove '(way kitchen _to))
+=> (((_TO . HALL)) ((_TO . GARDEN)))
+BABYLON> (defrule-set tidying
+           (t1 (?and (it is dirty)) ($conclude (clean the kitchen)))
+           (t2 (?and (garden is wild)) ($conclude (cut the grass))))
+=> (RULE-SET TIDYING DEFINED FOR MINI-KB)
+BABYLON> (instructions (find-implications 'tidying) (send-kb :print-true-facts) (send-kb :kb-name))
+=> (INSTRUCTIONS DEFINED FOR MINI-KB)
+BABYLON> (send-kb :start)
+
+     Is this true: IT IS DIRTY {?}
+***********************************************************************
+*        0 no selection                                               *
+*  MENU:    Choose one of :                                           *
+*          Expected answer: Yes                                       *
+*                                                                     *
+*        3  Yes                                                       *
+*        4  No                                                        *
+*                                                                     *
+*        6  -- Help --                                                *
+***********************************************************************
+  --->   {3}yes
+     Is this true: GARDEN IS WILD {unknown}
+
+following assertions are true:
+   (CLEAN THE KITCHEN)
+   (IT IS DIRTY)
+=> MINI-KB
+BABYLON> (send-kb :reset-kb)
+=> T
+BABYLON> (send-kb :start-kb-confirmed)
+
+===>  Start MINI-KB
+      System Trace OFF
+      Rule Trace OFF
+      Prolog Trace OFF
+      Consat Trace OFF
+
+     [Type e to confirm]  {e}
+
+          ******  STARTING MINI-KB  ******
+
+
+     Is this true: IT IS DIRTY {no}
+     Is this true: GARDEN IS WILD {no}
+
+there are no true assertions.
+
+=> NIL
+BABYLON> (send-kb :reset-kb-confirmed)
+
+===>  Reset MINI-KB
+     [Type e to confirm]  {n}
+=> NIL
+BABYLON> (send-kb :reset-kb-confirmed)
+
+===>  Reset MINI-KB
+     [Type e to confirm]  {e}
+=> T
+BABYLON> (send-kb :run)
+
+***********************************************************************
+*        0 no selection                                               *
+*  MENU:                                                              *
+*           KB Operations                                             *
+*        2  Start Current KB                                          *
+*        3  Reset Current KB                                          *
+*        4  Toggle System Trace                                       *
+*                                                                     *
+*        6  Describe Current KB                                       *
+*        7  Suspend                                                   *
+*        8  Exit                                                      *
+*        9  Object Operations                                         *
+*        10  Constraint Operations                                    *
+*        11  Rule Operations                                          *
+*        12  Clause Operations                                        *
+*          ------------------------                                   *
+*        14  Submenu                                                  *
+*          ------------------------                                   *
+***********************************************************************
+  --->   {4}
+***********************************************************************
+*        0 no selection                                               *
+*  MENU:                                                              *
+*           KB Operations                                             *
+*        2  Start Current KB                                          *
+*        3  Reset Current KB                                          *
+*        4  Toggle System Trace                                       *
+*                                                                     *
+*        6  Describe Current KB                                       *
+*        7  Suspend                                                   *
+*        8  Exit                                                      *
+*        9  Object Operations                                         *
+*        10  Constraint Operations                                    *
+*        11  Rule Operations                                          *
+*        12  Clause Operations                                        *
+*          ------------------------                                   *
+*        14  Submenu                                                  *
+*          ------------------------                                   *
+***********************************************************************
+  --->   {6}
+
+****** State of Knowledge Base MINI-KB ******
+
+- Number of RULE SETS:                1
+  - Number of RULES in rule set
+    TIDYING                           2
+- Total number of RULES:              2
+- Number of FRAMES:                   1
+- Number of INSTANCES:                1
+- Number of CLAUSES:                  4
+- Number of PRIMITIVE CONSTRAINTS:    0
+- Number of CONSTRAINT NETS:          0
+
+***********************************************************************
+*        0 no selection                                               *
+*  MENU:                                                              *
+*           KB Operations                                             *
+*        2  Start Current KB                                          *
+*        3  Reset Current KB                                          *
+*        4  Toggle System Trace                                       *
+*                                                                     *
+*        6  Describe Current KB                                       *
+*        7  Suspend                                                   *
+*        8  Exit                                                      *
+*        9  Object Operations                                         *
+*        10  Constraint Operations                                    *
+*        11  Rule Operations                                          *
+*        12  Clause Operations                                        *
+*          ------------------------                                   *
+*        14  Submenu                                                  *
+*          ------------------------                                   *
+***********************************************************************
+  --->   {0}
+***********************************************************************
+*        0 no selection                                               *
+*  MENU:                                                              *
+*           KB Operations                                             *
+*        2  Start Current KB                                          *
+*        3  Reset Current KB                                          *
+*        4  Toggle System Trace                                       *
+*                                                                     *
+*        6  Describe Current KB                                       *
+*        7  Suspend                                                   *
+*        8  Exit                                                      *
+*        9  Object Operations                                         *
+*        10  Constraint Operations                                    *
+*        11  Rule Operations                                          *
+*        12  Clause Operations                                        *
+*          ------------------------                                   *
+*        14  Submenu                                                  *
+*          ------------------------                                   *
+***********************************************************************
+  --->   {8}
+=> :EXIT
+BABYLON> (def-kb-configuration basicc
+           (:procs basic-rule-mixin basic-frame-mixin basic-prolog-mixin basic-constraint-mixin
+                   lisp-mixin free-text-mixin)
+           (:interface basic-interface-mixin))
+=> BASICC
+BABYLON> (def-kb-instance basic-kb basicc)
+=> BASIC-KB
+BABYLON> (defframe room (slots (size 20)))
+=> ROOM
+BABYLON> (definstance cellar of room)
+=> CELLAR
+BABYLON> (<- cellar size)
+=> 20
+BABYLON> (defrule-set tidying (t1 ($and (cellar size > 10)) ($conclude (tidy the cellar))))
+=> (RULE-SET TIDYING DEFINED FOR BASIC-KB)
+BABYLON> (find-implications 'tidying)
+=> (TIDY THE CELLAR)
+BABYLON> (defconstraint same (:type primitive) (:interface x y)
+           (:relation (:tuple (1 1)) (:tuple (2 2))))
+=> T
+BABYLON> (sort (satisfy same :with x = 1) #'string< :key #'first)
+=> ((X 1) (Y 1))
+BABYLON> (send-kb :prolog-mult-prove '(room _x))
+=> (((_X . CELLAR)))
+BABYLON> (send-kb :kill-kb)
+=> T
+BABYLON> (send-kb :kb-name)
+=> MINI-KB

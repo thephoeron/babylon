@@ -3,9 +3,6 @@
 
 (in-package "BABYLON")
 
-#+sbcl
-(named-readtables:in-readtable :fare-quasiquote)
-
 ;
 ;		Verwaltung von Constraints
 ;
@@ -530,8 +527,5 @@
   (cond ((null liste) t)
 	((atom liste) nil)
 	((is-liste (cdr liste)))))
-
-#+sbcl
-(named-readtables:in-readtable :standard)
 
 ;;; eof

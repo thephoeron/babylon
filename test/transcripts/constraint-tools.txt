@@ -1,0 +1,313 @@
+Traces, menus and restrictions of the constraint processor.
+
+BABYLON> (def-kb-configuration tracec
+           (:procs normal-constraint-mixin normal-frame-mixin lisp-mixin free-text-mixin)
+           (:interface normal-interface-mixin))
+=> TRACEC
+BABYLON> (def-kb-instance trace-kb tracec)
+=> TRACE-KB
+BABYLON> (defconstraint sum
+           (:type primitive)
+           (:interface a b c)
+           (:relation (:pattern (a b (+ a b)) :if (constrained-p a b))
+                      (:pattern (a (- c a) c) :if (constrained-p a c))
+                      (:pattern ((- c b) b c) :if (constrained-p b c)))
+           (:condition :or))
+=> T
+BABYLON> (defconstraint sum-of-three
+           (:type compound)
+           (:interface x y z total)
+           (:constraint-expressions (sum x y between) (sum between z total)))
+=> T
+BABYLON> (defconstraint sum-alone
+           (:type compound)
+           (:interface x y total)
+           (:constraint-expressions (sum x y total)))
+=> T
+BABYLON> (defconstraint differ
+           (:type primitive)
+           (:interface p q)
+           (:relation (:tuple (red green)) (:tuple (green red)) (:tuple (blue red)) (:tuple (blue green))))
+=> T
+BABYLON> (trace-constraints)
+
+***********************************************************************
+*        0 no selection                                               *
+*  MENU:   choose type                                                *
+*        1 do nothing                                                 *
+*                                                                     *
+*        3 primitive                                                  *
+*        4 compound                                                   *
+***********************************************************************
+  --->   {2}
+***********************************************************************
+*        0 no selection                                               *
+*  MENU:   choose type                                                *
+*        1 do nothing                                                 *
+*                                                                     *
+*        3 primitive                                                  *
+*        4 compound                                                   *
+***********************************************************************
+  --->   {1}
+=> NIL
+BABYLON> (satisfy sum-of-three :with x = 1 y = 2 z = 3)
+=> ((X 1) (Y 2) (Z 3) (TOTAL 6))
+BABYLON> (trace-constraints)
+
+***********************************************************************
+*        0 no selection                                               *
+*  MENU:   choose type                                                *
+*        1 do nothing                                                 *
+*                                                                     *
+*        3 primitive                                                  *
+*        4 compound                                                   *
+***********************************************************************
+  --->   {3}
+***********************************************************************
+* MENU:    select constraints to toggle trace mode                    *
+*          constraints marked by # are traced                         *
+*        1   DIFFER                                                   *
+*        2   SUM                                                      *
+***********************************************************************
+  ---> {1 2}
+=> T
+BABYLON> (trace-constraints)
+
+***********************************************************************
+*        0 no selection                                               *
+*  MENU:   choose type                                                *
+*        1 do nothing                                                 *
+*                                                                     *
+*        3 primitive                                                  *
+*        4 compound                                                   *
+***********************************************************************
+  --->   {4}
+***********************************************************************
+* MENU:    select constraints to toggle trace mode                    *
+*          constraints marked by # are traced                         *
+*        1   SUM-ALONE                                                *
+*        2   SUM-OF-THREE                                             *
+***********************************************************************
+  ---> {1}
+=> T
+BABYLON> (satisfy sum-alone :globally :with x = 1 y = 2)
+
+    enter:  (SUM (X . UNCONSTRAINED) (Y . UNCONSTRAINED) (TOTAL . UNCONSTRAINED))
+    exit:   (SUM (X . UNCONSTRAINED) (Y . UNCONSTRAINED) (TOTAL . UNCONSTRAINED))
+    enter:  (SUM (X 1) (Y 2) (TOTAL . UNCONSTRAINED))
+    exit:   (SUM (X 1) (Y 2) (TOTAL 3))
+=> (((X 1) (Y 2) (TOTAL 3)))
+BABYLON> (trace-constraints)
+
+***********************************************************************
+*        0 no selection                                               *
+*  MENU:   choose type                                                *
+*        1 do nothing                                                 *
+*                                                                     *
+*        3 primitive                                                  *
+*        4 compound                                                   *
+***********************************************************************
+  --->   {3}
+***********************************************************************
+* MENU:    select constraints to toggle trace mode                    *
+*          constraints marked by # are traced                         *
+*        1 # DIFFER                                                   *
+*        2 # SUM                                                      *
+***********************************************************************
+  ---> {1 2}
+=> T
+BABYLON> (trace-constraints)
+
+***********************************************************************
+*        0 no selection                                               *
+*  MENU:   choose type                                                *
+*        1 do nothing                                                 *
+*                                                                     *
+*        3 primitive                                                  *
+*        4 compound                                                   *
+***********************************************************************
+  --->   {4}
+***********************************************************************
+* MENU:    select constraints to toggle trace mode                    *
+*          constraints marked by # are traced                         *
+*        1 # SUM-ALONE                                                *
+*        2   SUM-OF-THREE                                             *
+***********************************************************************
+  ---> {1}
+=> NIL
+BABYLON> (satisfy sum-of-three :with x = 1 y = 2 z = 3)
+=> ((X 1) (Y 2) (Z 3) (TOTAL 6))
+BABYLON> (satisfy-constraint-locally)
+
+***********************************************************************
+*        0 no selection                                               *
+*  MENU:   choose type                                                *
+*        1 do nothing                                                 *
+*                                                                     *
+*        3 primitive                                                  *
+*        4 compound                                                   *
+***********************************************************************
+  --->   {3}
+***********************************************************************
+*        0 no selection                                               *
+*  MENU:   enter constraint name                                      *
+*        1 do nothing                                                 *
+*                                                                     *
+*        3 DIFFER                                                     *
+*        4 SUM                                                        *
+***********************************************************************
+  --->   {4}
+===> A {1}
+
+===> B {unconstrained}
+
+===> C {unconstrained}
+
+SATISFY  SUM  :LOCALLY    :WITH    A = (1)   B = UNCONSTRAINED   C = UNCONSTRAINED
+-->  A = (1)   B = UNCONSTRAINED   C = UNCONSTRAINED
+=> NIL
+BABYLON> (satisfy-constraint-globally)
+
+***********************************************************************
+*        0 no selection                                               *
+*  MENU:   choose type                                                *
+*        1 do nothing                                                 *
+*                                                                     *
+*        3 primitive                                                  *
+*        4 compound                                                   *
+***********************************************************************
+  --->   {4}
+***********************************************************************
+*        0 no selection                                               *
+*  MENU:   enter constraint name                                      *
+*        1 do nothing                                                 *
+*                                                                     *
+*        3 SUM-ALONE                                                  *
+*        4 SUM-OF-THREE                                               *
+***********************************************************************
+  --->   {4}
+===> enter number of solutions (or NIL for all solutions) {nil}
+
+===> X {1}
+
+===> Y {2}
+
+===> Z {3}
+
+===> TOTAL {unconstrained}
+
+SATISFY  SUM-OF-THREE  :GLOBALLY    :WITH    X = (1)   Y = (2)   Z = (3)   TOTAL = UNCONSTRAINED
+-->  X = (1)   Y = (2)   Z = (3)   TOTAL = (6)
+=> (((X 1) (Y 2) (Z 3) (TOTAL 6)))
+BABYLON> (read-constraint)
+
+***********************************************************************
+*        0 no selection                                               *
+*  MENU:   choose type                                                *
+*        1 primitive                                                  *
+*        2 compound                                                   *
+***********************************************************************
+  --->   {1}
+===> enter constraint name {same}
+
+===> enter list of variables {(v w)}
+
+***********************************************************************
+*        0 no selection                                               *
+*  MENU:   choose type                                                *
+*        1 tuple                                                      *
+*        2 pattern                                                    *
+*        3 conditional-pattern                                        *
+*        4 exit                                                       *
+***********************************************************************
+  --->   {1}
+===> enter a list of values {(1 1)}
+
+***********************************************************************
+*        0 no selection                                               *
+*  MENU:   choose type                                                *
+*        1 tuple                                                      *
+*        2 pattern                                                    *
+*        3 conditional-pattern                                        *
+*        4 exit                                                       *
+***********************************************************************
+  --->   {1}
+===> enter a list of values {(2 2)}
+
+***********************************************************************
+*        0 no selection                                               *
+*  MENU:   choose type                                                *
+*        1 tuple                                                      *
+*        2 pattern                                                    *
+*        3 conditional-pattern                                        *
+*        4 exit                                                       *
+***********************************************************************
+  --->   {2}
+===> enter a list of expressions {(v v)}
+
+***********************************************************************
+*        0 no selection                                               *
+*  MENU:   choose type                                                *
+*        1 tuple                                                      *
+*        2 pattern                                                    *
+*        3 conditional-pattern                                        *
+*        4 exit                                                       *
+***********************************************************************
+  --->   {3}
+===> enter a list of expressions {(v 3)}
+
+===> enter a conditional expression {(constrained-p v)}
+
+***********************************************************************
+*        0 no selection                                               *
+*  MENU:   choose type                                                *
+*        1 tuple                                                      *
+*        2 pattern                                                    *
+*        3 conditional-pattern                                        *
+*        4 exit                                                       *
+***********************************************************************
+  --->   {4}
+===> enter activation condition {t}
+=> T
+BABYLON> (defframe light
+           (slots (left - :possible-values (:one-of red green blue))
+                  (right - :possible-values (:one-of red green blue))
+                  (watt 60 :possible-values :number)))
+=> LIGHT
+BABYLON> (definstance light1 of light)
+=> LIGHT1
+BABYLON> (definstance light2 of light with left = blue right = red)
+=> LIGHT2
+BABYLON> (defrestriction no-pair
+           (:guarded-slots (light1 left))
+           (:protected-slots (light1 right))
+           (:restrictions (:for-all one = (:instance-of light) :if (not (eq one 'light2)) (differ (one left) (one right)))))
+=> ((LIGHT1 RIGHT))
+BABYLON> (send-kb :get-restrictions 'nothing)
+=> NIL
+BABYLON> (mapcar (lambda (message) (let ((result ($send (send-kb :get-restrictions 'no-pair) message)))
+                             (list message (if (consp result) (length result) result))))
+                 '(:test-values :modify-values :test-possible-values :modify-possible-values))
+=> ((:TEST-VALUES 4) (:MODIFY-VALUES T) (:TEST-POSSIBLE-VALUES 4) (:MODIFY-POSSIBLE-VALUES 4))
+BABYLON> (list (<- light1 left) (<- light1 right) (sort (copy-list (rest (<- light1 left :possible-values))) #'string<) (sort (copy-list (rest (<- light1 right :possible-values))) #'string<))
+=> (- - (BLUE GREEN RED) (GREEN RED))
+BABYLON> (<- light1 :put 'left 'blue)
+=> T
+BABYLON> (list (<- light1 left) (<- light1 right))
+=> (BLUE -)
+BABYLON> (<- light1 :put 'right 'green)
+=> T
+BABYLON> (list (<- light1 left) (<- light1 right))
+=> (BLUE GREEN)
+BABYLON> (definstance light3 of light with left = red)
+=> LIGHT3
+BABYLON> (send-kb :redefine 'no-pair)
+=> NIL
+BABYLON> (send-kb :redefine 'nothing)
+=> NIL
+BABYLON> (<- light3 :put-if-satisfied 'right 'red)
+=> NIL
+BABYLON> (not (null (send-kb :redefine-all)))
+=> T
+BABYLON> (not (null (send-kb :is-defined-p (send-kb :get-restrictions 'no-pair))))
+=> T

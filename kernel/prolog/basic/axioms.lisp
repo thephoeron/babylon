@@ -23,9 +23,6 @@
 ;;           the kb name is stored as KB-NAME property of the axiom set name.
 ;;
 
-#+sbcl
-(named-readtables:in-readtable :fare-quasiquote)
-
 ;;---------------------------------------------------------------------------
 ;;               FLAVOR FOR CLAUSE MANAGEMENT
 ;;---------------------------------------------------------------------------
@@ -49,6 +46,7 @@ axiom sets currently available are bound to axioms."))
 
 
 (defun get-known-axiom-sets ()
+  "yields the names of all axiom sets, those of kbs included."
   *axiom-sets*)
 
 
@@ -57,6 +55,7 @@ axiom sets currently available are bound to axioms."))
   `(get ,axiom-set 'preds))
 
 (defun get-predicates (axset-name)
+  "yields the predicates of the axiom set <axset-name>."
   (rest (get-preds axset-name)))
 
 (defmacro rem-preds (axiom-set)
@@ -64,9 +63,10 @@ axiom sets currently available are bound to axioms."))
   `(remprop ,axiom-set 'preds))
 
 (defmacro rem-pred (pred axiom-set)
-  "removes <pred> from the list of predicates of <axiom-set>."
+  "removes <pred> from the list of predicates of <axiom-set>.
+the old list isn't changed, since a caller can be going through it."
   `(setf (get-preds ,axiom-set)
-	 (delete ,pred (get-preds ,axiom-set))))
+	 (remove ,pred (get-preds ,axiom-set))))
 
 (defmacro add-pred (pred axiom-set)
   "adds <pred> to the list of predicates of <axiom-set>."
@@ -78,12 +78,15 @@ axiom sets currently available are bound to axioms."))
 ;;--------------------------------------------------------------------------------
 
 (defmacro head (rule)
+  "the head of a normalized clause."
   `(car ,rule))
 
 (defmacro body (rule)
+  "the subgoals of a normalized clause, NIL for a fact."
   `(cdr ,rule))
 
 (defmacro pred (head)
+  "the predicate of a head or a subgoal."
   `(car ,head))
 
 
@@ -108,16 +111,18 @@ axiom sets currently available are bound to axioms."))
 
 
 (defun get-clauses (predicate axiom-set)
+  "yields the clauses for <predicate> in <axiom-set>, in the order in which they are tried."
   (get predicate axiom-set))
 
 
 (defun rem-clause (clause axiom-set)
   "removes <clause> from the defining clauses of <axiom-set>.
 the predicate of <clause> is removed from the list of predicates of <axiom-set>,
-if no clauses remain."
+if no clauses remain.
+the old list of clauses isn't changed, since a goal can be going through it."
   (let* ((head (head clause))
 	 (pred (pred head))
-	 (rest-clauses (delete clause (get pred axiom-set))))
+	 (rest-clauses (remove clause (get pred axiom-set))))
     (if (null rest-clauses)
 	(rem-pred pred axiom-set))
     (setf (get pred axiom-set) rest-clauses)))
@@ -153,12 +158,15 @@ if no clauses remain."
      pred))
 
 (defun xpush (list x)
+  "puts the elements of <x> before those of <list>, as asserta needs it."
   (nconc x list))
 
 (defmacro asserta (clause axiom-set)
+  "adds <clause> before the other clauses for its predicate in <axiom-set>."
   `(prolog-assert ',clause ',axiom-set #'xpush))
 
 (defmacro assertz (clause axiom-set)
+  "adds <clause> after the other clauses for its predicate in <axiom-set>."
   `(prolog-assert ',clause ',axiom-set #'nconc))
 
 (defun add-axioms (axiom-set clauses)
@@ -242,8 +250,7 @@ otherwise an empty string is returned."
  (let ((head (first clause))
        (body (rest clause)))
    (or (cond (body (format stream
-			   #+:SYMBOLICS "~%~A~(~S <- ~{~%   ~S~}~)"
-			   #-:SYMBOLICS "~%~A(~S <- ~{~%     ~S~})"
+			   "~%~A(~S <- ~{~%     ~S~})"
 			   label head body))
 	     (clause (format stream "~%~A~S" label clause))
 	     (t (format stream "~%")))
@@ -288,6 +295,7 @@ that contains the output, otherwise an empty string is returned."
 
 
 (defun print-axiom-set (axiom-set &optional (stream *standard-output*))
+  "prints the definition of <axiom-set> with all its clauses to <stream>."
   (let ((preds (cdr (get-preds axiom-set))))
     (format stream "~2%(~A ~S"
 	    (if (get axiom-set 'kb-name) "DECLAUSES" "DEFAXIOM-SET")
@@ -331,18 +339,22 @@ that contains the output, otherwise an empty string is returned."
 
 
 (defmacro clause-type (clause)
+  "the type of a normalized clause: rule, fact, or none for an empty one."
   `(cond ((rest ,clause) 'rule)
 	 (,clause 'fact)
 	 (t 'none)))
 
 (defmacro is-fact (clause)
+  "true when the normalized <clause> has no subgoals."
   `(null (body ,clause)))
 
 (defmacro is-simple-clause (clause)
+  "true when <clause> is a fact written without the parentheses around it."
   `(and (consp ,clause)
 	(symbolp (first ,clause))))
 
 (defmacro is-rule-clause (clause)
+  "true when <clause> is written as a list that starts with a head."
   `(and (consp ,clause)
 	(consp (first ,clause))
 	(symbolp (first (first ,clause)))))
@@ -381,6 +393,7 @@ if none contains clauses for <pred>."
 
 
 (defun get-known-free-axiom-sets ()
+  "yields the names of the axiom sets that don't belong to a kb."
   (remove-if #'(lambda (axset)
 		 (get axset 'kb-name))
 	     (get-known-axiom-sets)))
@@ -435,8 +448,5 @@ if <check> is not nil, it is checked whether <axiom-set> is known."
 		   (rest axioms)))))
 	($send self :set-axioms (cons (first axioms) free-axioms))
 	axiom-set)))
-
-#+sbcl
-(named-readtables:in-readtable :standard)
 
 ;;; eof

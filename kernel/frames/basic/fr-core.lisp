@@ -17,9 +17,6 @@
 ;; Contents: a flavor used as base component of each frame.
 ;;           it provides methods common to all frames.
 
-#+sbcl
-(named-readtables:in-readtable :fare-quasiquote)
-
 ;;--------------------------------------------------------------------
 ;;                   BASE FLAVOR OF FRAME
 ;;--------------------------------------------------------------------
@@ -57,16 +54,7 @@ methods common to all frames are implemented as methods of this flavor."))
 ;;--------------------------------------------------------------------
 
 
-#+:SABN(defmacro get-slot-plist (slot-name)	;using symbol-value-in-$instance macro
-        `(progn (assert (member ,slot-name slots)
-                        (,slot-name)
-                        "~S is not a slot of instance  ~S ~@
-                   the slots are: ~{~S ~}"	;assert does not evaluate this arg
-                        ,slot-name object-name slots)
-                (symbol-value-in-$instance self ,slot-name)))
-
-
-#-:SABN(defmacro get-slot-plist (slot-name)	;using $slot macro
+(defmacro get-slot-plist (slot-name)	;using $slot macro
         `(progn (assert (member ,slot-name ($slot 'slots))
                         (,slot-name)
                         "~S is not a slot of instance  ~S ~@
@@ -596,8 +584,5 @@ returns nil, if the specified expr is identical to the old value."
   (every #'(lambda (a-value)
              ($send self ':=-rel facet-value a-value))
          expr-value))
-
-#+sbcl
-(named-readtables:in-readtable :standard)
 
 ;;; eof

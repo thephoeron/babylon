@@ -13,9 +13,6 @@
 
 ;;    provisorisch   rest in np-expl-rest
 
-#+sbcl
-(named-readtables:in-readtable :fare-quasiquote)
-
 
 ;;;;;;;;;;;;;;;;; MIXIN PROVIDING EXPLANATION FACILITIES ;;;;;;;;;;;;;;;
 
@@ -90,6 +87,3 @@
 (def$method (basic-goalbox :clause-used) ()
   (unless (member (first goal)  *prolog-syspreds*)
     (first clauses)))
-
-#+sbcl
-(named-readtables:in-readtable :standard)

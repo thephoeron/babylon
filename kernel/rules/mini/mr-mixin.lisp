@@ -13,9 +13,6 @@
 ;; DATE:     December 1988
 ;;
 
-#+sbcl
-(named-readtables:in-readtable :fare-quasiquote)
-
 
 ;;-----------------------------------------------------------------------------
 ;;                   FLAVOR MINI-RULE-MIXIN
@@ -210,8 +207,5 @@
 	  ((consp method)
 	   (lexpr-$send self (first method) (rest method)))
 	  (t ($send self method)))))
-
-#+sbcl
-(named-readtables:in-readtable :standard)
 
 ;;; eof

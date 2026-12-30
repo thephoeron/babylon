@@ -3,9 +3,6 @@
 
 (in-package "BABYLON")
 
-#+sbcl
-(named-readtables:in-readtable :fare-quasiquote)
-
 ;
 ;	KONSTRUKTOR FUER RESTRICTIONS
 ;
@@ -481,9 +478,6 @@
 	 guarded-slots
 	 protected-slots
 	 restrictions))
-
-#+sbcl
-(named-readtables:in-readtable :standard)
 
 
 
