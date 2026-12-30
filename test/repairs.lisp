@@ -58,6 +58,15 @@
                      (asdf:perform 'asdf:load-op file))
                    (sort (mapcar #'symbol-name babylon::*known-knowledge-bases*) #'string<)))))
 
+(defun asks-p (function)
+  "Call FUNCTION. True when it asks the user something, who doesn't answer. Any other
+error is signaled again, but a compiler may handle the one of the question itself."
+  (let* ((question (make-string-output-stream))
+         (*query-io* (make-two-way-stream (make-concatenated-stream) question))
+         (problem (nth-value 1 (ignore-errors (funcall function)))))
+    (cond ((plusp (length (get-output-stream-string question))) t)
+          (problem (error problem)))))
+
 (deftest defined-while-compiling
     (:suite repairs
      :claim "a knowledge base that compiling made is used again when the file is loaded, and one that was loaded only after a question (kb-core.lisp)")
@@ -69,14 +78,15 @@
              (call-unattended
               (lambda ()
                 (loop for step in steps
-                      collect (handler-case
-                                  (progn (ecase step
-                                           (:compile (compile-file "samples/kbs/adder.lisp"
-                                                                   :output-file compiled))
-                                           (:load (load compiled))
-                                           (:load-source (load "samples/kbs/adder.lisp")))
-                                         babylon::adder)
-                                (end-of-file () :asks)))))))
+                      collect (if (asks-p
+                                   (lambda ()
+                                     (ecase step
+                                       (:compile (compile-file "samples/kbs/adder.lisp"
+                                                               :output-file compiled))
+                                       (:load (load compiled))
+                                       (:load-source (load "samples/kbs/adder.lisp")))))
+                                  :asks
+                                  babylon::adder))))))
       (destructuring-bind (made used) (after :compile :load)
         (expect (fmcs:flavor-typep made 'babylon::adderc))
         (expect (eq made used)))
