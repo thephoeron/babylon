@@ -15,9 +15,6 @@
 ;;This is the English version of all the strings and menu-item-lists of
 ;;the rule processor.
 
-#+sbcl
-(named-readtables:in-readtable :fare-quasiquote)
-
 
 (defbabylon-table rule-io-table english :size 200)
 
@@ -539,8 +536,5 @@
     ("-----------------------" :no-select t)
     ("Display Rule Trace" :value :call-rule-trace-displayer
      :documentation "Display stored rule trace according to the display options set.")))
-
-#+sbcl
-(named-readtables:in-readtable :standard)
 
 ;;; eof

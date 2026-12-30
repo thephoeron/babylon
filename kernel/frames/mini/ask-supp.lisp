@@ -3,9 +3,6 @@
 
 (in-package "BABYLON")
 
-#+sbcl
-(named-readtables:in-readtable :fare-quasiquote)
-
 
 
 (defbabylon-entry explanation-str frame-io-table english
@@ -224,9 +221,6 @@
 	      (t ($send self :prompt-for-value slot)))))))
 
 (setf (get :instance-of :supp-method) :instance-of-read-method)
-
-#+sbcl
-(named-readtables:in-readtable :standard)
 
 
 ;;; eof

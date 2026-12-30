@@ -22,9 +22,6 @@
 ;; contents: a mixin making the facilities of basic-prolog-processor available
 ;;           for a knowledge base.
 
-#+sbcl
-(named-readtables:in-readtable :fare-quasiquote)
-
 
 ;;--------------------------------------------------------------------------
 ;;                  FLAVOR BASIC-PROLOG-MIXIN
@@ -540,8 +537,5 @@ with the exeption, that T is returned, if variables are missing
 and <dispform> is VARS or BOUND."
     (unless (numberp number) (setf number -1))
     ($send prolog-processor :some-answers goal number disp-format))
-
-#+sbcl
-(named-readtables:in-readtable :standard)
 
 ;;; eof

@@ -19,9 +19,6 @@
 
 ;; Contents: a minimal version of a prolog processor
 
-#+sbcl
-(named-readtables:in-readtable :fare-quasiquote)
-
 ;;-------------------------------------------------------------------------------
 ;;                   FLAVOR BASIC-PROLOG-PROCESSOR
 ;;-------------------------------------------------------------------------------
@@ -44,8 +41,5 @@
   ($send self :reset-axiom-sets))
 
 #-:FMCS(compile-$flavor-$methods basic-prolog-processor)
-
-#+sbcl
-(named-readtables:in-readtable :standard)
 
 ;;; eof

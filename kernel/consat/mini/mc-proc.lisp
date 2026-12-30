@@ -3,9 +3,6 @@
 
 (in-package "BABYLON")
 
-#+sbcl
-(named-readtables:in-readtable :fare-quasiquote)
-
 (def$flavor mini-constraint-processor
 	((trace nil))
 	(basic-constraint-processor)
@@ -21,8 +18,5 @@
       (format nil (getentry trace-off-fstr babylon-io-table) "Consat")))
 
 #-:FMCS(compile-$flavor-$methods mini-constraint-processor)
-
-#+sbcl
-(named-readtables:in-readtable :standard)
 
 ;;; eof

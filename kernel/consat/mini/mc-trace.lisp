@@ -3,9 +3,6 @@
 
 (in-package "BABYLON")
 
-#+sbcl
-(named-readtables:in-readtable :fare-quasiquote)
-
 ;
 ;	TRACER
 ;
@@ -134,8 +131,5 @@ Empfaenger in allen Komponenten (ausser name) uebereinstimmt"
     :net-spec net-spec
     :agenda agenda
     :stack stack))
-
-#+sbcl
-(named-readtables:in-readtable :standard)
 
 ;;; eof

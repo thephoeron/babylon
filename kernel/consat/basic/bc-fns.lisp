@@ -2,9 +2,6 @@
 
 (in-package "BABYLON")
 
-#+sbcl
-(named-readtables:in-readtable :fare-quasiquote)
-
 ; 	MAKROS FUER ASSOZIATIONSLISTEN
 ;
 
@@ -411,8 +408,5 @@
       (baberror (getentry unknown-constraint constraint-io-table)
 		constraint-name)
       constraint)))
-
-#+sbcl
-(named-readtables:in-readtable :standard)
 
 ;;; eof

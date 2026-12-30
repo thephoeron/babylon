@@ -11,9 +11,6 @@
 
 ;; AUTHORS:  Eckehard Gross, Juergen Walther
 
-#+sbcl
-(named-readtables:in-readtable :fare-quasiquote)
-
 (def$flavor free-text-mixin
         (free-text-processor)
 	()
@@ -155,8 +152,5 @@
 		       (t nil))))
   (t ;; signal error!
     nil)))
-
-#+sbcl
-(named-readtables:in-readtable :standard)
 
 ;;; eof

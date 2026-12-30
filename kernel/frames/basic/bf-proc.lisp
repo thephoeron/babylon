@@ -18,9 +18,6 @@
 ;;
 ;; Contents: a minimal version of a frame processor
 
-#+sbcl
-(named-readtables:in-readtable :fare-quasiquote)
-
 ;;-----------------------------------------------------------------------------
 ;;                   FLAVOR BASIC-FRAME-PROCESSOR
 ;;-----------------------------------------------------------------------------
@@ -78,8 +75,5 @@
     t))
 
 #-:FMCS(compile-$flavor-$methods basic-frame-processor)
-
-#+sbcl
-(named-readtables:in-readtable :standard)
 
 ;;; eof

@@ -23,9 +23,6 @@
 ;;           the selector of this method is held on the property list
 ;;           of the predicate using the indicator PROLOG-METHOD
 
-#+sbcl
-(named-readtables:in-readtable :fare-quasiquote)
-
 ;;--------------------------------------------------------------------------
 ;;                  FLAVOR BASIC-GOALBOX
 ;;--------------------------------------------------------------------------
@@ -786,6 +783,3 @@ giving a proof of the goal itself using the last unifying rule."
 (defprolog-method retract :prove-retract)
 
 (defprolog-method clause  :prove-clause)
-
-#+sbcl
-(named-readtables:in-readtable :standard)

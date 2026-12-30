@@ -3,9 +3,6 @@
 
 (in-package "BABYLON")
 
-#+sbcl
-(named-readtables:in-readtable :fare-quasiquote)
-
 ;
 ;	mini-constraint-mixin
 ;
@@ -30,8 +27,5 @@
   ($send constraint-processor :set-restriction-nets  restriction-nets))
 
 (assign-typefkt 'constraint-type 'normal-constraint-mixin)
-
-#+sbcl
-(named-readtables:in-readtable :standard)
 
 ;;; eof

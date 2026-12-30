@@ -3,9 +3,6 @@
 
 (in-package "BABYLON")
 
-#+sbcl
-(named-readtables:in-readtable :fare-quasiquote)
-
 
 ;
 ; 		Constraint-Netz
@@ -309,6 +306,3 @@
 	((consistent-value-ass-p (cdr value-ass))
 	 value-ass)
 	(T nil)))
-
-#+sbcl
-(named-readtables:in-readtable :standard)

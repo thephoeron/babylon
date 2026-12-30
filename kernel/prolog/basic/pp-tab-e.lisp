@@ -11,9 +11,6 @@
 
 ;; AUTHOR:   Eckehard Gross
 
-#+sbcl
-(named-readtables:in-readtable :fare-quasiquote)
-
 
 ;;; generate hash-table ;;;;;;;;;;;;;;;;
 
@@ -467,8 +464,5 @@
     (" " :no-select t)
     ("Show Status" :value :show-trace-status
      :documentation "show options selected.")))
-
-#+sbcl
-(named-readtables:in-readtable :standard)
 
 ;;; eof

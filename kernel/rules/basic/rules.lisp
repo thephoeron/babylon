@@ -16,9 +16,6 @@
 
 ;; contens: a handler for rule sets.
 
-#+sbcl
-(named-readtables:in-readtable :fare-quasiquote)
-
 ;;-----------------------------------------------------------------------------
 ;;                   DEFINING RULE SETS
 ;;-----------------------------------------------------------------------------
@@ -359,8 +356,5 @@ One of the rule sets is the current rule set."))
                                           (length (the list (rest a-rule-set))))
                                       kb-rules)))))
     t))
-
-#+sbcl
-(named-readtables:in-readtable :standard)
 
 ;;; eof

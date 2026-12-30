@@ -11,9 +11,6 @@
 
 ;; AUTHOR:   E. G R O S S
 
-#+sbcl
-(named-readtables:in-readtable :fare-quasiquote)
-
 (def$flavor normal-prolog-processor
            ()
 	(proc-explain-mixin
@@ -32,8 +29,5 @@ explanations and ax-develop-mixin for development support."))
 
 
 #-:FMCS(compile-$flavor-$methods normal-prolog-processor)
-
-#+sbcl
-(named-readtables:in-readtable :standard)
 
 ;;; eof

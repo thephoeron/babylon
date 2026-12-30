@@ -16,9 +16,6 @@
 ;;This is the German version of all the strings and menu-item-lists of
 ;;the rule processor.
 
-#+sbcl
-(named-readtables:in-readtable :fare-quasiquote)
-
 
 
 (defbabylon-table rule-io-table german :size 200)
@@ -543,8 +540,5 @@
     ("-----------------------" :no-select t)
     ("Regel Trace anzeigen" :value :call-rule-trace-displayer
      :documentation "Gespeicherten Trace gemaess eingestellter Methode anzeigen.")))
-
-#+sbcl
-(named-readtables:in-readtable :standard)
 
 ;;; eof

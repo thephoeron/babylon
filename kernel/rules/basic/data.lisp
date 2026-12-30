@@ -16,9 +16,6 @@
 
 ;; contens: a flavor managing the dynamic data base of the rule interpreter.
 
-#+sbcl
-(named-readtables:in-readtable :fare-quasiquote)
-
 ;;-----------------------------------------------------------------------------
 ;;                   FLAVOR DATA-BASE
 ;;-----------------------------------------------------------------------------
@@ -253,6 +250,3 @@ and explanation."))
 	      true-facts)
 	($send meta-processor :babylon-format
 	      (getentry no-true-facts-fstr rule-io-table)))))
-
-#+sbcl
-(named-readtables:in-readtable :standard)

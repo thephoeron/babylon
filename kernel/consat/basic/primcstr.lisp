@@ -3,9 +3,6 @@
 
 (in-package "BABYLON")
 
-#+sbcl
-(named-readtables:in-readtable :fare-quasiquote)
-
 
 ;
 ;		Evaluierung primitiver Constraints
@@ -562,9 +559,6 @@
       (setf (var-info-init-values
 	      (get-var-info info-assoc))
 	    'unconstrained)))
-
-#+sbcl
-(named-readtables:in-readtable :standard)
 
 
 ;;; eof

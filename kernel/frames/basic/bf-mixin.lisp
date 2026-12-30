@@ -20,9 +20,6 @@
 ;; contents: a mixin making the facilities of basic-frame-processor available
 ;;           for a knowledge base.
 
-#+sbcl
-(named-readtables:in-readtable :fare-quasiquote)
-
 ;;--------------------------------------------------------------------------
 ;;                   FLAVOR BASIC-FRAME-MIXIN
 ;;--------------------------------------------------------------------------
@@ -565,6 +562,3 @@ if <window> is not specified the dialog-stream is used instead."
 
 (defun send-fp (message &rest args)
   (lexpr-$send (send-kb :frame-processor) message args))
-
-#+sbcl
-(named-readtables:in-readtable :standard)

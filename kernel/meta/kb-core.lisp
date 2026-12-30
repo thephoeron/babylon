@@ -14,9 +14,6 @@
 
 ;; CONTENTS: the base flavor for knowledge bases
 
-#+sbcl
-(named-readtables:in-readtable :fare-quasiquote)
-
 
 ;;-----------------------------------------------------------------------
 ;;                BASE FLAVOR FOR KNOWLEDGE BASES
@@ -413,6 +410,3 @@ or those from the slot instructions within a progn form with self bound to the k
 (defun call-kb (&optional (kb *current-knowledge-base*))
   "selects kb."
   ($send kb :select-kb))
-
-#+sbcl
-(named-readtables:in-readtable :standard)

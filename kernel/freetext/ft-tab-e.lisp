@@ -16,9 +16,6 @@
 ;;This is the English version of all the strings and menu-item-lists of
 ;;the free-text processor.
 
-#+sbcl
-(named-readtables:in-readtable :fare-quasiquote)
-
 (defbabylon-table free-text-io-table english)
 
 ;;; **************** syntax ****************
@@ -56,6 +53,3 @@
 
 (defbabylon-entry meta-free-text-trace-fstr free-text-io-table english
   " META -> FREE-TEXT ~S  ~S")
-
-#+sbcl
-(named-readtables:in-readtable :standard)

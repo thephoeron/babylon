@@ -23,9 +23,6 @@
 ;;           the kb name is stored as KB-NAME property of the axiom set name.
 ;;
 
-#+sbcl
-(named-readtables:in-readtable :fare-quasiquote)
-
 ;;---------------------------------------------------------------------------
 ;;               FLAVOR FOR CLAUSE MANAGEMENT
 ;;---------------------------------------------------------------------------
@@ -435,8 +432,5 @@ if <check> is not nil, it is checked whether <axiom-set> is known."
 		   (rest axioms)))))
 	($send self :set-axioms (cons (first axioms) free-axioms))
 	axiom-set)))
-
-#+sbcl
-(named-readtables:in-readtable :standard)
 
 ;;; eof

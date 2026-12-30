@@ -11,9 +11,6 @@
 
 ;; AUTHORS:  Franco di Primio, Eckehard Gross, Juergen Walther
 
-#+sbcl
-(named-readtables:in-readtable :fare-quasiquote)
-
 
 
 (def$flavor meta-processor-core
@@ -87,6 +84,3 @@ processors to be mixed into one knowledge base."))
   (if system-trace
       (format nil (getentry trace-on-fstr  babylon-io-table) "System")
       (format nil (getentry trace-off-fstr babylon-io-table) "System")))
-
-#+sbcl
-(named-readtables:in-readtable :standard)

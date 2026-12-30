@@ -16,9 +16,6 @@
 ;;
 ;; Contents: a handler to mantain frames, behaviors and instances
 
-#+sbcl
-(named-readtables:in-readtable :fare-quasiquote)
-
 ;;--------------------------------------------------------------------
 ;;                   COMMON FUNCTIONS AND MACROS
 ;;--------------------------------------------------------------------
@@ -705,6 +702,3 @@
 		    (rest ($send instance :get-properties a-slot))))
 	  ($send instance :slots))
     (format stream  "~%")))
-
-#+sbcl
-(named-readtables:in-readtable :standard)

@@ -17,8 +17,7 @@
   :bug-tracker "https://github.com/thephoeron/babylon/issues"
   :license "MIT"
   :version (:read-file-form "VERSION")
-  :depends-on (fmcs
-               (:feature :sbcl fare-quasiquote-extras))
+  :depends-on ((:version "fmcs" "2.4.1"))
   :serial t
   :components ((:file "packages")
                (:module metakernel

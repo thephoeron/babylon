@@ -3,9 +3,6 @@
 
 (in-package "BABYLON")
 
-#+sbcl
-(named-readtables:in-readtable :fare-quasiquote)
-
 ;
 ;	MINI-CONSTRAINT-MIXIN
 ;
@@ -104,8 +101,5 @@ falls sie nicht protokolliert werden, bzw. :trace-off im entgegengesetzten Fall.
 	   (:choice (format nil "CHOICE:  ~S = ~S"
 			    (get-var expr) (first (get-value-spec expr))))
 	   (:fail   (format nil (getentry fail constraint-io-table) expr)))))
-
-#+sbcl
-(named-readtables:in-readtable :standard)
 
 ;;; eof

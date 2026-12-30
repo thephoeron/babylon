@@ -11,9 +11,6 @@
 
 ;; AUTHORS:  Eckehard Gross, Juergen Walther
 
-#+sbcl
-(named-readtables:in-readtable :fare-quasiquote)
-
 
 
 (def$flavor basic-free-text-processor
@@ -129,6 +126,3 @@ Returns the fact in any case."
     (dolist (a-true-fact true-facts (nreverse facts))
       (if (funcall test predicate a-true-fact)
 	  (setf facts (cons a-true-fact facts))))))
-
-#+sbcl
-(named-readtables:in-readtable :standard)

@@ -17,9 +17,6 @@
 ;;                        rules>basic>rules
 ;;                        rules>basic>br-inter
 
-#+sbcl
-(named-readtables:in-readtable :fare-quasiquote)
-
 ;;-----------------------------------------------------------------------------
 ;;                   FLAVOR BASIC-RULE-PROCESSOR
 ;;-----------------------------------------------------------------------------
@@ -43,8 +40,5 @@ and the standard methods for processors."))
   ($send self :rule-statistics stream))
 
 #-:FMCS(compile-$flavor-$methods basic-rule-processor)
-
-#+sbcl
-(named-readtables:in-readtable :standard)
 
 ;;; eof

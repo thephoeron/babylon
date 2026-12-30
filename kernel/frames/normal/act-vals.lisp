@@ -28,9 +28,6 @@
 ;;;     by the flavor system, the following code is a little bit tricky.
 ;;;     (Should be revisited when a new BABYLON frame formalism is implemented)
 
-#+sbcl
-(named-readtables:in-readtable :fare-quasiquote)
-
 ;;-------------------------------------------------------------------------------
 ;;     LISP stuff
 ;;-------------------------------------------------------------------------------
@@ -266,6 +263,3 @@ produces an error if the check fails."
 	  (t (if (and check (eq (second plist) :value))
 		 ($send self :check-init-value slot-name (first plist)))
 	     ($send self :set slot-name (first plist) (second plist))))))
-
-#+sbcl
-(named-readtables:in-readtable :standard)

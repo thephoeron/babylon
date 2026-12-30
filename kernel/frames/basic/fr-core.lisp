@@ -17,9 +17,6 @@
 ;; Contents: a flavor used as base component of each frame.
 ;;           it provides methods common to all frames.
 
-#+sbcl
-(named-readtables:in-readtable :fare-quasiquote)
-
 ;;--------------------------------------------------------------------
 ;;                   BASE FLAVOR OF FRAME
 ;;--------------------------------------------------------------------
@@ -596,8 +593,5 @@ returns nil, if the specified expr is identical to the old value."
   (every #'(lambda (a-value)
              ($send self ':=-rel facet-value a-value))
          expr-value))
-
-#+sbcl
-(named-readtables:in-readtable :standard)
 
 ;;; eof

@@ -14,9 +14,6 @@
 ;; This file depends on:  common>*
 ;;                        prolog>basic>axioms
 
-#+sbcl
-(named-readtables:in-readtable :fare-quasiquote)
-
 ;;---------------------------------------------------------------------------
 
 (def$flavor proc-sc-mixin
@@ -439,8 +436,5 @@ a proof of goal."))
 #-:SABN(defmacro side-reset ()
   "resets a goal causing backtrackable side effects."
   `($send ($slot 'prolog-processor) :side-reset ($slot 'init-env-depth)))
-
-#+sbcl
-(named-readtables:in-readtable :standard)
 
 ;;; eof

@@ -13,9 +13,6 @@
 
 ;; provisorisch   rest in np-devel-rest
 
-#+sbcl
-(named-readtables:in-readtable :fare-quasiquote)
-
 (def$flavor ax-develop-mixin
 	   ()
 	   ()
@@ -155,8 +152,5 @@ to select a predicate from the selected axiom set."
   "displays in a momentary menu the clauses
    of predicate <predicate> in axiom set <axiom-set>"
   ($send self :mom-show-premise (list predicate) (list axiom-set)))
-
-#+sbcl
-(named-readtables:in-readtable :standard)
 
 ;;; eof

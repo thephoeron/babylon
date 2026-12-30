@@ -11,9 +11,6 @@
 
 ;; AUTHOR:   F. di P R I M I O, J. W A L T H E R
 
-#+sbcl
-(named-readtables:in-readtable :fare-quasiquote)
-
 
 
 
@@ -441,9 +438,6 @@ It provides the development environment for the rule paradigma."))
     (when rule-choice
       ($send self :display-rule rule-choice rule-set-choice)
       ($send self :print-rule rule-set-choice))))
-
-#+sbcl
-(named-readtables:in-readtable :standard)
 
 
 ;;; eof

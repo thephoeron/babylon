@@ -20,9 +20,6 @@
 ;;           *prolog-preds-traced*
 ;;
 
-#+sbcl
-(named-readtables:in-readtable :fare-quasiquote)
-
 ;;--------------------------------------------------------------------------
 ;;                  FLAVOR PROLOG-TRACE-MIXIN
 ;;--------------------------------------------------------------------------
@@ -152,8 +149,5 @@
 		      fstring (normal-indent indent-level) args)
   (if (member ind-pattern '(+ -+))
       (setf indent-level (1+ indent-level))))
-
-#+sbcl
-(named-readtables:in-readtable :standard)
 
 ;;; eof

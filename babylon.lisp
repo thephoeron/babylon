@@ -31,8 +31,3 @@
   #+:AKCL(SI:SAVE-SYSTEM "babylon.kcl")
 
   )
-
-;; Restore the standard readtable for SBCL
-
-#+sbcl
-(named-readtables:in-readtable :standard)

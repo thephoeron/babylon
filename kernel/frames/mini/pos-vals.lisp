@@ -26,9 +26,6 @@
 ;;
 ;;           <method-name> := :NUMBER | :STRING | :LIST ...
 
-#+sbcl
-(named-readtables:in-readtable :fare-quasiquote)
-
 ;;-------------------------------------------------------------------------------
 ;;                  POSSIBLE VALUE MIXIN
 ;;-------------------------------------------------------------------------------
@@ -402,8 +399,5 @@ to support the user entering a value."
 			    desired-value
 			    negation-flag
 			    standard-option))))))))
-
-#+sbcl
-(named-readtables:in-readtable :standard)
 
 ;;; eof

@@ -18,9 +18,6 @@
 
 ;; Contents: a prolog interpreter
 
-#+sbcl
-(named-readtables:in-readtable :fare-quasiquote)
-
 
 
 (def$flavor prolog-interpreter
@@ -118,6 +115,3 @@ and <dispform> is VARS or BOUND."
   (or ($send self :send-if-handles :explain-kontext)
       ($send meta-processor :choose-from-menu
 	    `(,(getentry no-explanation-entry prolog-io-table)))))
-
-#+sbcl
-(named-readtables:in-readtable :standard)

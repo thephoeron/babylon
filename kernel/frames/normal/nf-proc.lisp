@@ -11,9 +11,6 @@
 
 ;; AUTHOR:   H.W. G U E S G E N
 
-#+sbcl
-(named-readtables:in-readtable :fare-quasiquote)
-
 ;;--------------------------------------------------------------------------------
 
 (def$flavor active-value-frame-core
@@ -33,8 +30,5 @@ with possible value feature."))
   (setf frame-type 'active-value-frame-core))
 
 #-:FMCS(compile-$flavor-$methods normal-frame-processor)
-
-#+sbcl
-(named-readtables:in-readtable :standard)
 
 ;;; eof

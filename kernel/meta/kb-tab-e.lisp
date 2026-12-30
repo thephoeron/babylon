@@ -18,9 +18,6 @@
 ;; -item        Single Menu Item
 ;; -item-list   Item Lists for Menus
 
-#+sbcl
-(named-readtables:in-readtable :fare-quasiquote)
-
 
 (defbabylon-table babylon-io-table english)
 
@@ -191,6 +188,3 @@
 
 (defbabylon-entry kb-of-wrong-type-str babylon-io-table english
   "Current KB of wrong type")
-
-#+sbcl
-(named-readtables:in-readtable :standard)

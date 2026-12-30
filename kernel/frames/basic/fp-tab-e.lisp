@@ -16,9 +16,6 @@
 ;This is the English version of all the strings and menu-item-lists of
 ;the  frame processor.
 
-#+sbcl
-(named-readtables:in-readtable :fare-quasiquote)
-
 (defbabylon-table frame-io-table english :size 100)
 
 (defbabylon-entry no-delete-permit-error-fstr frame-io-table english
@@ -228,8 +225,5 @@
 
 (defbabylon-entry ask-slot-fstr  frame-io-table english
   "~%~3TWhat's the value of ~S of ~S: ")
-
-#+sbcl
-(named-readtables:in-readtable :standard)
 
 ;;; eof

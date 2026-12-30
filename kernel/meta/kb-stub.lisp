@@ -12,9 +12,6 @@
 
 ;; AUTHORS:  Franco di Primio, Eckehard Gross, Juergen Walther
 
-#+sbcl
-(named-readtables:in-readtable :fare-quasiquote)
-
 
 (def$flavor kb-stub
 	   ((meta-processor nil))
@@ -42,8 +39,5 @@ the role of meta-processor."))
 
 #+:FMCS(def$method (kb-stub :default-handler) (message)
 	(lexpr-$send meta-processor (first message) (rest message)))
-
-#+sbcl
-(named-readtables:in-readtable :standard)
 
 ;;; eof

@@ -17,9 +17,6 @@
 ;;
 ;; Contents: a frame interpreter
 
-#+sbcl
-(named-readtables:in-readtable :fare-quasiquote)
-
 
 (def$flavor frame-interpreter
 	()()
@@ -105,8 +102,5 @@
                          (first normed-args)))  ; property
                  (t (baberror (getentry mode-error-fstr frame-io-table)
                               mode))))))))
-
-#+sbcl
-(named-readtables:in-readtable :standard)
 
 ;;; eof
