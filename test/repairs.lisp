@@ -206,7 +206,12 @@ FIRST again, in the small knowledge base. All three are texts."
     (expect-equal #\n (left (format nil ";~%next")))
     (expect-equal #\n (left ";next"))
     (expect-equal #\Newline (left (format nil ";~%~%")))
-    (expect-equal :nothing (left ";"))))
+    (expect-equal :nothing (left ";")))
+  ;; What clears a stream that isn't a terminal is up to each Lisp, but no Return may be left.
+  (with-input-from-string (in (format nil ";~%next"))
+    (let ((dialog (fmcs:make-$instance 'babylon::tty-dialog-mixin :dialog-stream in)))
+      (expect-equal #\; (fmcs:$send dialog :babylon-read '(#\;)))
+      (expect (not (eql #\Newline (read-char in nil)))))))
 
 (deftest prolog-reads
     (:suite repairs
