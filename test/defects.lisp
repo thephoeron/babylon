@@ -9,12 +9,6 @@
 ;;; defect also has to change its test. Where the standard leaves the result of
 ;;; a mistake open, Lisps differ, and the test accepts what each may do.
 
-;;; Printing
-
-;;; Prolog
-
-;;; Found while writing the user's manual
-
 (deftest guarded-slots-are-not-guarded
     (:suite defects
      :claim "DEFRESTRICTION accepts :GUARDED-SLOTS, but :PUT sets them without looking at the restriction (restrict.lisp)")

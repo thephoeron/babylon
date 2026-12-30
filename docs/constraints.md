@@ -66,9 +66,8 @@ whether variables have one:
 that one of the conditions after `:if` has to hold, and any other form is a
 condition of its own. Without it, the constraint is always active.
 
-When the configuration has Prolog as well, write a condition without `:or`,
-`and` and `or`, as [Known Gaps](#known-gaps) explains. This one is the same as
-`:or` when there are two variables: `(not (unconstrained-p width area))`.
+When the configuration has Prolog as well, a condition of your own shouldn't begin
+with `and` or `or`, as [Known Gaps](#known-gaps) explains.
 
 ## Satisfying a Constraint
 
@@ -270,14 +269,12 @@ and to choose the constraints to trace:
 
 ## Known Gaps
 
-- Prolog takes a condition that begins with `and` or `or` for a goal of its own,
-  `:or` included, when its mixin stands before `lisp-mixin`, where rules need
-  it. The condition then never holds, and the constraint does nothing:
-  `satisfy` leaves the values as they are, and `satisfied-p` returns true.
+- Prolog takes a condition that begins with `and` or `or` for a goal of its own
+  when its mixin stands before `lisp-mixin`, where rules need it. The condition
+  then never holds, and the constraint does nothing: `satisfy` leaves the values
+  as they are, and `satisfied-p` returns true. `(not (and …))` and `:or` work.
 - `defrestriction` accepts `:guarded-slots`, but nothing uses them: only
   `:put-if-satisfied` tests a value.
-- When a variable of a net stays `unconstrained` under `:globally`, the search
-  stops with an error on a Lisp that checks declarations, such as SBCL.
 
 ---
 

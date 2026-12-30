@@ -418,13 +418,6 @@ values of variables, which you can set:
 Lisps that the [README](https://github.com/thephoeron/babylon#supported-platforms)
 names. Saving ends most of them.
 
-## Known Defects
-
-- In German, one entry of the menu with the options for tracing rules sends a
-  message that doesn't exist, and `:describe-kb` stops with an error when the
-  configuration has `normal-constraint-mixin`.
-- The word *restriction* is misspelled in what `:describe-kb` prints.
-
 ---
 
 Copyright &copy; 1984&ndash;2026, the [BABYLON Authors](https://github.com/thephoeron/babylon#authors). Released under the [MIT License](https://github.com/thephoeron/babylon/blob/main/LICENSE).

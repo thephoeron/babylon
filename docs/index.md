@@ -28,7 +28,7 @@ Conventions used on every page:
   may differ from one Lisp to another.
 - Each page's examples run in order, starting without a knowledge base. The
   tests of BABYLON run all of them, so they show what version 2.4.2 does.
-- Known defects stand at the end of the page that they concern.
+- Known gaps stand at the end of the page that they concern.
 
 ## Historical Documents
 

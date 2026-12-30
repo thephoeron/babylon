@@ -529,15 +529,9 @@ A frame or an instance that isn't defined is an error:
 ;; of a known instance of knowledge base HARBOR.
 ```
 
-## Known Defects
+## Known Gaps
 
 - `definstance` takes any word in place of `of`.
-- `(send-fp :print)` prints the frames and instances of a knowledge base, but
-  leaves the behaviors out.
-- Defining a behavior again changes the list that `defbehavior` stored the first
-  time. Compiled code holds that list as a constant.
-- An expected value with a tilde in it garbles the help for a question, or
-  stops it.
 
 ---
 
