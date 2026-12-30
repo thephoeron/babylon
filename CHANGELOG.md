@@ -4,7 +4,68 @@ BABYLON follows [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ## 2.4.2
 
-Repairs of the defects that the tests of 2.4.1 recorded.
+Repairs of the defects that the tests of 2.4.1 recorded, and of those found while
+the user's manual was written. No name is exported or taken away.
+
+### Fixed
+
+Prolog
+
+- Return alone ends the proofs of `?-`, as `.` does. Return after `;` no longer
+  answers the next question on some Lisps.
+- `(read _x)` reads from the terminal.
+- `assume` inside `not` and `once` works, and its clause is taken back.
+- Clauses that call `format` can be listed.
+- `(send-prolog :print)` writes `DEFCLAUSES`, which it misspelled.
+- Taking an axiom set away no longer changes the list that `:axioms` gave out.
+
+Rules
+
+- `obtain` takes a word in place of a list on every Lisp. A false declaration
+  stopped it on those that check declarations, such as SBCL, and stopped the menu
+  of the terms of the rules as well.
+- `:why-not` builds the tree of the rules that could have verified a hypothesis.
+  Terminals have nothing to draw it with, so nothing shows there.
+- Defining a rule set again no longer changes the constant in the code that
+  defined it first.
+- `(send-rule :print stream)` prints the rule sets to the stream.
+- The trace puts a hypothesis that is a symbol in parentheses, as it was meant to.
+
+Frames
+
+- Defining a behavior again no longer changes the constant in the code that
+  defined it first.
+- `(send-fp :print)` prints the behaviors too.
+- The help for a question prints an expected value that has a tilde in it.
+
+Constraints
+
+- The condition `:or` works wherever Prolog stands in the configuration. A traced
+  constraint is still printed with `:or`.
+- `satisfy` finds global solutions for a net with a variable that stays
+  unconstrained, on Lisps that check declarations too.
+
+Knowledge bases and messages
+
+- `knowledge-base` works without options. The configuration that it takes then,
+  `globalc`, was missing. It is in `samples/configs/`.
+- Four messages for mistakes have the arguments that their text needs. Without
+  them, the message for the mistake was a mistake itself.
+- The tables of the messages in German have the same keys as those in English, so
+  a menu for tracing rules and `:describe-kb` work in German.
+- The default pathname for the system is in `samples/`.
+- Five definitions in `texi/` that quotation marks or the name of a parameter had
+  broken. The application there isn't restored yet.
+
+### Changed
+
+- The values that a constraint gives back, its global solutions and the instances
+  of a frame come in the same order on every Lisp: those given first, in their
+  order, then new ones as they are found. Before, each Lisp had an order of its
+  own.
+- `:describe-kb` prints `RESTRICTION`, which was misspelled.
+- The docstring of `:prolog-mult-prove` names the parameters that the method has.
+  The functions that were repaired have docstrings.
 
 ## 2.4.1
 
