@@ -17,8 +17,7 @@
 
 
 (def$flavor basic-interface-mixin
-	(#+:CCL(file-name nil)
-	 )
+	()
 	(tty-dialog-mixin)
   :settable-instance-variables
   (:required-instance-variables language)
@@ -43,11 +42,6 @@ which are available in the current configuration."
     ($send self :send-if-handles :set-rule-trace-window stw)
     ($send self :send-if-handles :set-prolog-trace-window stw)
     ($send self :send-if-handles :set-explanation-window stw)))
-
-#+:CCL(def$method (basic-interface-mixin :loaded) (file)
-        (unless (member file file-name :test #'equal)
-          (setf file-name (append file-name (list file))))
-        t) 
 
 ;;; eof
 
