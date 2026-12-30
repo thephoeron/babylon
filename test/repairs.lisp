@@ -500,3 +500,16 @@ documentation, as a list of the objects that the reader makes of it."
                            (definstance raft2 of raft)
                            (definstance boat3 of boat)
                            (list (get-instance-list 'boat) (get-all-instances 'boat))")))
+
+;;; 2.4.2: small repairs
+
+(deftest axiom-sets-keep-their-list
+    (:suite repairs
+     :claim "taking an axiom set away makes a new list and leaves the one that the processor gave out as it was (axioms.lisp)")
+  (expect-equal (evaluate "'((rel basic other) (rel basic other) (rel other))")
+                (evaluate "(let ((axioms (list 'rel 'basic 'other))
+                                 (processor (make-$instance 'axset-basic)))
+                             ($send processor :set-axioms axioms)
+                             (let ((before (copy-list axioms)))
+                               ($send processor :remax 'basic)
+                               (list before axioms ($send processor :axioms))))")))

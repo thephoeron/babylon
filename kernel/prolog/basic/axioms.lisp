@@ -419,7 +419,7 @@ checks whether all axiom sets are known. if not nothing is changed."
 (def$method (axset-basic :remax) (axiom-set)
   "makes the free axiom set <axiom-set> unavailable."
   (unless (eq axiom-set (first axioms))
-    (let ((new-axioms (delete axiom-set axioms :count 1)))
+    (let ((new-axioms (remove axiom-set axioms :count 1)))
       ($send self :set-axioms new-axioms))))
 
 (defun splice (new before list)
