@@ -20,7 +20,7 @@
 				:restart-function #'after-image-load))
 
   #+:CLISP(progn t			; (gc)
-		 (LISP:SAVEINITMEM "babylon.mem"
+		 (EXT:SAVEINITMEM "babylon.mem"
 				   :quiet t
 				   :init-function #'after-image-load))
 
