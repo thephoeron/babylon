@@ -166,10 +166,10 @@
  ("an atom gets no parentheses in the trace" "kernel/rules/mini/mr-mixin.lisp"
   "(if (listp hypothesis)" "(if (lisp hypothesis)" "TRACED-HYPOTHESES")
  ("why not is asked of a function" "kernel/rules/normal/nr-expl.lisp"
-  "                      ($send trace-base
-                               :get-last-status-identifier term))"
-  "                      (funcall trace-base
-                               :get-last-status-identifier term))"
+  "                     ($send trace-base :get-last-status-identifier term))
+            . ,next-nodes)"
+  "                     (funcall trace-base :get-last-status-identifier term))
+            . ,next-nodes)"
   "WHY-NOT-ASKS-THE-PROCESSOR")
  ("a table in German lacks a key of the one in English" "kernel/consat/basic/cp-tab-g.lisp"
   "(defbabylon-entry number-of-restrictions " "(defbabylon-entry number-of-nets "
