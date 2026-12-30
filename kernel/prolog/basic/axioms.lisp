@@ -298,7 +298,7 @@ that contains the output, otherwise an empty string is returned."
   "prints the definition of <axiom-set> with all its clauses to <stream>."
   (let ((preds (cdr (get-preds axiom-set))))
     (format stream "~2%(~A ~S"
-	    (if (get axiom-set 'kb-name) "DECLAUSES" "DEFAXIOM-SET")
+	    (if (get axiom-set 'kb-name) "DEFCLAUSES" "DEFAXIOM-SET")
 	    axiom-set)
     (print-preds axiom-set preds "   " stream)
     (format stream  ")")))

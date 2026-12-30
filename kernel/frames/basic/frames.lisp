@@ -650,13 +650,14 @@ they are constants of the program."
 
 
 (defun print-frames (frame-names &optional (stream *standard-output*))
+  "prints the definition of each frame in <frame-names> with its behaviors to <stream>."
   (mapc #'(lambda (a-frame-name)
 	     (print-frame-definition a-frame-name stream)
 	     (format stream  "~2%")
 	     (mapc #'(lambda (a-behavior-def)
 		       (print-frame-behavior a-behavior-def stream)
 		       (format stream  "~2%"))
-		   (frame-behaviors a-frame-name)))
+		   (get-frame-behaviors a-frame-name)))
 	frame-names)
   T)
 

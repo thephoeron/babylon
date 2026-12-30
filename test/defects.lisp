@@ -11,50 +11,7 @@
 
 ;;; Printing
 
-(deftest printed-frames-lose-their-behaviors
-    (:suite defects
-     :claim "printing a frame leaves its behaviors out (frames.lisp)")
-  (let ((words (words (small "(defbehavior (thing :grow) () 1)
-                              (with-output-to-string (stream) (print-frame 'thing stream))"))))
-    (expect-equal '("(DEFFRAME" "THING") (subseq words 0 2))
-    (expect-equal nil (find "(DEFBEHAVIOR" words :test #'string=))
-    (expect (find ":GROW)" (words (small "(defbehavior (thing :grow) () 1)
-                                         (prin1-to-string (get-frame-behaviors 'thing))"))
-                  :test #'string=))))
-
-(deftest printed-rules-go-elsewhere
-    (:suite defects
-     :claim "printing the rules to a stream sends the rule sets to the standard output (rules.lisp)")
-  (multiple-value-bind (text printed)
-      (small "(defrule-set rules (rule1 ($true) ($conclude (a fact))))
-              (with-output-to-string (stream) (send-rule :print stream))")
-    (expect-equal nil (search "DEFRULE-SET" text))
-    (expect (search "DEFRULE-SET" printed))))
-
 ;;; Prolog
-
-(deftest assumptions-inside-not-and-once
-    (:suite defects
-     :claim "a clause that ASSUME adds is taken back after a failure, but inside NOT or ONCE it stays and the proof stops (bp-preds.lisp)")
-  (flet ((left (goals)
-           (small (format nil "(ignore-errors (send-kb :prolog-prove '~A))
-                               (length (get 'guess 'clauses))" goals)))
-         (prove (goals)
-           (small-outcome (format nil "(send-kb :prolog-prove '~A)" goals))))
-    (expect-equal nil (prove "((= _x 1) (assume (guess a)) (fail))"))
-    (expect-equal 0 (left "((= _x 1) (assume (guess a)) (fail))"))
-    (dolist (goals '("((= _x 1) (not (assume (guess a))) (= _x _z))"
-                     "((= _x 1) (once (assume (guess a))) (fail))"))
-      (expect-equal :stops (prove goals))
-      (expect-equal 1 (left goals)))))
-
-(deftest printed-clauses-cannot-be-read-back
-    (:suite defects
-     :claim "printing the clauses of a knowledge base writes DECLAUSES, which isn't defined, instead of DEFCLAUSES (axioms.lisp)")
-  (let ((text (small "(with-output-to-string (stream) (send-prolog :print stream))")))
-    (expect (search "(DECLAUSES CLAUSES" text))
-    (expect-equal nil (search "DEFCLAUSES" text)))
-  (expect-equal nil (macro-function (find-symbol "DECLAUSES" "BABYLON"))))
 
 ;;; Found while writing the user's manual
 

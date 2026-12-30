@@ -323,6 +323,7 @@ One of the rule sets is the current rule set."))
 ;;-----------------------------------------------------------------------------
 
 (defun print-rule-set (a-rule-set &optional (stream *standard-output*))
+  "Prints the definition of a rule set on <stream>."
   (babpprint `(DEFRULE-SET . ,a-rule-set) stream))
 
 (def$method (rule-base :unparse-rules) (&optional (stream *standard-output*))
@@ -335,7 +336,7 @@ One of the rule sets is the current rule set."))
 		  (babpprint `(hypotheses . ,kb-hypotheses) stream)
 		  (format stream "~2%")))
 	   (mapc #'(lambda (a-rule-set)
-		     (print-rule-set a-rule-set)
+		     (print-rule-set a-rule-set stream)
 		     (format stream "~2%"))
 		 kb-rules)))
     t))

@@ -315,3 +315,48 @@ FIRST again, in the small knowledge base. All three are texts."
                                   (send-kb :mark-all 'hide)
                                   (send-kb :set-rule-trace-options)
                                   (send-rule :get-rules-with-mark 'rules)" "6" "1"))))
+
+;;; 2.4.2: printed definitions
+
+(deftest printed-definitions-can-be-read-back
+    (:suite repairs
+     :claim "the frames, behaviors, instances, rules and clauses that a knowledge base prints to a stream define it again (frames, rules, axioms)")
+  (let ((configuration "(def-kb-configuration printc
+                          (:procs normal-rule-mixin normal-frame-mixin normal-prolog-mixin)
+                          (:interface normal-interface-mixin))
+                        (def-kb-instance printed printc)")
+        (contents "(list (mapcar #'get-frame-def (send-kb :frames))
+                         (get-frame-behaviors 'plant)
+                         (get-instance-def 'fern) (get-instance-def 'moss)
+                         (send-kb :rules)
+                         (get 'clauses 'clauses))"))
+    (destructuring-bind (printed before)
+        (evaluate (format nil "~A
+                            (defframe plant (slots (size 1) (color green)))
+                            (defbehavior (plant :grow) (by) (setf ($value 'size) (+ by ($value 'size))))
+                            (defbehavior (plant :before :grow) (by) (say \"by ~~A\" by))
+                            (definstance fern of plant with size = 3)
+                            (definstance moss of plant)
+                            (defrule-set rules (rule1 ($true) ($conclude (a fact))))
+                            (defclauses clauses ((p 1)) ((q _x) <- (p _x)))
+                            (list (with-output-to-string (stream)
+                                    (dolist (processor '(:frame-processor :rule-processor :prolog-processor))
+                                      ($send (send-kb processor) :print stream)))
+                                  ~A)" configuration contents))
+      (expect-equal '(1 2 2 1 1)
+                    (loop for name in '("(DEFFRAME" "(DEFBEHAVIOR" "(DEFINSTANCE" "(DEFRULE-SET" "(DEFCLAUSES")
+                          collect (count name (words printed) :test #'string=)))
+      (expect-equal before
+                    (values (evaluate (concatenate 'string configuration
+                                                   "(setf (get (get-frame-name 'plant) :behaviors) nil)"
+                                                   printed contents)))))))
+
+(deftest printing-to-a-stream
+    (:suite repairs
+     :claim "what the processors print to a stream doesn't go to the standard output (rules.lisp)")
+  (expect-equal "" (string-trim '(#\Space #\Newline)
+                                (nth-value 1 (small "(defrule-set rules (rule1 ($true) ($conclude (a fact))))
+                                                     (with-output-to-string (stream)
+                                                       (send-rule :print stream)
+                                                       (send-fp :print stream)
+                                                       (send-prolog :print stream))")))))
