@@ -213,4 +213,7 @@
   "DEFINED-WHILE-COMPILING")
  ("a loaded knowledge base is still taken for one that compiling made" "kernel/meta/kb-core.lisp"
   "(remprop kb-name 'compiled-from)" "nil"
-  "DEFINED-WHILE-COMPILING"))
+  "DEFINED-WHILE-COMPILING")
+ ("the package TIME isn't defined before its file is read" "samples/configs/time.lisp"
+  "(defpackage \"TIME\"" "(defpackage \"THYME\""
+  "EXAMPLES-THROUGH-ASDF"))

@@ -110,14 +110,6 @@
     (expect-equal 14 (length forms))
     (call-with-session
      (lambda ()
-       ;; samples/configs/time.lisp needs a package that extrac.lisp defines,
-       ;; and extrac.lisp needs time.lisp.
-       (unless (find-package "TIME")
-         (make-package "TIME" :use '("COMMON-LISP")))
-       (export (mapcar (lambda (name) (intern name "TIME"))
-                       '("PRINT-UNIVERSAL-TIME" "PRINT-CURRENT-TIME"
-                         "PARSE-UNIVERSAL-TIME" "TIME-DIFFERENCE"))
-               "TIME")
        (dolist (file '("configs/time" "configs/extrac" "kbs/extra"))
          (load (format nil "samples/~A.lisp" file)))
        (mapc #'eval forms)

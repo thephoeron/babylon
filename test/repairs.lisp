@@ -40,6 +40,15 @@
                                          (make-broadcast-stream))))
     (call-with-session function '())))
 
+(deftest examples-through-asdf
+    (:suite repairs
+     :claim "ASDF compiles and loads babylon/examples, and asks nothing (samples/, kb-core.lisp)")
+  (expect-equal '("ADDER" "ANIMALS" "EXTRA" "PUZZLE" "REACTOR" "TRAFFIC" "URLAUB")
+                (call-unattended
+                 (lambda ()
+                   (asdf:load-system "babylon/examples" :force '("babylon/examples"))
+                   (sort (mapcar #'symbol-name babylon::*known-knowledge-bases*) #'string<)))))
+
 (deftest defined-while-compiling
     (:suite repairs
      :claim "a knowledge base that compiling made is used again when the file is loaded, and one that was loaded only after a question (kb-core.lisp)")
