@@ -37,24 +37,17 @@
   :documentation "The package, the systems and the documentation.")
 (defsuite mistakes :parent all
   :documentation "What BABYLON says to a mistake.")
+(defsuite repairs :parent all
+  :documentation "What an earlier version of BABYLON did wrong.")
+
 (defsuite defects :parent all
   :documentation "Known defects, as they behave today.")
 
-;;; The translation of babhome^ in tty/extens.lisp is stored as a form, so
-;;; BAB-REQUIRE stops wherever a file isn't loaded yet. Until that is repaired,
-;;; the tests store the directory itself. With *RECOMPILE* false, BAB-REQUIRE
-;;; loads a source file as it is, and compiles nothing into the checkout.
+;;; With *RECOMPILE* false, BAB-REQUIRE loads a source file as it is, and compiles
+;;; nothing into the checkout.
 
 (defparameter *root* (asdf:system-source-directory "babylon")
   "The root of the repository.")
-
-(defparameter *original-translations* babylon::*babylon-translations*
-  "The translations of file names, as BABYLON sets them when it loads.")
-
-(defparameter *this-checkout*
-  (cons (list "babhome^" (namestring *root*))
-        (remove "babhome^" babylon::*babylon-translations* :key #'first :test #'string-equal))
-  "The translations of file names, with the directory of this checkout.")
 
 (defparameter *loaded-modules* babylon::*babylon-modules*
   "The modules that are loaded with BABYLON itself.")
@@ -89,7 +82,6 @@ The clauses that it defines are gone afterwards."
         (*compile-verbose* nil)
         (*compile-print* nil)
         (*default-pathname-defaults* *root*)
-        (babylon::*babylon-translations* *this-checkout*)
         (babylon::*recompile* nil)
         (babylon::*babylon-modules* *loaded-modules*)
         (babylon::*axiom-sets* '())

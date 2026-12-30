@@ -16,10 +16,6 @@
 
 (setf *recompile* nil)
 
-;;; do not know do do that in non MCL implementations!?
-
-#+:MCL(eval-enqueue `(in-package "BABYLON"))
-
 (babylon-hello)
 
 ;;; eof

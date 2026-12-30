@@ -263,6 +263,7 @@
                              (:file "messages")
                              (:file "mistakes")
                              (:file "interface")
+                             (:file "repairs")
                              (:file "defects"))))
   :perform (test-op (op c)
              (uiop:symbol-call '#:cl-falsify '#:test-system "BABYLON/TEST:ALL")))

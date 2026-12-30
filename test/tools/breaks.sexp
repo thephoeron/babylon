@@ -201,7 +201,10 @@
   "(defbehavior (compound-unit :define-region-constraint) (slot all-slots constraint)"
   "(defbehavior (compound-unit :define-region-constraint) (slot all-slots the-constraint)"
   "A-PARAMETER-HIDES-A-FLAVOR")
- ("REPAIR: the home directory is stored as a string" "tty/extens.lisp"
-  "\"babhome^\"  (directory-namestring (asdf:system-source-directory :babylon))"
-  "\"babhome^\"  #.(directory-namestring (asdf:system-source-directory :babylon))"
-  "MODULES-ARE-NOT-FOUND"))
+ ;; What a repair put right, wrong again
+ ("the home directory is stored as a form" "tty/extens.lisp"
+  "(push (list \"babhome^\" (namestring" "(push (list \"babhome^\" '(namestring"
+  "MODULES-ARE-FOUND")
+ ("a module of BABYLON isn't marked as loaded" "babylon.lisp"
+  "basic-interface-mixin mini-interface-mixin)" "basic-interface-mixin)"
+  "MODULES-LOADED-WITH-BABYLON"))

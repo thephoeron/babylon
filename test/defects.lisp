@@ -279,12 +279,3 @@ documentation, as a list of the objects that the reader makes of it."
                               (eval '(defconstraint same (:type primitive) (:interface x y)
                                        (:relation (:tuple (1 1)))))
                               constraint)"))))
-
-;;; Loading
-
-(deftest modules-are-not-found
-    (:suite defects
-     :claim "BAB-REQUIRE stops when it has to load a file, since a file name is stored as a form (extens.lisp)")
-  (expect-equal :stops (outcome "(let ((*babylon-translations* babylon/test::*original-translations*))
-                                   (bab-require 'animalsc))"))
-  (expect (not (eql :stops (outcome "(bab-require 'animalsc)")))))
