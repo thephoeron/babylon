@@ -360,3 +360,25 @@ FIRST again, in the small knowledge base. All three are texts."
                                                        (send-rule :print stream)
                                                        (send-fp :print stream)
                                                        (send-prolog :print stream))")))))
+
+;;; 2.4.2: assumptions
+
+(deftest assumptions-are-taken-back
+    (:suite repairs
+     :claim "a clause that ASSUME adds is taken back with the goal that added it, inside NOT and ONCE too (bp-preds.lisp)")
+  (flet ((proof (goals)
+           "The solutions of GOALS, and how many guesses are left behind."
+           (small (format nil "(let ((solutions (send-kb :prolog-mult-prove '~A)))
+                                 (list solutions (length (get 'guess 'clauses))))" goals))))
+    (loop for (goals solutions) in '(("((= _x 1) (assume (guess a)) (fail))" nil)
+                                     ("((= _x 1) (not (assume (guess a))) (= _x _z))" nil)
+                                     ("((= _x 1) (not (assume (guess a)) (guess b)))" "(((_x . 1)))")
+                                     ("((= _x 1) (once (assume (guess a))) (fail))" nil)
+                                     ("((p _x) (once (assume (guess _x))) (guess _y))"
+                                      "(((_x . 1) (_y . 1)) ((_x . 2) (_y . 2)))")
+                                     ("((p _x) (cond (assume (guess _x)) (guess _y)))"
+                                      "(((_x . 1) (_y . 1)) ((_x . 2) (_y . 2)))")
+                                     ("((not (once (assume (guess a)) (guess b))) (p _x))"
+                                      "(((_x . 1)) ((_x . 2)))"))
+          do (expect-equal (list (and solutions (evaluate (format nil "'~A" solutions))) 0)
+                           (proof goals)))))

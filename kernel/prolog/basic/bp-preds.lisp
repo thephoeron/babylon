@@ -367,12 +367,14 @@ giving a proof of the goal itself using the last unifying rule."
 	  (error (return 'error)))))
 
 (def$method (basic-goalbox :prove-not) (mode)
-  "proofs system predicate not."
+  "proofs system predicate not.
+the side effects of a proof that succeeds are reset too, like the clauses that
+assume has added."
   (case mode
     (try (prepare-reset)
 	 ($send self :generate-subgoals (rest goal))
 	 (case ($send self :prove-subgoals mode)
-	   (succ (normal-reset)
+	   (succ (cut-reset)
 		 (setf subgoals nil)
 		 'fail)
 	   (fail (normal-reset)
@@ -400,7 +402,7 @@ giving a proof of the goal itself using the last unifying rule."
 		(setf subgoals nil)
 		'cfail)
 	   (error  'error)))
-    (retry (normal-reset) ; side effects?
+    (retry (cut-reset) ; side effects like those of assume, too
 	   'fail)))
 
 (def$method (basic-goalbox :prove-cond) (mode)
