@@ -40,19 +40,30 @@
                                          (make-broadcast-stream))))
     (call-with-session function '())))
 
+(defun files-of (component)
+  "The files of COMPONENT, a system, a module or a file, in the order of its definition."
+  (if (typep component 'asdf:module)
+      (mapcan #'files-of (copy-list (asdf:component-children component)))
+      (list component)))
+
 (deftest examples-through-asdf
     (:suite repairs
      :claim "ASDF compiles and loads babylon/examples, and asks nothing (samples/, kb-core.lisp)")
   (expect-equal '("ADDER" "ANIMALS" "EXTRA" "PUZZLE" "REACTOR" "TRAFFIC" "URLAUB")
                 (call-unattended
                  (lambda ()
-                   (asdf:load-system "babylon/examples" :force '("babylon/examples"))
+                   ;; Not LOAD-SYSTEM, which ASDF refuses here when it runs the tests.
+                   (dolist (file (files-of (asdf:find-system "babylon/examples")))
+                     (asdf:perform 'asdf:compile-op file)
+                     (asdf:perform 'asdf:load-op file))
                    (sort (mapcar #'symbol-name babylon::*known-knowledge-bases*) #'string<)))))
 
 (deftest defined-while-compiling
     (:suite repairs
      :claim "a knowledge base that compiling made is used again when the file is loaded, and one that was loaded only after a question (kb-core.lisp)")
-  (uiop:with-temporary-file (:pathname compiled :type "fasl")
+  (uiop:with-temporary-file (:pathname compiled :type (pathname-type (compile-file-pathname "adder.lisp")))
+    ;; Clozure CL compiles only over a compiled file.
+    (delete-file compiled)
     (flet ((after (&rest steps)
              "ADDER after each of STEPS, or :ASKS."
              (call-unattended
