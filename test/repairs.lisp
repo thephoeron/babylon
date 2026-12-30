@@ -513,3 +513,10 @@ documentation, as a list of the objects that the reader makes of it."
                              (let ((before (copy-list axioms)))
                                ($send processor :remax 'basic)
                                (list before axioms ($send processor :axioms))))")))
+
+(deftest default-pathname-of-the-system
+    (:suite repairs
+     :claim "the default pathname for the system is in the samples of the checkout (extens.lisp)")
+  (expect-equal (namestring (merge-pathnames "samples/" *root*))
+                (evaluate "(namestring (make-pathname :name nil :type nil :version nil
+                                                      :defaults (get-babylon-default-pathname)))")))

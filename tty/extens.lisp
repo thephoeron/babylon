@@ -72,7 +72,7 @@ writes, or the name of another type. HOST is ignored."
   "A pathname with the defaults for the files of the system, or with TYPE USER for
 those of the user."
   (cond ((eq type 'system)
-	 (transform-pathstring "babhome/samples>foo" 'source))
+	 (transform-pathstring "babhome^samples>foo" 'source))
 	((eq type 'user)
 	 (merge-pathnames "foo.cl" (user-homedir-pathname)))))
 
