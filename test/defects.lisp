@@ -15,13 +15,6 @@
 
 ;;; Found while writing the user's manual
 
-(deftest default-configuration-is-missing
-    (:suite defects
-     :claim "KNOWLEDGE-BASE without options stops, since the default configuration GLOBALC doesn't exist (customs.lisp)")
-  (expect-equal :stops (outcome "(knowledge-base plain)"))
-  (expect-equal "MADE" (symbol-name (outcome "(knowledge-base made :procs (mini-rule-mixin))
-                                              (send-kb :kb-name)"))))
-
 (deftest prolog-takes-conditions-of-constraints
     (:suite defects
      :claim "a constraint whose condition is :OR does nothing when Prolog stands before Lisp in the configuration (cstrbase.lisp, bp-mixin.lisp)")

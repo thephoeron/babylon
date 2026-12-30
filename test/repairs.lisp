@@ -415,3 +415,24 @@ documentation, as a list of the objects that the reader makes of it."
                                        "(defbehavior (compound-unit :define-region-constraint)"))))
     (expect-equal 3 (length parameters))
     (expect-equal '() (remove-if-not #'fmcs:flavorp parameters))))
+
+;;; 2.4.2: the default configuration
+
+(deftest knowledge-bases-without-options
+    (:suite repairs
+     :claim "KNOWLEDGE-BASE without options takes the default configuration, which has the default parts (globalc.lisp)")
+  (expect-equal (evaluate "'(plain globalc english 3 ((nothing named)))")
+                (evaluate "(progn (knowledge-base plain)
+                                  (defframe thing (slots (size 3)))
+                                  (definstance thing1 of thing)
+                                  (defrule-set rules (rule1 ($and (thing1 size = 3)) ($conclude (nothing named))))
+                                  (find-implications 'rules)
+                                  (list (send-kb :kb-name) (flavor-type-of *current-knowledge-base*)
+                                        (send-kb :language) (<- thing1 size) (send-rule :get-true-facts)))"))
+  (expect-equal '()
+                (evaluate "(progn (knowledge-base plain)
+                                  (knowledge-base named :procs (mini-frame-mixin mini-rule-mixin mini-prolog-mixin
+                                                                free-text-mixin lisp-mixin))
+                                  (remove-if (lambda (mixin)
+                                               (and (flavor-typep plain mixin) (flavor-typep named mixin)))
+                                             (append *default-procs* *default-interface*)))")))
