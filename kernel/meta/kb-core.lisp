@@ -75,7 +75,7 @@ All other options are passed to the defflavor form."
 	 :settable-instance-variables
 	 ,@rest-options)
 
-       (def$method (,flavor-name  :get-type) (request)
+       (def$behavior (,flavor-name  :get-type) (request)
 	 (or ,@(mapcan #'(lambda (proc-mixin)
 			   (let ((fkt (get proc-mixin :typefkt)))
 			     (if fkt
