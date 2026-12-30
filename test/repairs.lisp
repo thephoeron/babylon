@@ -63,7 +63,8 @@
 error is signaled again, but a compiler may handle the one of the question itself."
   (let* ((question (make-string-output-stream))
          (*query-io* (make-two-way-stream (make-concatenated-stream) question))
-         (problem (nth-value 1 (ignore-errors (funcall function)))))
+         (problem (handler-case (progn (funcall function) nil)
+                    (error (condition) condition))))
     (cond ((plusp (length (get-output-stream-string question))) t)
           (problem (error problem)))))
 
