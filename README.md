@@ -4,7 +4,7 @@ This is BABYLON, Jürgen Walther's AI Workbench&mdash;a modular, configurable, h
 
 ## Supported Platforms
 
-[Continuous integration](https://github.com/thephoeron/babylon/actions/workflows/ci.yml) runs the tests on Linux with the latest binary release of each of these Common Lisp implementations:
+[Continuous integration](https://github.com/thephoeron/babylon/actions/workflows/ci.yml) runs the tests on Linux with the latest binary release of each of these Common Lisp implementations except LispWorks:
 
 | Implementation | Version tested | Result on 2026-12-30 |
 |---|---|---|
@@ -15,8 +15,9 @@ This is BABYLON, Jürgen Walther's AI Workbench&mdash;a modular, configurable, h
 | Clasp | 3.0.1-432-g90f0ff882 (nightly) | all 65 tests pass |
 | CLISP | 2.49.93+ | all 65 tests pass |
 | CMUCL | 21f | all 65 tests pass |
+| LispWorks | 8.1.2, on Windows | all 65 tests pass |
 
-Continuous integration doesn't cover LispWorks. BABYLON 2.4.0 ran on LispWorks 8.0.1 on macOS in 2023; these tests haven't been run on LispWorks yet.
+Continuous integration doesn't cover LispWorks, whose tests were run by hand.
 
 `make-babylon-image` saves an image on SBCL, Clozure CL, CLISP, CMUCL, LispWorks and Allegro CL, though the last two haven't been tried. The [changelog](CHANGELOG.md) says what each version repaired.
 
@@ -37,6 +38,8 @@ The tests record what BABYLON does today, the known defects that are still in it
 (ql:quickload "babylon/test")
 (asdf:test-system "babylon")
 ```
+
+On LispWorks, the tests print "Error between functions: End of file while reading stream". That isn't a failure: one test leaves a question of BABYLON unanswered on purpose, and the compiler of LispWorks reports it.
 
 Three scripts in `test/tools/` need SBCL: `record-transcripts.lisp` records the transcripts again after an intended change, `coverage.lisp` shows what the tests reach, and `deliberate-breaks.lisp` puts one fault after another into a copy of the library to show that each test notices its own.
 
