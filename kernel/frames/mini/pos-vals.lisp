@@ -376,7 +376,7 @@ to support the user entering a value."
 	    (slot desired-value negation-flag standard-option)
   "default method to support the user entering a value for slot."
   (let ((possible-values ($send self :get slot :possible-values)))
-    (send-kb :babylon-format
+    (send-kb :babylon-format "~A"
 	     (format-expectations desired-value
 				  negation-flag
 				  (get-poss-val-type possible-values)

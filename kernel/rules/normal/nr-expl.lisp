@@ -101,7 +101,7 @@
   (case fact-type
     (:PREMISE  ($send self :explain-premise fact current-rule rule-set))
     (:ACTION   ($send self :explain-action fact current-rule rule-set))
-    (t (baberror (getentry fact-type-error-fstr rule-io-table)))))
+    (t (baberror (getentry fact-type-error-fstr rule-io-table) fact-type))))
 
 (def$method (rule-explain-mixin :explain-fact) (fact)
   "Explain a facts status."

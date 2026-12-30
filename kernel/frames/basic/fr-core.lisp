@@ -312,7 +312,7 @@ intended to be specialized by the user."
 		    prop-name slot object-name)
 	   (let ((result (send-kb :babylon-read (list *c-help-key*))))
 	     (cond ((eql result *c-help-key*)
-		    (send-kb :babylon-format
+		    (send-kb :babylon-format "~A"
 			     (format-expectations desired-value negation-flag nil nil))
 		    ($send self :ask-for-slot-property
 			   slot
@@ -354,7 +354,7 @@ intended to be specialized by the user."
   ($send self :prompt-for-value slot)
   (let ((result (send-kb :babylon-read (list *c-help-key*))))
     (cond ((eql result *c-help-key*)
-	   (send-kb :babylon-format
+	   (send-kb :babylon-format "~A"
 		    (format-expectations desired-value negation-flag nil nil))
 	   ($send self :ask-for-slot-value
 		 slot desired-value negation-flag standard-option))

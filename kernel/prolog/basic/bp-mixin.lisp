@@ -259,7 +259,7 @@ if <window> is omitted, the dialog-stream is used."
   ($send window :format
 		(getentry clauses-header-fstr prolog-io-table)
 		predicate axset-name)
-  ($send window :format (print-pred axset-name predicate "" nil))
+  ($send window :format "~A" (print-pred axset-name predicate "" nil))
   ($send window :format "~%"))
 
 
@@ -280,7 +280,7 @@ if <window> is omitted the dialog-stream is used."
 		"~% ------- ~S ------- " axset-name)
   (mapc #'(lambda (pred)
 	    ($send window :format "~% ")
-	    ($send window :format (print-pred axset-name pred "" nil)))
+	    ($send window :format "~A" (print-pred axset-name pred "" nil)))
 	(get-predicates axset-name))
   ($send window :format "~%"))
 

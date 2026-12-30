@@ -206,7 +206,9 @@ DEFRULE-SET passes is a constant of the program."
                 kb-name)))
   (if (not (listp list-of-hypotheses))
     (baberror (getentry hypotheses-spec-list-error-fstr
-                        rule-io-table) kb-name))
+                        rule-io-table)
+              list-of-hypotheses
+              kb-name))
   ($send rule-processor :test-hypotheses
          number-of-hypotheses-to-verify
          list-of-hypotheses

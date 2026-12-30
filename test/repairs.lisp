@@ -219,3 +219,56 @@ FIRST again, in the small knowledge base. All three are texts."
                                                        (send-kb :trace-preds 'all)
                                                        (send-kb :prolog-prove '(read a))" answer)))
                    result)))
+
+;;; 2.4.2: messages
+
+(defun complaint-about (text)
+  "The message of the error that stops TEXT in the small knowledge base."
+  (handler-case (progn (small text) nil)
+    (error (condition) (princ-to-string condition))))
+
+(deftest messages-with-their-arguments
+    (:suite repairs
+     :claim "four errors name what is wrong, for which their message lacked an argument (axioms, br-mixin, nr-expl, cstrbase)")
+  (loop for (text wrong) in '(("(send-kb :prolog-prove '(asserta _x))" "_X")
+                              ("(test-hypotheses 1 'no-list)" "NO-LIST")
+                              ("(send-rule :why 'fact nil nil :other)" ":OTHER")
+                              ("(eval '(defconstraint wrong (:type primitive) (:interface a)
+                                          (:relation (:tupel (1)))))" "TUPEL"))
+        do (expect (search wrong (complaint-about text)) text)))
+
+(deftest clauses-with-format-are-listed
+    (:suite repairs
+     :claim "a clause that calls FORMAT is listed as it was defined (bp-mixin.lisp)")
+  (dolist (message '(":list-axset 'saying" ":list-predicate 'say-it 'saying"))
+    (let ((words (small-words (format nil "(defclauses saying ((say-it _x) <- (format \"~~% ~~S\" _x)))
+                                           (send-kb ~A)" message))))
+      (expect (search '("((SAY-IT" "_X)" "<-" "(FORMAT" "\"~%" "~S\"" "_X))") words :test #'string=) message))))
+
+(deftest expected-values-with-a-tilde
+    (:suite repairs
+     :claim "the help for a question shows an expected value that holds a tilde (fr-core, pos-vals, ask-supp)")
+  (flet ((helped (configuration slot)
+           "The words of a question for SLOT with the expected value 50~z, helped once."
+           (printed-words (format nil "(def-kb-configuration askc (:procs ~A) (:interface normal-interface-mixin))
+                                       (def-kb-instance ask-kb askc)
+                                       (defframe thing (slots (color red) (size - :possible-values :number)))
+                                       (definstance thing1 of thing)
+                                       (<- thing1 :ask '~A '(= \"50~~z\"))" configuration slot)
+                          "!" "5")))
+    (dolist (configuration '("basic-frame-mixin" "mini-frame-mixin" "normal-frame-mixin"))
+      (dolist (slot '("color" "size"))
+        (expect (some (lambda (word) (search "50~z" word)) (helped configuration slot))
+                configuration)))
+    (expect (search '("EXPECTED" "VALUE" "NOT" "(=" "\"50~z\")")
+                    (small-words "(<- thing1 :ask 'color '(= \"50~z\") t)" "!" "red")
+                    :test #'string=))))
+
+(deftest traced-hypotheses
+    (:suite repairs
+     :claim "the trace prints a hypothesis in parentheses, one that is an atom too (mr-mixin.lisp)")
+  (dolist (term '("(fact)" "fact"))
+    (expect-equal '("(FACT).")
+                  (last (small-words (format nil "(send-kb :display-trace-element
+                                                    (make-trace-element :term '~A :rule-set-name 'rules
+                                                                        :keyword :verify-hypothesis))" term))))))

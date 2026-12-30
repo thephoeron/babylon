@@ -9,51 +9,6 @@
 ;;; defect also has to change its test. Where the standard leaves the result of
 ;;; a mistake open, Lisps differ, and the test accepts what each may do.
 
-;;; Messages
-
-(defun missing-arguments (text)
-  "How many arguments the message of the error lacks that stops TEXT."
-  (handler-case (progn (small text) nil)
-    (simple-error (condition)
-      (- (length (control-arguments (simple-condition-format-control condition)))
-         (length (simple-condition-format-arguments condition))))))
-
-(deftest messages-without-their-argument
-    (:suite defects
-     :claim "four errors lack an argument for their message (axioms, br-mixin, nr-expl, cstrbase)")
-  (expect-equal 1 (missing-arguments "(send-kb :prolog-prove '(asserta _x))"))
-  (expect-equal 1 (missing-arguments "(test-hypotheses 1 'no-list)"))
-  (expect-equal 1 (missing-arguments "(send-rule :why 'fact nil nil :other)"))
-  (expect-equal 1 (missing-arguments "(eval '(defconstraint wrong (:type primitive) (:interface a)
-                                                (:relation (:tupel (1)))))")))
-
-(deftest clauses-as-control-strings
-    (:suite defects
-     :claim "listing a clause that calls FORMAT stops, or prints something else than the clause (bp-mixin.lisp)")
-  (dolist (message '(":list-axset 'saying" ":list-predicate 'say-it 'saying"))
-    (let ((words (handler-case
-                     (small-words (format nil "(defclauses saying ((say-it _x) <- (format \"~~% ~~S\" _x)))
-                                               (send-kb ~A)" message))
-                   (error () '()))))
-      (expect (not (find "\"~%" words :test #'string=)) message))))
-
-(deftest expectations-as-control-strings
-    (:suite defects
-     :claim "an expected value that holds a tilde stops the help for a question, or prints something else (fr-core, ask-supp)")
-  (let ((words (handler-case (small-words "(<- thing1 :ask 'color '(= \"50~z\"))" "!" "red")
-                 (error () '()))))
-    (expect (notany (lambda (word) (search "50~z" word)) words))))
-
-(deftest hypotheses-in-a-trace
-    (:suite defects
-     :claim "the trace prints a hypothesis that is an atom without the parentheses it was to get (mr-mixin.lisp)")
-  (flet ((traced (term)
-           (last (small-words (format nil "(send-kb :display-trace-element
-                                             (make-trace-element :term '~A :rule-set-name 'rules
-                                                                 :keyword :verify-hypothesis))" term)))))
-    (expect-equal '("(FACT).") (traced "(fact)"))
-    (expect-equal '("FACT.") (traced "fact"))))
-
 (deftest why-not-stops
     (:suite defects
      :claim "the explanation why a hypothesis isn't true stops, since it calls the rule processor as a function (nr-expl.lisp)")

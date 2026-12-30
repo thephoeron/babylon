@@ -93,7 +93,7 @@ the old list isn't changed, since a caller can be going through it."
 (defun normalize-clause (clause)
   "removes <- from rules and transforms facts into rules without body."
   (if (atom clause)
-      (baberror (getentry clause-syntax-error-fstr prolog-io-table)))
+      (baberror (getentry clause-syntax-error-fstr prolog-io-table) clause))
   (if (atom (first clause))
       (setq clause (list clause)))
   (if (and (consp (cdr clause))
