@@ -383,7 +383,7 @@ that override this start-behavior."
   
   "the whopper sets for each activation of a task (via :start)
 a tag which is the object-name of the instance beeing started.
-This tag is "throwable" and enables that every started task can be stopped.
+This tag is \"throwable\" and enables that every started task can be stopped.
 Tracing is done before and after each activation of a task."
   
   (<- self :set-global-variables)
@@ -857,7 +857,7 @@ it is activated next, otherwise it is pushed on this agenda."
 
 (DEFBEHAVIOR (agenda :push-task) (a-task &optional (mode :REMEMBER))
   
-  " USER   push a task in this agenda and sets the slot "associated-agendas" 
+  " USER   push a task in this agenda and sets the slot \"associated-agendas\" 
 of that task to this agenda a-task must be an instance of TASK."
 
   (when (eq mode :REMEMBER)

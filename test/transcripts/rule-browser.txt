@@ -1,5 +1,4 @@
-Inspecting the rules for a term, with the two rules chosen. BABYLON doesn't print
-this yet: see test/defects.lisp. The text was recorded with that defect repaired.
+Inspecting the rules for a term, with the two rules chosen.
 
 BABYLON> (def-kb-configuration ruletoolc
            (:procs normal-rule-mixin normal-frame-mixin normal-prolog-mixin lisp-mixin free-text-mixin)

@@ -97,7 +97,7 @@ one. The last argument is the format of the answer:
 ```
 
 In a session, `?-` prints a solution and waits. `;` asks for the next one, and
-`.` ends the search:
+`.` or Return alone ends the search:
 
 ```lisp
 (?- (path oberalp _where _hours))
@@ -136,6 +136,7 @@ Comparing and computing:
 | `(var x)`, `(atom x)`, `(integer x)`, `(atomic x)` | *x* is an unbound variable, a symbol, an integer, a symbol or a number |
 | `(lisp form)` | the value of the Lisp form is true |
 | `(write x)`, `(format string arg …)` | always, and prints |
+| `(read _x)` | with what the user types, one Lisp object |
 
 ```lisp
 (send-kb :prolog-mult-prove '((path oberalp _via _a) (path _via badus _b) (is _hours (+ _a _b))))
@@ -161,12 +162,21 @@ goal, and its value is the last one:
 => (((_H . 3) (_MINUTES . 180)))
 ```
 
+`read` waits for the user, so ask the question first:
+
+```lisp
+(send-kb :prolog-prove '((format "~%From where? ") (read _from) (path _from _where _)) 'vars)
+;; prints:
+;; From where? {fuorcla}
+=> ((_FROM . FUORCLA) (_WHERE . BADUS))
+```
+
 ## Changing the Clauses
 
 `asserta` and `assertz` add a clause before or after the others, `retract`
 removes one, `abolish` removes a predicate, and `clause` finds the clauses that
 match. `assume` adds a clause that is taken back when the proof fails or goes on
-to another solution:
+to another solution, or when the `not` or `once` around it is done:
 
 ```lisp
 (send-kb :prolog-prove '(assertz (path badus rheinquelle 1)))
@@ -175,6 +185,12 @@ to another solution:
 => (((_WHERE . RHEINQUELLE)))
 (send-kb :prolog-prove '(retract (path badus rheinquelle 1)))
 => YES
+(send-kb :prolog-mult-prove '(way badus _where))
+=> NIL
+(send-kb :prolog-mult-prove '((assume (path badus rheinquelle 1)) (way oberalp rheinquelle)))
+=> T
+(send-kb :prolog-mult-prove '(not (and (assume (path badus rheinquelle 1)) (way oberalp maighels))))
+=> NIL
 (send-kb :prolog-mult-prove '(way badus _where))
 => NIL
 ```
@@ -293,18 +309,6 @@ predicates it shows, `all` or a list of them:
 
 `(send-kb :set-prolog-trace-mode 'full)` shows each clause that is tried as well,
 and `normal` leaves them out again.
-
-## Known Defects
-
-- `(read _x)` stops with an error, so a clause can't read from the terminal.
-- At the question of `?-`, Return alone stops with an error where it was meant
-  to end the search. Type `.`.
-- `assume` inside `not` or `once` stops the proof with an error, and its clause
-  stays.
-- Listing a clause that calls `format` stops, or prints something else than the
-  clause.
-- `(send-prolog :print)` writes the clauses with `DECLAUSES` in place of
-  `DEFCLAUSES`, so they can't be loaded again as they are.
 
 ---
 

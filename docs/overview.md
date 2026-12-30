@@ -170,7 +170,7 @@ does today.
   part of the system `babylon`, and haven't been restored yet.
 - The names that this manual needs aren't all exported. The
   [API Reference](api-reference.md) says which ones are.
-- Each page ends with the defects that are known. The
+- Some pages end with gaps of their own. The
   [issues](https://github.com/thephoeron/babylon/issues) and the
   [changelog](https://github.com/thephoeron/babylon/blob/main/CHANGELOG.md) say
   what has been repaired.

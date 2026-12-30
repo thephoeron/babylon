@@ -71,6 +71,5 @@ the transcript at the moment BABYLON starts to read it."))
        (named (remove-if-not (lambda (file)
                                (member (pathname-name file) arguments :test #'string=))
                              files)))
-  ;; The files in to-repair/ hold what BABYLON doesn't print yet: see defects.lisp.
   (mapc #'record (or named files)))
 (uiop:quit 0)

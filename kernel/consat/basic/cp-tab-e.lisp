@@ -55,7 +55,7 @@
 	  "- Number of CONSTRAINT NETS:          ~A")
 
 (defbabylon-entry number-of-restrictions constraint-io-table english
-	  "- Number of RESTRICITON NETS:         ~A")
+	  "- Number of RESTRICTION NETS:         ~A")
 
 ;
 ;	EINTRAEGE FUER INTERAKTIVEN MODUS

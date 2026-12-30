@@ -1,7 +1,7 @@
 From a session with BABYLON 2.2 on a Unix workstation, recorded by dribble and
 kept in this repository's history. The menus of rules explain what was found, then
 trace a second consultation. In 1992 the set of rules was called :BACKWARD, which
-is IDENTIFY since version 2.3. The menu Print Rule was used too: see the defects.
+is IDENTIFY since version 2.3. The menu Print Rule is in session-1992-print-rule.txt.
 
 BABYLON> (load "samples/kbs/animals.lisp")
 => T

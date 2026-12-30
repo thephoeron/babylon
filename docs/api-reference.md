@@ -58,9 +58,15 @@ name already, it asks whether to use that one.
 **Syntax:** `(babylon::knowledge-base name {:procs (mixin …) | :interface (mixin …) | :special (mixin …) | :option value}*)`
 
 Makes a configuration and a knowledge base with it in one form. A part that is
-left out gets a default. Name at least one of the three: without any, it stops
-with an error, because the default configuration that it looks for doesn't exist.
-This is a known defect.
+left out gets a default. Without any of the three, the configuration is
+`babylon::globalc`, which has these defaults:
+
+| Part | Default |
+|---|---|
+| `:procs` | `mini-frame-mixin mini-rule-mixin mini-prolog-mixin free-text-mixin lisp-mixin` |
+| `:interface` | `normal-interface-mixin` |
+
+The options that aren't parts go to `def-kb-instance`.
 
 ### babylon::use-kb-instance
 
@@ -353,7 +359,7 @@ the list of those verified.
 **Syntax:** `(babylon::obtain number pattern [rule-set [bindings]])`
 
 The same for the conclusions in the rule set that match the pattern: by its first
-word, by its first two, or as a whole.
+word, by its first two, or as a whole. A word alone stands for the list of it.
 
 ```lisp
 (obtain :all '(lend it) 'lending)
@@ -377,6 +383,7 @@ functions.
 | `:list-rule rule rule-set`, `:list-rules` | prints a rule, or lets the user choose |
 | `:print-rule`, `:inspect-terms` | shows a rule, or the terms of rules, from menus |
 | `:explain-results` | explains the results, from menus |
+| `:why-not` | shows why hypotheses could not be verified, where the interface can draw a tree, which a terminal can't |
 | `:set-conflict-resolution function` | sets the function `(rules goal processor)` that orders the rules for a goal |
 | `:toggle-rule-trace` | switches the trace, and returns whether it is on |
 | `:set-rule-trace-mode mode` | `direct` prints the trace, `back` stores it, `comb` does both |
@@ -429,7 +436,8 @@ Defines a set of clauses that doesn't belong to a knowledge base.
 
 **Syntax:** `(babylon::?- goal …)`
 
-Prints a solution, and asks whether to go on: `;` for the next, `.` to end.
+Prints a solution, and asks whether to go on: `;` for the next, `.` or Return
+alone to end.
 
 ### Messages about Prolog to a Knowledge Base
 
@@ -478,8 +486,8 @@ A goal is a term or a list of terms. The formats are `vars`, `bound` and `form`.
 `(defconstraint name (:type compound) (:interface variable …) (:constraint-expressions (constraint variable …) …))`
 
 Defines a constraint. An element is `(:tuple (value …))` or
-`(:pattern (form …) [:if form])`. The condition is a form, or `:or`, which has a
-[known defect](constraints.md#known-gaps) when the configuration has Prolog too.
+`(:pattern (form …) [:if form])`. The condition is a form, or `:or`, which means
+that one of the conditions after `:if` has to hold.
 
 ```lisp
 (defconstraint fee
@@ -602,7 +610,7 @@ directory of BABYLON.
 
 ```lisp
 *babylon-version*
-=> "2.4.1"
+=> "2.4.2"
 (list *help-key* *c-help-key* *end-key*)
 => (#\? #\! #\e)
 ```

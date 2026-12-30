@@ -259,7 +259,7 @@ if <window> is omitted, the dialog-stream is used."
   ($send window :format
 		(getentry clauses-header-fstr prolog-io-table)
 		predicate axset-name)
-  ($send window :format (print-pred axset-name predicate "" nil))
+  ($send window :format "~A" (print-pred axset-name predicate "" nil))
   ($send window :format "~%"))
 
 
@@ -280,7 +280,7 @@ if <window> is omitted the dialog-stream is used."
 		"~% ------- ~S ------- " axset-name)
   (mapc #'(lambda (pred)
 	    ($send window :format "~% ")
-	    ($send window :format (print-pred axset-name pred "" nil)))
+	    ($send window :format "~A" (print-pred axset-name pred "" nil)))
 	(get-predicates axset-name))
   ($send window :format "~%"))
 
@@ -480,7 +480,8 @@ if <goals> is nil, the user is prompted for goals.
 if <goals> is *, the current topgoal is used instead.
 if <cont> is one, all or a number, one proof, all proofs or as many proofs
 as number prescribes are tried, otherwise the user is asked how to proceed:
-if he enters ; the next proof is tried, otherwise the loop is stopped.
+if he enters ; the next proof is tried, otherwise the loop is stopped, as by . or
+a return alone.
 <dispform> determines how to display the result,
 possible values and effects are those described for :display-result."
 
@@ -494,7 +495,7 @@ possible values and effects are those described for :display-result."
 			     (return 'done)
 			     (decf cont)))
 	  (t (setf answer
-		   ($send self :babylon-read (list #\; #\. #\return)))
+		   ($send self :babylon-read (list #\; #\. #\return #\newline)))
 	     (cond ((eql answer #\;))
 		   (t (return 'done)))))))
 
@@ -519,12 +520,12 @@ if variables are missing, YES is returned instead."
 
 (def$method (basic-prolog-mixin :prolog-mult-prove)
 	   (goal &optional (number 'all) (disp-format 'vars))
-    "provides at most <nr> or all proofs of <goals>.
-the results of each proof are collected in a list.
-<dispform> determines the representation of the results,
-possible values and effects are those described for :prove-return
-with the exeption, that T is returned, if variables are missing
-and <dispform> is VARS or BOUND."
+    "provides at most <number> proofs of <goal>, or all of them.
+the results of the proofs are collected in a list.
+<disp-format> determines the representation of the results,
+possible values and effects are those described for :prolog-prove
+with the exception, that T is returned, if variables are missing
+and <disp-format> is VARS or BOUND."
     (unless (numberp number) (setf number -1))
     ($send prolog-processor :some-answers goal number disp-format))
 

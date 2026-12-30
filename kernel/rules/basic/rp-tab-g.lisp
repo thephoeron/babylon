@@ -517,7 +517,7 @@
      :value (:set-rule-trace-mode comb)
      :documentation "Speichere Trace bei sofortiger Anzeige.")
     ("  " :no-select t)
-    ("Markiere alle Regeln" :value :show-all
+    ("Markiere alle Regeln" :value (:mark-all show)
      :documentation "Alle Regeln saemtlicher Regelmengen erscheinen im Trace.")
     ("Selektiere Regeln" :value (:select-rules-for-tracing t)
      :documentation "Waehle Regeln aus, die im Trace erscheinen sollen.")

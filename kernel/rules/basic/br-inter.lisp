@@ -164,8 +164,9 @@ Hypotheses are given explicitly."
                                         a-rule-set-name
                                         &optional (bindings nil))
   "Start rule evaluation by backward chaining.
-Hypotheses are given implicitly."
-  (declare (fixnum verification-limit) (list goal-specification bindings))
+Hypotheses are given implicitly. An atom as goal-specification stands for
+the list of it."
+  (declare (fixnum verification-limit) (list bindings))
   (if (atom goal-specification)
     (setq goal-specification `(,goal-specification)))
   (let* ((rule-set ($send self :get-rule-set a-rule-set-name nil bindings))

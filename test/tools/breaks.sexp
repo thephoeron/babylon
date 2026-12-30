@@ -35,8 +35,8 @@
  ("the trace of Prolog indents by two" "kernel/prolog/mini/mp-trace.lisp" "(* 3 level)" "(* 2 level)"
   "PROLOG-TOOLS")
  ("a union of two sets drops the second" "kernel/consat/basic/bc-fns.lisp"
-  "(union set1 set2 :test 'equal)" "(progn set2 set1)"
-  "PUZZLE" "TABLE-OF-THE-OVERVIEW" "CONSTRAINTS" "SUMS-OF-VALUE-SETS")
+  "  (append set1 (remove-if (function" "  (prog1 set1 (remove-if (function"
+  "PUZZLE" "FIRST-SOLUTION-OF-THE-PUZZLE" "TABLE-OF-THE-OVERVIEW" "CONSTRAINTS" "SUMS-OF-VALUE-SETS")
  ("the trace of a constraint calls a choice an option" "kernel/consat/mini/mc-mixin.lisp"
   "\"CHOICE:  ~S = ~S\"" "\"OPTION:  ~S = ~S\""
   "TRACED-CHOICES")
@@ -98,7 +98,7 @@
  ("an assumed clause stays after a failure" "kernel/prolog/basic/bp-preds.lisp"
   "    (retry (side-reset)
 	   (rem-clause (first clauses) (second clauses))" "    (retry (side-reset)"
-  "ASSUMPTIONS-INSIDE-NOT-AND-ONCE")
+  "ASSUMPTIONS-ARE-TAKEN-BACK" "PROLOG-PAGE")
  ("RETRACT works once" "kernel/prolog/basic/bp-preds.lisp"
   "		 (setf clauses (get pred axiom-set)))
 	  (retry (normal-reset)" "		 (setf clauses (get pred axiom-set)))
@@ -108,20 +108,14 @@
   "(nconc (get ,axiom-set 'preds) (list ,pred))" "(nconc (get ,axiom-set 'preds) (list ,pred ,pred))"
   "LEAVE-REQUESTS" "CONSULTATIONS-START-AFRESH" "DEFINING-AN-AXIOM-SET-AGAIN")
  ("a goal that is an atom becomes another goal" "kernel/rules/basic/br-inter.lisp"
-  "  (declare (fixnum verification-limit) (list goal-specification bindings))
-  (if (atom goal-specification)
-    (setq goal-specification `(,goal-specification)))"
-  "  (if (atom goal-specification)
-    (setq goal-specification '((another goal))))"
-  "FALSE-DECLARATION-OF-A-GOAL")
+  "(setq goal-specification `(,goal-specification))" "(setq goal-specification '((another goal)))"
+  "OBTAINING-AN-ATOM")
  ("a term in the menu of rules begins with a colon" "kernel/rules/normal/nr-devel.lisp"
-  "  (declare (fixnum item-len spaces-for-item))
-  (let ((str (format nil \"~A~A\"" "  (declare (fixnum item-len))
-  (let ((str (format nil \"~A:~A\""
-  "FALSE-DECLARATION-OF-BLANKS")
+  "(let ((str (format nil \"~A~A\" spaces-for-item" "(let ((str (format nil \"~A:~A\" spaces-for-item"
+  "PRINT-RULE-IN-1992" "RULE-BROWSER")
  ("a net never has a solution" "kernel/consat/basic/net-prop.lisp"
   "(case (state-of-net-spec net-spec)" "(case 'inconsistent"
-  "FALSE-DECLARATIONS-OF-NETS")
+  "NETS-WITH-A-FREE-VARIABLE")
  ("values are always consistent" "kernel/consat/basic/cstrbase.lisp"
   "	  'boolean)))" "	  'boolean)
     t))" "CONSISTENCY-OF-VALUES")
@@ -138,83 +132,106 @@
   (dolist (condition conditions t)" "Backward evaluation of AND junctor in premisses.\"
   (dolist (condition (list (first conditions)) t)" "REACTOR")
  ;; Repairs, each of which has to show in the test of its defect
- ("REPAIR: a rule set takes the place of the one before" "kernel/rules/basic/br-mixin.lisp"
-  "(t (setf (rest previous-set) (rest a-rule-set)))"
-  "(t (setf rules (substitute a-rule-set previous-set rules))
-	     ($send rule-processor :set-rules rules))"
-  "RULE-SETS-CHANGE-THE-PROGRAM")
- ("REPAIR: a behavior takes the place of the one before" "kernel/frames/basic/frames.lisp"
-  "(setf (rest previous-def) (rest behavior-def))"
-  "(setf (frame-behaviors frame-internal-name)
-	      (substitute behavior-def previous-def behaviors-so-far))"
-  "BEHAVIORS-CHANGE-THE-PROGRAM")
- ("REPAIR: a Return ends the proofs" "kernel/prolog/basic/bp-mixin.lisp"
-  "($send self :babylon-read (list #\\; #\\. #\\return))"
-  "(let ((line (read-line *standard-input*)))
-		     (if (string= line \"\") #\\return (char line 0)))"
-  "RETURN-DOES-NOT-END-A-PROOF")
- ("REPAIR: READ reads" "kernel/prolog/basic/bp-preds.lisp"
-  "($send prolog-processor :babylon-read)" "($send prolog-processor :babylon-read nil)"
-  "PROLOG-CANNOT-READ")
- ("REPAIR: the message for a wrong relation has its argument" "kernel/consat/basic/cstrbase.lisp"
-  "(baberror (getentry wrong-relation constraint-io-table))"
-  "(baberror (getentry wrong-relation constraint-io-table) (cdr rel-pair))"
-  "MESSAGES-WITHOUT-THEIR-ARGUMENT")
- ("REPAIR: the listed clauses aren't control strings" "kernel/prolog/basic/bp-mixin.lisp"
-  "	    ($send window :format (print-pred axset-name pred \"\" nil))"
-  "	    ($send window :format \"~A\" (print-pred axset-name pred \"\" nil))"
-  "CLAUSES-AS-CONTROL-STRINGS")
- ("REPAIR: an expected value isn't a control string" "kernel/frames/mini/ask-supp.lisp"
-  "    (send-kb :babylon-format
-	     (format-expectations desired-value
-				  negation-flag
-				  (get-poss-val-type possible-values)"
-  "    (send-kb :babylon-format \"~A\"
-	     (format-expectations desired-value
-				  negation-flag
-				  (get-poss-val-type possible-values)"
-  "EXPECTATIONS-AS-CONTROL-STRINGS")
- ("REPAIR: an atom gets its parentheses in the trace" "kernel/rules/mini/mr-mixin.lisp"
-  "(if (lisp hypothesis)" "(if (listp hypothesis)" "HYPOTHESES-IN-A-TRACE")
- ("REPAIR: why not is explained" "kernel/rules/normal/nr-expl.lisp"
-  "           `(NIL . ,(REMOVE-DOUBLES (mapcar #'second rules-tried)))
-           self)"
-  "           `(NIL . ,(REMOVE-DOUBLES (mapcar #'second rules-tried)))
-           (lambda (message &rest arguments) (lexpr-$send self message arguments)))"
-  "WHY-NOT-STOPS")
- ("REPAIR: a table in German has the key of the one in English" "kernel/consat/basic/cp-tab-g.lisp"
-  "(defbabylon-entry number-of-nets constraint-io-table german
-	  \"- Anzahl der RESTRICTION-NETZE" "(defbabylon-entry number-of-restrictions constraint-io-table german
-	  \"- Anzahl der RESTRICTION-NETZE" "KEYS-OF-THE-TABLES")
- ("REPAIR: a printed frame has its behaviors" "kernel/frames/basic/frames.lisp"
-  "		   (frame-behaviors a-frame-name)))
-	frame-names)"
-  "		   (get-frame-behaviors a-frame-name)))
-	frame-names)"
-  "PRINTED-FRAMES-LOSE-THEIR-BEHAVIORS")
- ("REPAIR: the rule sets go to the stream" "kernel/rules/basic/rules.lisp"
-  "(print-rule-set a-rule-set)" "(print-rule-set a-rule-set stream)" "PRINTED-RULES-GO-ELSEWHERE")
- ("REPAIR: DEFCLAUSES is spelled right" "kernel/prolog/basic/axioms.lisp" "\"DECLAUSES\"" "\"DEFCLAUSES\""
-  "PRINTED-CLAUSES-CANNOT-BE-READ-BACK")
- ("REPAIR: a documentation has no quotation marks inside" "texi/k1/tasks.lisp"
-  "This tag is \"throwable\" and" "This tag is throwable and" "QUOTES-INSIDE-DOCUMENTATION")
- ("REPAIR: the parameter has another name" "texi/k3/k3-kb.lisp"
-  "(defbehavior (compound-unit :define-region-constraint) (slot all-slots constraint)"
-  "(defbehavior (compound-unit :define-region-constraint) (slot all-slots the-constraint)"
-  "A-PARAMETER-HIDES-A-FLAVOR")
- ("REPAIR: a default configuration exists" "tty/customs.lisp"
-  "(load-user-babylon-init-file)"
-  "(def-kb-configuration globalc (:procs mini-rule-mixin) (:interface normal-interface-mixin))
-(load-user-babylon-init-file)"
-  "DEFAULT-CONFIGURATION-IS-MISSING")
- ("REPAIR: Prolog doesn't get the condition :OR" "kernel/consat/basic/cstrbase.lisp"
-  "(cons 'or (select-local-conditions relation))"
-  "`(not (and ,@(mapcar (lambda (condition) `(not ,condition)) (select-local-conditions relation))))"
-  "PROLOG-TAKES-CONDITIONS-OF-CONSTRAINTS")
  ("REPAIR: a guarded slot is guarded" "kernel/consat/normal/restrict.lisp"
   "(cond ((not (eq test :test))" "(cond ((not (or guarded (eq test :test)))"
   "GUARDED-SLOTS-ARE-NOT-GUARDED")
  ;; What a repair put right, wrong again
+ ("a rule set takes the place of the one before in the program" "kernel/rules/basic/br-mixin.lisp"
+  "(new-set (copy-tree a-rule-set))" "(new-set a-rule-set)"
+  "RULE-SETS-LEAVE-THE-PROGRAM-ALONE")
+ ("a behavior takes the place of the one before in the program" "kernel/frames/basic/frames.lisp"
+  "(substitute behavior-def previous-def behaviors-so-far)"
+  "(progn (setf (rest previous-def) (rest behavior-def)) behaviors-so-far)"
+  "BEHAVIORS-LEAVE-THE-PROGRAM-ALONE")
+ ("a Return doesn't end the proofs" "kernel/prolog/basic/bp-mixin.lisp"
+  "(list #\\; #\\. #\\return #\\newline)" "(list #\\; #\\. #\\return)"
+  "RETURN-ENDS-THE-PROOFS")
+ ("a Return after a character answers the next question" "tty/basic/t-dialog.lisp"
+  "             (skip-return dialog-stream))" "             nil)"
+  "A-RETURN-AFTER-A-CHARACTER")
+ ("READ needs a list of characters" "kernel/prolog/basic/bp-proc.lisp"
+  ":babylon-read) (&optional key-list)" ":babylon-read) (key-list)"
+  "PROLOG-READS" "PROLOG-PAGE")
+ ("the message for a wrong relation lacks its argument" "kernel/consat/basic/cstrbase.lisp"
+  "(getentry wrong-relation constraint-io-table)
+		     (cdr rel-pair))" "(getentry wrong-relation constraint-io-table))"
+  "MESSAGES-WITH-THEIR-ARGUMENTS")
+ ("the listed clauses are control strings" "kernel/prolog/basic/bp-mixin.lisp"
+  "	    ($send window :format \"~A\" (print-pred axset-name pred \"\" nil))"
+  "	    ($send window :format (print-pred axset-name pred \"\" nil))"
+  "CLAUSES-WITH-FORMAT-ARE-LISTED")
+ ("an expected value is a control string" "kernel/frames/mini/ask-supp.lisp"
+  "(send-kb :babylon-format \"~A\"" "(send-kb :babylon-format"
+  "EXPECTED-VALUES-WITH-A-TILDE")
+ ("an atom gets no parentheses in the trace" "kernel/rules/mini/mr-mixin.lisp"
+  "(if (listp hypothesis)" "(if (lisp hypothesis)" "TRACED-HYPOTHESES")
+ ("why not is asked of a function" "kernel/rules/normal/nr-expl.lisp"
+  "                     ($send trace-base :get-last-status-identifier term))
+            . ,next-nodes)"
+  "                     (funcall trace-base :get-last-status-identifier term))
+            . ,next-nodes)"
+  "WHY-NOT-ASKS-THE-PROCESSOR")
+ ("a table in German lacks a key of the one in English" "kernel/consat/basic/cp-tab-g.lisp"
+  "(defbabylon-entry number-of-restrictions " "(defbabylon-entry number-of-nets "
+  "BOTH-LANGUAGES-HAVE-THE-SAME-KEYS" "GERMAN-MENUS-AND-DESCRIPTIONS")
+ ("a printed frame lacks its behaviors" "kernel/frames/basic/frames.lisp"
+  "		   (get-frame-behaviors a-frame-name)))
+	frame-names)"
+  "		   (frame-behaviors a-frame-name)))
+	frame-names)"
+  "PRINTED-DEFINITIONS-CAN-BE-READ-BACK")
+ ("the rule sets go elsewhere" "kernel/rules/basic/rules.lisp"
+  "(print-rule-set a-rule-set stream)" "(print-rule-set a-rule-set)"
+  "PRINTING-TO-A-STREAM")
+ ("DEFCLAUSES is misspelled" "kernel/prolog/basic/axioms.lisp" "\"DEFCLAUSES\"" "\"DECLAUSES\""
+  "PRINTED-DEFINITIONS-CAN-BE-READ-BACK")
+ ("NOT keeps the clauses that were assumed inside it" "kernel/prolog/basic/bp-preds.lisp"
+  "	   (succ (cut-reset)
+		 (setf subgoals nil)
+		 'fail)" "	   (succ (normal-reset)
+		 (setf subgoals nil)
+		 'fail)"
+  "ASSUMPTIONS-ARE-TAKEN-BACK" "PROLOG-PAGE")
+ ("a documentation ends at a quotation mark inside" "texi/k1/tasks.lisp"
+  "This tag is \\\"throwable\\\" and" "This tag is \"throwable\" and"
+  "DOCUMENTATION-WITH-QUOTATION-MARKS")
+ ("a parameter has the name of a flavor" "texi/k3/k3-kb.lisp"
+  "(defbehavior (compound-unit :define-region-constraint) (slot all-slots a-constraint)"
+  "(defbehavior (compound-unit :define-region-constraint) (slot all-slots constraint)"
+  "PARAMETERS-THAT-ARE-NOT-FLAVORS")
+ ("the default configuration lacks a part" "samples/configs/globalc.lisp"
+  "mini-rule-mixin mini-prolog-mixin" "mini-rule-mixin"
+  "KNOWLEDGE-BASES-WITHOUT-OPTIONS")
+ ("Prolog gets the condition :OR" "kernel/consat/basic/primcstr.lisp"
+  "	   (if compiled-condition-flag" "	   (if (null (list compiled-condition-flag))"
+  "CONDITIONS-WITH-OR")
+ ("a traced constraint doesn't know that its condition is :OR" "kernel/consat/mini/mc-trace.lisp"
+  "    'traced-constraint
+    :name c-name
+    :interface interface
+    :relation relation
+    :condition condition
+    :compiled-condition-flag compiled-condition-flag" "    'traced-constraint
+    :name c-name
+    :interface interface
+    :relation relation
+    :condition condition"
+  "CONDITIONS-WITH-OR")
+ ("what two sets have in common comes in the order of the second" "kernel/consat/basic/bc-fns.lisp"
+  "		     (member element set2 :test 'equal)))
+		 set1))" "		     (member element set1 :test 'equal)))
+		 set2))"
+  "VALUES-IN-THE-ORDER-OF-THEIR-APPEARANCE")
+ ("the instances come in the opposite order" "kernel/frames/basic/frames.lisp"
+  "		   (get (get-frame-name-with-check frame-name) :INSTANCES))))"
+  "		   (reverse (get (get-frame-name-with-check frame-name) :INSTANCES)))))"
+  "INSTANCES-IN-THE-ORDER-OF-THEIR-DEFINITION")
+ (":REMAX changes the list that it was given" "kernel/prolog/basic/axioms.lisp"
+  "(remove axiom-set axioms :count 1)" "(delete axiom-set axioms :count 1)"
+  "AXIOM-SETS-KEEP-THEIR-LIST")
+ ("the default pathname is in no directory of the system" "tty/extens.lisp"
+  "babhome^samples>foo" "babhome/samples>foo"
+  "DEFAULT-PATHNAME-OF-THE-SYSTEM")
  ("the home directory is stored as a form" "tty/extens.lisp"
   "(push (list \"babhome^\" (namestring" "(push (list \"babhome^\" '(namestring"
   "MODULES-ARE-FOUND")

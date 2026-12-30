@@ -1050,7 +1050,7 @@ BABYLON> (with-output-to-string (stream) (send-prolog :print stream))
 ;; ********* C L A U S E S ************
 
 
-(DECLAUSES QUESTIONS
+(DEFCLAUSES QUESTIONS
    ((FATHER HENRY PETER))
 
    ((WHY _X) <-

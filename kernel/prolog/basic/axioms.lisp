@@ -93,7 +93,7 @@ the old list isn't changed, since a caller can be going through it."
 (defun normalize-clause (clause)
   "removes <- from rules and transforms facts into rules without body."
   (if (atom clause)
-      (baberror (getentry clause-syntax-error-fstr prolog-io-table)))
+      (baberror (getentry clause-syntax-error-fstr prolog-io-table) clause))
   (if (atom (first clause))
       (setq clause (list clause)))
   (if (and (consp (cdr clause))
@@ -298,7 +298,7 @@ that contains the output, otherwise an empty string is returned."
   "prints the definition of <axiom-set> with all its clauses to <stream>."
   (let ((preds (cdr (get-preds axiom-set))))
     (format stream "~2%(~A ~S"
-	    (if (get axiom-set 'kb-name) "DECLAUSES" "DEFAXIOM-SET")
+	    (if (get axiom-set 'kb-name) "DEFCLAUSES" "DEFAXIOM-SET")
 	    axiom-set)
     (print-preds axiom-set preds "   " stream)
     (format stream  ")")))
@@ -419,7 +419,7 @@ checks whether all axiom sets are known. if not nothing is changed."
 (def$method (axset-basic :remax) (axiom-set)
   "makes the free axiom set <axiom-set> unavailable."
   (unless (eq axiom-set (first axioms))
-    (let ((new-axioms (delete axiom-set axioms :count 1)))
+    (let ((new-axioms (remove axiom-set axioms :count 1)))
       ($send self :set-axioms new-axioms))))
 
 (defun splice (new before list)

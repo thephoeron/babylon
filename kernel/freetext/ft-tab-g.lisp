@@ -38,8 +38,8 @@
 (defbabylon-entry expected-answer-no-str free-text-io-table german
   '("Erwartet wird : Nein " :no-select t))
 
-(defbabylon-entry prompt-str free-text-io-table german
-  "Anfordern ")
+(defbabylon-entry prompt-item free-text-io-table german
+  `(" Anfordern " :value prompt))
 
 (defbabylon-entry ask-item-list free-text-io-table german
   `((" ja " :value yes)

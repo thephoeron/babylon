@@ -35,6 +35,11 @@
      :claim "the traces, menus and explanations of the rule processor work as recorded")
   (expect-equal '() (differences "rule-tools")))
 
+(deftest rule-browser
+    (:suite processors
+     :claim "the menu Inspect Rule Terms finds the rules that use a term, and shows them")
+  (expect-equal '() (differences "rule-browser")))
+
 (deftest frame-tools
     (:suite processors
      :claim "possible values, active values and access to slots work as recorded with each kind of frame processor")

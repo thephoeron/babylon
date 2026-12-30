@@ -76,5 +76,5 @@ BABYLON> (send-kb :describe-kb)
 - Number of INSTANCES:                2
 - Number of PRIMITIVE CONSTRAINTS:    2
 - Number of CONSTRAINT NETS:          1
-- Number of RESTRICITON NETS:         1
+- Number of RESTRICTION NETS:         1
 => CONSTRAINT-KB

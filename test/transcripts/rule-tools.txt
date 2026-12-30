@@ -575,7 +575,7 @@ BABYLON> (send-rule :get-input-type '(current flows))
 BABYLON> (send-rule :compute-tree '(current flows) (send-rule :get-rule-set 'wiring))
 => ("(CURRENT FLOWS)" ("<W1> $AND" ("(SWITCH IS ON)" ("<INPUT USER>")) ("NOT" ("(FUSE IS BLOWN)" ("<INPUT USER>")))))
 BABYLON> (send-rule :compute-why-not-tree '(replace the fuse) (send-rule :get-rule-set 'repairs)
-             (lambda (message term) (send-rule message term)))
+             (send-kb :rule-processor))
 => ("(REPLACE THE FUSE) :UNDETERMINED" ("<R1> $AND" ("(FUSE IS BLOWN) :USER-NO")))
 BABYLON> (send-rule :how-ultimately '(current flows))
 

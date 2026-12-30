@@ -212,6 +212,9 @@
 (defbabylon-entry next-solution-str prolog-io-table english
   " next solution ")
 
+(defbabylon-entry no-explanation-entry prolog-io-table english
+  '(" No explanation available " :no-select t))
+
 
 ;;;;;;;;;;  entries for trace-mixin ;;;;;;;;;;;;;;;
 

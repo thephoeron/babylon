@@ -64,7 +64,7 @@
 	($send self :send-rule-trace-window :format " ")
 	($send self :send-rule-trace-window :format
 	       (getentry test-hypothesis-fstr rule-io-table)
-	       (if (lisp hypothesis) hypothesis `(,hypothesis)))
+	       (if (listp hypothesis) hypothesis `(,hypothesis)))
 	($send self :send-rule-trace-window :format  " ")))
     (:try-rule
       ($send self :send-rule-trace-window :format "~A[~S ~S] ~S"

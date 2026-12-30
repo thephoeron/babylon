@@ -1,7 +1,5 @@
 From a session with BABYLON 2.2 on a Unix workstation, recorded by dribble and
-kept in this repository's history: the menu Print Rule. This is the text of 1992,
-not what BABYLON prints today (see test/defects.lisp), so tools/record-transcripts.lisp
-doesn't write it. In 1992 the set of rules was
+kept in this repository's history: the menu Print Rule. In 1992 the set of rules was
 called :BACKWARD, which is IDENTIFY since version 2.3.
 
 BABYLON> (load "samples/kbs/animals.lisp")

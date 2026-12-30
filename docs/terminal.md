@@ -87,7 +87,7 @@ base current first. The menu comes back after each command until you choose
 ;; - Number of CLAUSES:                  0
 ;; - Number of PRIMITIVE CONSTRAINTS:    0
 ;; - Number of CONSTRAINT NETS:          0
-;; - Number of RESTRICITON NETS:         0
+;; - Number of RESTRICTION NETS:         0
 ;;
 ;; ***********************************************************************
 ;; *        0 no selection                                               *
@@ -417,13 +417,6 @@ values of variables, which you can set:
 `(make-babylon-image)` saves an image that starts with BABYLON loaded, on the
 Lisps that the [README](https://github.com/thephoeron/babylon#supported-platforms)
 names. Saving ends most of them.
-
-## Known Defects
-
-- In German, one entry of the menu with the options for tracing rules sends a
-  message that doesn't exist, and `:describe-kb` stops with an error when the
-  configuration has `normal-constraint-mixin`.
-- The word *restriction* is misspelled in what `:describe-kb` prints.
 
 ---
 

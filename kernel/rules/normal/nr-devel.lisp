@@ -336,7 +336,9 @@ It provides the development environment for the rule paradigma."))
 
 
 (defun make-term-item (term mode rules item-len spaces-for-item)
-  (declare (fixnum item-len spaces-for-item))
+  "The item of a menu for <term>, with the string <spaces-for-item> before it.
+if there are <rules>, choosing it returns a list of <mode>, <term> and them."
+  (declare (fixnum item-len) (string spaces-for-item))
   (let ((str (format nil "~A~A" spaces-for-item (from-list-to-string term))))
     `(,(COMPLETE-TO-N str (- item-len (length str)))
       ,@(if (null rules)

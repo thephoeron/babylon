@@ -363,13 +363,16 @@
 
 
 (defun add-to-behaviors (frame-name behavior-def)
+  "adds <behavior-def> to the behaviors of the frame <frame-name>, in the place of
+one with the same specification. the definitions themselves aren't changed, since
+they are constants of the program."
   (let* ((frame-internal-name (get-frame-name frame-name))
 	 (behavior-specification (first behavior-def))
 	 (behaviors-so-far (frame-behaviors frame-internal-name))
 	 (previous-def (assoc behavior-specification behaviors-so-far :test #'equal)))
-    (if previous-def
-	(setf (rest previous-def) (rest behavior-def))
-	(setf (frame-behaviors frame-internal-name)
+    (setf (frame-behaviors frame-internal-name)
+	  (if previous-def
+	      (substitute behavior-def previous-def behaviors-so-far)
 	      `(,@behaviors-so-far ,behavior-def)))))
 
 (defun get-frame-name-or-signal-error
@@ -460,9 +463,12 @@
 
 ;;; falls frames importiert sind, instances aber nicht
 (defun get-instance-list (frame-name)
-  (intersection
-   (get (get-frame-name-with-check frame-name) :INSTANCES)
-   (send-kb :instances)))
+  "yields the names of the instances of the frame <frame-name> itself, in the order
+of their definition."
+  (let ((kb-instances (send-kb :instances)))
+    (remove-if-not #'(lambda (instance-name)
+		       (member instance-name kb-instances))
+		   (get (get-frame-name-with-check frame-name) :INSTANCES))))
 
 (defun get-all-instances (frame-name)
   (do ((frames (cons frame-name (get-all-subframes frame-name))
@@ -647,13 +653,14 @@
 
 
 (defun print-frames (frame-names &optional (stream *standard-output*))
+  "prints the definition of each frame in <frame-names> with its behaviors to <stream>."
   (mapc #'(lambda (a-frame-name)
 	     (print-frame-definition a-frame-name stream)
 	     (format stream  "~2%")
 	     (mapc #'(lambda (a-behavior-def)
 		       (print-frame-behavior a-behavior-def stream)
 		       (format stream  "~2%"))
-		   (frame-behaviors a-frame-name)))
+		   (get-frame-behaviors a-frame-name)))
 	frame-names)
   T)
 

@@ -10,16 +10,16 @@ The [user's manual](https://thephoeron.github.io/babylon/) explains it, from an 
 
 | Implementation | Version tested | Result on 2026-12-30 |
 |---|---|---|
-| SBCL | 2.6.11 | all 79 tests pass |
-| Clozure CL | 1.14 | all 79 tests pass |
-| ECL | 21.2.1 | all 79 tests pass |
-| ABCL | 1.9.2 | all 79 tests pass |
-| Clasp | 3.0.1-432-g90f0ff882 (nightly) | all 79 tests pass |
-| CLISP | 2.49.93+ | all 79 tests pass |
-| CMUCL | 21f | all 79 tests pass |
-| LispWorks | 8.1.2, on Windows | 65 of the 79 tests were run, and pass |
+| SBCL | 2.6.11 | all 86 tests pass |
+| Clozure CL | 1.14 | all 86 tests pass |
+| ECL | 21.2.1 | all 86 tests pass |
+| ABCL | 1.9.2 | all 86 tests pass |
+| Clasp | 3.0.1-432-g90f0ff882 (nightly) | all 86 tests pass |
+| CLISP | 2.49.93+ | all 86 tests pass |
+| CMUCL | 21f | all 86 tests pass |
+| LispWorks | 8.1.2, on Windows | not tested yet; the 65 tests of the library in 2.4.1 passed |
 
-Continuous integration doesn't cover LispWorks, whose tests were run by hand. That run came before the user's manual, so the 14 tests added with the manual haven't run on LispWorks yet. The library itself hasn't changed since that run.
+Continuous integration doesn't cover LispWorks, whose tests are run by hand. The last run was on version 2.4.1, before the user's manual.
 
 `make-babylon-image` saves an image on SBCL, Clozure CL, CLISP, CMUCL, LispWorks and Allegro CL, though the last two haven't been tried. The [changelog](CHANGELOG.md) says what each version repaired.
 
@@ -34,7 +34,7 @@ BABYLON needs [FMCS](https://github.com/thephoeron/fmcs) 2.4.1 or later. Quickli
 
 ## Tests
 
-The tests record what BABYLON does today, the known defects that are still in it included, so that each repair shows as a change in a test. They replay the sample consultations and a session of version 2.2 from 1992, and compare every word. They also run each example of the user's manual. They need [cl-falsify](https://github.com/thephoeron/cl-falsify), which Quicklisp has:
+The tests record what BABYLON does today, a known gap included, so that each repair shows as a change in a test. They replay the sample consultations and a session of version 2.2 from 1992, and compare every word. They also run each example of the user's manual. They need [cl-falsify](https://github.com/thephoeron/cl-falsify), which Quicklisp has:
 
 ```lisp
 (ql:quickload "babylon/test")
@@ -45,7 +45,7 @@ On LispWorks, the tests print "Error between functions: End of file while readin
 
 Three scripts in `test/tools/` need SBCL: `record-transcripts.lisp` records the transcripts again after an intended change, `coverage.lisp` shows what the tests reach, and `deliberate-breaks.lisp` puts one fault after another into a copy of the library to show that each test notices its own.
 
-The tests, the user's manual and the changes in version 2.4.1 were written by Claude (Anthropic), with fixes by Robert Brown for the examples, and orchestrated by "the Phoeron" Colin J.E. Lupton.
+The tests, the user's manual and the changes in versions 2.4.1 and 2.4.2 were written by Claude (Anthropic), with fixes by Robert Brown for the examples, and orchestrated by "the Phoeron" Colin J.E. Lupton.
 
 ## Authors
 

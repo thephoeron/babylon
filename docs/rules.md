@@ -309,16 +309,10 @@ rules to try, in the order to try them. `:reset-kb` puts the standard one back:
 => ((SWAP THE WHEEL))
 ```
 
-## Known Defects
+## Known Gaps
 
-- The question why a hypothesis could *not* be verified stops with an error, or
-  on ECL with a crash. No menu reaches it; only the message `:why-not` does.
-- Defining a rule set again changes the list that `defrule-set` stored the first
-  time. Compiled code holds that list as a constant.
-- `(send-rule :print stream)` prints the rule sets to `*standard-output*`, and
-  only the heading to the stream.
-- The trace prints a hypothesis that is a symbol without the parentheses that it
-  was meant to get.
+- Why a hypothesis could *not* be verified is shown as a tree, by the message
+  `:why-not`. Terminals have nothing to draw the tree, so nothing shows there.
 - `defrule-set` checks the shape of each rule, but not the names of junctors and
   actions, nor the `:variables`. A wrong one shows when the rule is used, or not
   at all.

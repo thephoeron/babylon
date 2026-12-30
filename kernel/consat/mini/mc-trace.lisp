@@ -82,7 +82,8 @@ Empfaenger in allen Komponenten (ausser name) uebereinstimmt"
     :name c-name
     :interface interface
     :relation relation
-    :condition condition))
+    :condition condition
+    :compiled-condition-flag compiled-condition-flag))
 
 (def$method (constraint :trace-off) (c-name)
   (declare (ignore c-name))
@@ -100,7 +101,8 @@ Komponenten (ausser name) uebereinstimmt"
     'constraint
     :interface interface
     :relation relation
-    :condition condition))
+    :condition condition
+    :compiled-condition-flag compiled-condition-flag))
 
 (def$method (constraint-net :trace-on) (c-name)
   "erzeugt ein Traced-Constraint-Netz, dass mit dem

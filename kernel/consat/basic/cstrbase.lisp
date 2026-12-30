@@ -421,8 +421,8 @@
     (cond ((null rel-pair)
 	   (baberror (getentry no-relation constraint-io-table)))
 	  ((not (parse-relation (cdr rel-pair)))
-	   (baberror (getentry wrong-relation constraint-io-table))
-	   (cdr rel-pair))
+	   (baberror (getentry wrong-relation constraint-io-table)
+		     (cdr rel-pair)))
 	  (t (cdr rel-pair)))))
 
 

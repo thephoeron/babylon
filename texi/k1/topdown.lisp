@@ -262,7 +262,7 @@ funcalling behavior-name to self with val as argument."
 
 (DEFBEHAVIOR (diagnose-unit :get-siblings-items) ()
   
-  "produces items of the form "diagnose focus" for explanation menu."
+  "produces items of the form \"diagnose focus\" for explanation menu."
   
   (mapcar #'(lambda (a-diagnose)
               (format nil "~S  FOCUS = ~S" a-diagnose (<- a-diagnose :get 'focus)))
@@ -280,7 +280,7 @@ funcalling behavior-name to self with val as argument."
 
 (DEFBEHAVIOR (diagnose-unit :get-children-items) ()
   
-  "produces items of the form "diagnose focus" for explanation menu."
+  "produces items of the form \"diagnose focus\" for explanation menu."
   
   (mapcar #'(lambda (a-diagnose)
               (format nil "~S  FOCUS = ~S" a-diagnose (<- a-diagnose :get 'focus)))
