@@ -61,9 +61,10 @@ axiom sets currently available are bound to axioms."))
   `(remprop ,axiom-set 'preds))
 
 (defmacro rem-pred (pred axiom-set)
-  "removes <pred> from the list of predicates of <axiom-set>."
+  "removes <pred> from the list of predicates of <axiom-set>.
+the old list isn't changed, since a caller can be going through it."
   `(setf (get-preds ,axiom-set)
-	 (delete ,pred (get-preds ,axiom-set))))
+	 (remove ,pred (get-preds ,axiom-set))))
 
 (defmacro add-pred (pred axiom-set)
   "adds <pred> to the list of predicates of <axiom-set>."
@@ -111,10 +112,11 @@ axiom sets currently available are bound to axioms."))
 (defun rem-clause (clause axiom-set)
   "removes <clause> from the defining clauses of <axiom-set>.
 the predicate of <clause> is removed from the list of predicates of <axiom-set>,
-if no clauses remain."
+if no clauses remain.
+the old list of clauses isn't changed, since a goal can be going through it."
   (let* ((head (head clause))
 	 (pred (pred head))
-	 (rest-clauses (delete clause (get pred axiom-set))))
+	 (rest-clauses (remove clause (get pred axiom-set))))
     (if (null rest-clauses)
 	(rem-pred pred axiom-set))
     (setf (get pred axiom-set) rest-clauses)))

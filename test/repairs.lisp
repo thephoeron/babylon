@@ -72,3 +72,21 @@
       (expect-equal :asks (third (after :compile :load :load)))
       (expect-equal :asks (second (after :compile :load-source)))
       (expect-equal :asks (second (after :load-source :compile))))))
+
+;; A goal goes through the list of clauses that RETRACT shortens.
+
+(deftest retracting-clauses-in-use
+    (:suite repairs
+     :claim "RETRACT finds every clause, though it takes them out one after the other (axioms.lisp)")
+  (expect-equal 3 (evaluate "(def-kb-configuration likesc (:procs normal-prolog-mixin) (:interface normal-interface-mixin))
+                             (def-kb-instance likes-kb likesc)
+                             (defclauses facts ((likes a b)) ((likes a c)) ((likes a d)))
+                             (length (send-kb :prolog-mult-prove '(retract (likes a _x))))")))
+
+(deftest defining-an-axiom-set-again
+    (:suite repairs
+     :claim "an axiom set that is defined again has the new clauses alone (axioms.lisp)")
+  (expect-equal '("E")
+                (small "(defaxiom-set letters ((a 1)) ((b 1)) ((c 1)) ((d 1)))
+                        (defaxiom-set letters ((e 1)))
+                        (mapcar #'symbol-name (rest (get-preds 'letters)))")))
