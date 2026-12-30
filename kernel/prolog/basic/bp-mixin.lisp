@@ -520,12 +520,12 @@ if variables are missing, YES is returned instead."
 
 (def$method (basic-prolog-mixin :prolog-mult-prove)
 	   (goal &optional (number 'all) (disp-format 'vars))
-    "provides at most <nr> or all proofs of <goals>.
-the results of each proof are collected in a list.
-<dispform> determines the representation of the results,
-possible values and effects are those described for :prove-return
-with the exeption, that T is returned, if variables are missing
-and <dispform> is VARS or BOUND."
+    "provides at most <number> proofs of <goal>, or all of them.
+the results of the proofs are collected in a list.
+<disp-format> determines the representation of the results,
+possible values and effects are those described for :prolog-prove
+with the exception, that T is returned, if variables are missing
+and <disp-format> is VARS or BOUND."
     (unless (numberp number) (setf number -1))
     ($send prolog-processor :some-answers goal number disp-format))
 
