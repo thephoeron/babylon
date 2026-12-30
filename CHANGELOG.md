@@ -44,9 +44,13 @@ BABYLON follows [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ### Added
 
-- A test suite of 65 tests, run by GitHub Actions on SBCL, Clozure CL, ECL, ABCL,
+- A user's manual in `docs/`: an overview, a first knowledge base, a page for each
+  formalism, the terminal interface and a reference. The historical documents stay
+  beside it as they were.
+- A test suite of 79 tests, run by GitHub Actions on SBCL, Clozure CL, ECL, ABCL,
   Clasp, CLISP and CMUCL. `(asdf:test-system "babylon")` runs it. It replays the
-  sample consultations and a session of version 2.2 from 1992.
+  sample consultations and a session of version 2.2 from 1992, and runs every
+  example of the manual.
 - Tools in `test/tools/` that record the transcripts, report the tests' coverage,
   and check that the tests catch deliberate faults.
 - Docstrings in the files that were repaired.

@@ -59,7 +59,7 @@ to 2.3 on the machines of their time, windows and editors included.
 - Jürgen Walther
 
 This manual's text was written by Claude (Anthropic), orchestrated by
-["the Phoeron" Colin J.E. Lupton][@thephoeron], who planned its sections.
+["the Phoeron" Colin J.E. Lupton][@thephoeron].
 
 ---
 
