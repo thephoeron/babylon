@@ -264,7 +264,8 @@
       (case consistency-level
 
 	((local-consistency global-consistency-if-single-valued)
-	 (if (activation-p condition list-of-value-ass)
+	 (if (activation-p condition list-of-value-ass
+			  compiled-condition-flag)
 	     (combine-variable-alists
 	       (multiple-evaluation relation interface list-of-value-ass)
 	       interface)
@@ -272,7 +273,8 @@
 
 	(global-consistency
 	  (select-some-value-ass
-	    (if (activation-p condition list-of-value-ass)
+	    (if (activation-p condition list-of-value-ass
+			  compiled-condition-flag)
 		(multiple-evaluation relation interface
 				     list-of-value-ass)
 		(mapcar #'convert-simple-to-multiple
@@ -315,17 +317,23 @@
 			     (rest list-of-value-ass)))))
 
 
-(defun activation-p (condition list-of-value-ass)
+(defun activation-p (condition list-of-value-ass &optional compiled-condition-flag)
 
-  ;;; ueberprueft die Bedingung fuer jede Wertebelegung in
-  ;;; list-of-value-ass und bildet die Konjunktion der
-  ;;; Ergebnisse
+  "ueberprueft die Bedingung fuer jede Wertebelegung in
+   list-of-value-ass und bildet die Konjunktion der
+   Ergebnisse.
+   falls compiled-condition-flag gesetzt ist, ist condition die Disjunktion,
+   die fuer :or gebildet wurde. Ihre Teile werden einzeln ausgewertet, da
+   sonst Prolog die Disjunktion fuer ein eigenes Ziel haelt."
 
-  (or (null list-of-value-ass)
-      (and (evaluate-condition condition
-			       (first list-of-value-ass))
-	   (activation-p condition
-			 (rest list-of-value-ass)))))
+  (flet ((holds-p (simple-value-ass)
+	   (if compiled-condition-flag
+	       (some (function
+		       (lambda (alternative)
+			 (evaluate-condition alternative simple-value-ass)))
+		     (rest condition))
+	       (evaluate-condition condition simple-value-ass))))
+    (every (function holds-p) list-of-value-ass)))
 
 
 (defun evaluate-relation (relation variables simple-val-ass)

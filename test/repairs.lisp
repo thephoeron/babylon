@@ -436,3 +436,29 @@ documentation, as a list of the objects that the reader makes of it."
                                   (remove-if (lambda (mixin)
                                                (and (flavor-typep plain mixin) (flavor-typep named mixin)))
                                              (append *default-procs* *default-interface*)))")))
+
+;;; 2.4.2: conditions of constraints
+
+(deftest conditions-with-or
+    (:suite repairs
+     :claim "a constraint whose condition is :OR works wherever Prolog stands in the configuration, and is printed as before, traced or not (primcstr.lisp, mc-trace.lisp)")
+  (dolist (mixins '("lisp-mixin" "lisp-mixin normal-prolog-mixin" "normal-prolog-mixin lisp-mixin"))
+    (dolist (trace '("" "($send (send-kb :get 'same) :trace-on 'same)"
+                     "(progn (send-kb :put-primitive 'same ($send (send-kb :get 'same) :trace-on 'same)) nil)"))
+      (expect-equal (evaluate "'((1) unconstrained nil t t)")
+                    (evaluate (format nil "(def-kb-configuration conditionc
+                                             (:procs normal-constraint-mixin ~A) (:interface normal-interface-mixin))
+                                           (def-kb-instance condition-kb conditionc)
+                                           (defconstraint same (:type primitive) (:interface a b)
+                                             (:relation (:pattern (a a) :if (constrained-p a))
+                                                        (:pattern (b b) :if (constrained-p b)))
+                                             (:condition :or))
+                                           ~A
+                                           (list (rest (second (satisfy same :with a = 1)))
+                                                 (rest (first (satisfy same)))
+                                                 (satisfied-p same :with a = 1 b = 2)
+                                                 (satisfied-p same :with a = 1 b = 1)
+                                                 (not (null (search \"(:CONDITION :OR)\"
+                                                                    (with-output-to-string (stream)
+                                                                      ($send (send-kb :get 'same) :print 'same stream))))))"
+                                      mixins trace))))))

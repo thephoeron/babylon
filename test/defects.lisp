@@ -15,23 +15,6 @@
 
 ;;; Found while writing the user's manual
 
-(deftest prolog-takes-conditions-of-constraints
-    (:suite defects
-     :claim "a constraint whose condition is :OR does nothing when Prolog stands before Lisp in the configuration (cstrbase.lisp, bp-mixin.lisp)")
-  (flet ((filtered (mixins)
-           (evaluate (format nil "(def-kb-configuration conditionc
-                                    (:procs normal-constraint-mixin ~A) (:interface normal-interface-mixin))
-                                  (def-kb-instance condition-kb conditionc)
-                                  (defconstraint same (:type primitive) (:interface a b)
-                                    (:relation (:pattern (a a) :if (constrained-p a))
-                                               (:pattern (b b) :if (constrained-p b)))
-                                    (:condition :or))
-                                  (list (rest (second (satisfy same :with a = 1)))
-                                        (satisfied-p same :with a = 1 b = 2))" mixins))))
-    (expect-equal '((1) nil) (filtered "lisp-mixin"))
-    (expect-equal '((1) nil) (filtered "lisp-mixin normal-prolog-mixin"))
-    (expect-equal (evaluate "'(unconstrained t)") (filtered "normal-prolog-mixin lisp-mixin"))))
-
 (deftest guarded-slots-are-not-guarded
     (:suite defects
      :claim "DEFRESTRICTION accepts :GUARDED-SLOTS, but :PUT sets them without looking at the restriction (restrict.lisp)")
