@@ -480,7 +480,8 @@ if <goals> is nil, the user is prompted for goals.
 if <goals> is *, the current topgoal is used instead.
 if <cont> is one, all or a number, one proof, all proofs or as many proofs
 as number prescribes are tried, otherwise the user is asked how to proceed:
-if he enters ; the next proof is tried, otherwise the loop is stopped.
+if he enters ; the next proof is tried, otherwise the loop is stopped, as by . or
+a return alone.
 <dispform> determines how to display the result,
 possible values and effects are those described for :display-result."
 
@@ -494,7 +495,7 @@ possible values and effects are those described for :display-result."
 			     (return 'done)
 			     (decf cont)))
 	  (t (setf answer
-		   ($send self :babylon-read (list #\; #\. #\return)))
+		   ($send self :babylon-read (list #\; #\. #\return #\newline)))
 	     (cond ((eql answer #\;))
 		   (t (return 'done)))))))
 

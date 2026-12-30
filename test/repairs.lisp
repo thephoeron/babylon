@@ -183,3 +183,39 @@ FIRST again, in the small knowledge base. All three are texts."
                                          (defbehavior (thing :stop) () 0))"
                                  "(defbehavior (thing :run) () 2)"
                                  "(get-frame-behaviors 'thing)")))
+
+;;; 2.4.2: input
+
+(deftest return-ends-the-proofs
+    (:suite repairs
+     :claim "at the question for the next proof a semicolon goes on, and a dot or a Return alone ends the loop (bp-mixin.lisp)")
+  (loop for (answers solutions) in '(((".") 1) (("") 1) ((";" "") 2) ((";" ".") 2) ((";" ";") 2))
+        do (multiple-value-bind (value printed) (apply #'small "(?- (p _x))" answers)
+             (expect-equal "DONE" (symbol-name value))
+             (expect-equal solutions (count "_X" (words printed) :test #'string=)))))
+
+(deftest a-return-after-a-character
+    (:suite repairs
+     :claim "the Return after a character that is read alone isn't the answer to the next question (t-dialog.lisp)")
+  (flet ((left (typed)
+           "What follows on a stream after BABYLON has read a key from TYPED, without clearing the input."
+           (with-input-from-string (in typed)
+             (read-char in)
+             (babylon::skip-return in)
+             (read-char in nil :nothing))))
+    (expect-equal #\n (left (format nil ";~%next")))
+    (expect-equal #\n (left ";next"))
+    (expect-equal #\Newline (left (format nil ";~%~%")))
+    (expect-equal :nothing (left ";"))))
+
+(deftest prolog-reads
+    (:suite repairs
+     :claim "the predicate READ of Prolog reads a term, and holds when it equals its argument (bp-proc.lisp)")
+  (expect-equal (evaluate "'((_x . term))") (small "(send-kb :prolog-prove '(read _x))" "term"))
+  (expect-equal (evaluate "'((_y . (b c)))") (small "(send-kb :prolog-prove '(read (a . _y)))" "(a b c)"))
+  (expect-equal nil (small "(send-kb :prolog-prove '(read a))" "b"))
+  (loop for (answer result) in '(("a" "succeeded read:") ("b" "failed read:"))
+        do (expect (search result (nth-value 1 (small "(send-kb :toggle-prolog-trace)
+                                                       (send-kb :trace-preds 'all)
+                                                       (send-kb :prolog-prove '(read a))" answer)))
+                   result)))

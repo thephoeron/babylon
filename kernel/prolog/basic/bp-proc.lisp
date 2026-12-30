@@ -33,7 +33,8 @@
 (def$method (basic-prolog-processor :babylon-format) (&rest args)
   (lexpr-$send meta-processor :babylon-format args))
 
-(def$method (basic-prolog-processor :babylon-read) (key-list)
+(def$method (basic-prolog-processor :babylon-read) (&optional key-list)
+  "reads a lisp form from the dialog, or one of the characters in <key-list>."
   ($send meta-processor :babylon-read key-list))
 
 

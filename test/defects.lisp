@@ -9,19 +9,6 @@
 ;;; defect also has to change its test. Where the standard leaves the result of
 ;;; a mistake open, Lisps differ, and the test accepts what each may do.
 
-;;; Input
-
-(deftest return-does-not-end-a-proof
-    (:suite defects
-     :claim "at the question for the next proof a dot ends the loop, and a Return alone doesn't (bp-mixin.lisp)")
-  (expect-equal "DONE" (symbol-name (small-outcome "(?- (p _x))" ".")))
-  (expect-equal :stops (small-outcome "(?- (p _x))" "")))
-
-(deftest prolog-cannot-read
-    (:suite defects
-     :claim "the predicate READ of Prolog stops with an error instead of reading (bp-proc.lisp)")
-  (expect-equal :stops (small-outcome "(send-kb :prolog-prove '(read _x))" "term")))
-
 ;;; Messages
 
 (defun missing-arguments (text)

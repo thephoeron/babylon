@@ -48,12 +48,22 @@ fstr corresponds to the control-string of the format function."
 ;;-----------------------------------------------------------------------------
 
 
+(defun skip-return (stream)
+  "reads the newline that is next on <stream>, if there is one already."
+  (let ((char (read-char-no-hang stream nil)))
+    (unless (member char '(nil #\newline))
+      (unread-char char stream))))
+
 (def$method (tty-dialog-mixin :babylon-read) (&optional special-keys)
   "reads in a character or a lisp form from dialog-stream.
-only those characters occurring  in the list special-keys are read."
+only those characters occurring  in the list special-keys are read.
+the return after such a character is dropped too, since the next question could
+take it for an answer."
   
   (let ((char (read-char dialog-stream)))
     (cond ((member char special-keys :test 'char-equal)
+           (unless (eql char #\newline)
+             (skip-return dialog-stream))
            (clear-input dialog-stream)
            char)
           (t (prog2 (unread-char char dialog-stream)
