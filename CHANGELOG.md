@@ -2,6 +2,10 @@
 
 BABYLON follows [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## 2.4.2
+
+Repairs of the defects that the tests of 2.4.1 recorded.
+
 ## 2.4.1
 
 ### Fixed

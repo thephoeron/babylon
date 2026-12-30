@@ -3,7 +3,7 @@
 BABYLON is Jürgen Walther's AI workbench, a modular, configurable, hybrid
 framework for knowledge-based systems in Common Lisp. It has been restored from
 the [CMU AI Repository][CMUAIREPO], and is built on the
-[Flavors Meta-Class System][FMCS]. This manual describes version 2.4.1.
+[Flavors Meta-Class System][FMCS]. This manual describes version 2.4.2.
 
 | Page | Covers |
 |---|---|
@@ -27,7 +27,7 @@ Conventions used on every page:
 - Lisp prints symbols in capitals, however they were typed. Spacing
   may differ from one Lisp to another.
 - Each page's examples run in order, starting without a knowledge base. The
-  tests of BABYLON run all of them, so they show what version 2.4.1 does.
+  tests of BABYLON run all of them, so they show what version 2.4.2 does.
 - Known defects stand at the end of the page that they concern.
 
 ## Historical Documents

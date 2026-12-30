@@ -602,7 +602,7 @@ directory of BABYLON.
 
 ```lisp
 *babylon-version*
-=> "2.4.1"
+=> "2.4.2"
 (list *help-key* *c-help-key* *end-key*)
 => (#\? #\! #\e)
 ```
