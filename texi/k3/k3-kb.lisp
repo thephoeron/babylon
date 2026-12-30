@@ -677,7 +677,7 @@ for k3-constraint references are omitted (forget-constraint-names)."
 
 ;; ---------------------------------------------------------------------------------
 
-(defbehavior (compound-unit :define-region-constraint) (slot all-slots constraint)
+(defbehavior (compound-unit :define-region-constraint) (slot all-slots a-constraint)
   
   ;; creates a new constraint by modifying the user specified constraint.
   ;; (only if such a constraint does not already exist due to prior
@@ -686,7 +686,7 @@ for k3-constraint references are omitted (forget-constraint-names)."
   ;; the new constraint-definition is evaluated and corresponding 
   ;; attachments are created as a result
   
-  (prog* ((constraint-name (car constraint))
+  (prog* ((constraint-name (car a-constraint))
           (old-constraint (constraint-definition constraint-name))
           (new-constraint-name (intern (format nil "K3C-~S" constraint-name))))
     (if (null old-constraint)
@@ -707,7 +707,7 @@ for k3-constraint references are omitted (forget-constraint-names)."
     ;; in a later version one should avoid duplicate expressions of the
     ;; kind "constrained-p variable". This is not yet done.
     (return `(((,new-constraint-name) 
-               ,@(<- self :translate-ref-list (cdr constraint) all-slots :REGION))))))
+               ,@(<- self :translate-ref-list (cdr a-constraint) all-slots :REGION))))))
 
 
 

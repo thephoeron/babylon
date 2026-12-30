@@ -382,3 +382,36 @@ FIRST again, in the small knowledge base. All three are texts."
                                       "(((_x . 1)) ((_x . 2)))"))
           do (expect-equal (list (and solutions (evaluate (format nil "'~A" solutions))) 0)
                            (proof goals)))))
+
+;;; 2.4.2: the files of texi/
+
+(defun definition (file start)
+  "The definition in FILE that begins with START, up to the blank line after its
+documentation, as a list of the objects that the reader makes of it."
+  (let* ((lines (member-if (lambda (line) (eql 0 (search start line)))
+                           (lines-of (concatenate 'string "../" file))))
+         (text (join lines)))
+    (call-in-babylon (lambda () (values (read-from-string text))))))
+
+(deftest documentation-with-quotation-marks
+    (:suite repairs
+     :claim "four definitions in texi/k1/ have their whole documentation, quotation marks included")
+  (let ((ours (null (find-package "KS"))))
+    (when ours (make-package "KS" :use '()))
+    (unwind-protect
+         (loop for (file start) in '(("texi/k1/tasks.lisp" "(defwhopper")
+                                     ("texi/k1/tasks.lisp" "(DEFBEHAVIOR (agenda :push-task)")
+                                     ("texi/k1/topdown.lisp" "(DEFBEHAVIOR (diagnose-unit :get-siblings-items)")
+                                     ("texi/k1/topdown.lisp" "(DEFBEHAVIOR (diagnose-unit :get-children-items)"))
+               for (documentation next) = (member-if #'stringp (definition file start))
+               do (expect-equal 2 (count #\" documentation))
+                  (expect (not (and next (symbolp next))) start))
+      (when ours (delete-package "KS")))))
+
+(deftest parameters-that-are-not-flavors
+    (:suite repairs
+     :claim "no parameter of the behavior of texi/k3/ that defines a constraint hides a flavor")
+  (let ((parameters (third (definition "texi/k3/k3-kb.lisp"
+                                       "(defbehavior (compound-unit :define-region-constraint)"))))
+    (expect-equal 3 (length parameters))
+    (expect-equal '() (remove-if-not #'fmcs:flavorp parameters))))
