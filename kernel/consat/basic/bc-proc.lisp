@@ -61,6 +61,4 @@
 	  ((get-object-of-c-assoc compound-c-assoc))
 	  (t nil))))
 
-#-:FMCS(compile-$flavor-$methods basic-constraint-processor)
-
 ;;; eof

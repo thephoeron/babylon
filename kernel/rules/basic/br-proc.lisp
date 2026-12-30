@@ -39,6 +39,4 @@ and the standard methods for processors."))
   "Print statistics about rules and rulesets on <stream>."
   ($send self :rule-statistics stream))
 
-#-:FMCS(compile-$flavor-$methods basic-rule-processor)
-
 ;;; eof

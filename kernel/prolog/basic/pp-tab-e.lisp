@@ -250,27 +250,19 @@
   "~S CLAUSE (or ~:C) = ")
 
 (defbabylon-entry suspend-item prolog-io-table english
-  '("- SUSPEND MENU -" :value suspend
-    #+:lispm :font #+:lispm fonts:cptfontb
-    ))
+  '("- SUSPEND MENU -" :value suspend))
 
 (defbabylon-entry exit-listing-item prolog-io-table english
-  '("- EXIT LISTING -" :value exit
-    #+:lispm :font #+:lispm fonts:cptfontb
-    ))
+  '("- EXIT LISTING -" :value exit))
 
 (defbabylon-entry select-axset-str prolog-io-table english
   " Select Axiom Set ")
 
 (defbabylon-entry all-item prolog-io-table english
-  '("--- ALL ---" :value all
-    #+:lispm :font #+:lispm fonts:cptfontb
-    ))
+  '("--- ALL ---" :value all))
 
 (defbabylon-entry exit-menu-item prolog-io-table english
-  '("-- EXIT MENUE --" :value exit
-    #+:lispm :font #+:lispm fonts:cptfontb
-    ))
+  '("-- EXIT MENUE --" :value exit))
 
 (defbabylon-entry which-pred-fstr prolog-io-table english
   " List Which Predicate Of ~S ?")
@@ -294,14 +286,10 @@
   " BACK to ~S ")
 
 (defbabylon-entry exit-inspect-item prolog-io-table english
-  '("-- EXIT INSPECT --" :value exit
-    #+:lispm :font #+:lispm fonts:cptfontb
-    ))
+  '("-- EXIT INSPECT --" :value exit))
 
 (defbabylon-entry exit-list-item prolog-io-table english
-  '("-- EXIT LIST --" :value exit
-    #+:lispm :font #+:lispm fonts:cptfontb
-    ))
+  '("-- EXIT LIST --" :value exit))
 
 (defbabylon-entry edit-clauses-str prolog-io-table english
   " Edit Clauses From Axiom Set ?")

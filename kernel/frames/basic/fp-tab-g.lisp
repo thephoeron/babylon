@@ -208,14 +208,10 @@
 	  " META -> FRAME ~S")
 
 (defbabylon-entry exit-select-item frame-io-table german
-  '("-- Ende Auswahl --" :value exit
-    #+:lispm :font #+:lispm fonts:cptfontb
-    ))
+  '("-- Ende Auswahl --" :value exit))
 
 (defbabylon-entry toggle-mode-item frame-io-table german
-  '("-- Aendere Modus --" :value mode
-    #+:lispm :font #+:lispm fonts:cptfontb
-    ))
+  '("-- Aendere Modus --" :value mode))
 
 (defbabylon-entry unknown-frame-while-defining-fstr frame-io-table german
   "Bei der Definition von ~A ~S:~%~A ist kein bekannter Frame der Wissensbasis ~S")

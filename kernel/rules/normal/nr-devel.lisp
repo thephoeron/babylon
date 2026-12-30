@@ -325,16 +325,14 @@ It provides the development environment for the rule paradigma."))
   (declare (fixnum item-len))
   (let ((str (format nil (getentry rule-fstr rule-io-table) rule-name)))
     `(,(COMPLETE-TO-N str (- item-len (length str)))
-      :no-select t #+:lispm :font #+:lispm fonts:medfnb
-      )))
+      :no-select t)))
 
 
 (defun make-op-header (op item-len side)
   (declare (fixnum item-len))
   (let ((str (format nil " ~S  ~S" side op)))
     `(,(COMPLETE-TO-N str (- item-len (length str)))
-      :no-select t #+:lispm :font #+:lispm fonts:medfnb
-      )))
+      :no-select t)))
 
 
 (defun make-term-item (term mode rules item-len spaces-for-item)

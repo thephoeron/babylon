@@ -239,8 +239,7 @@ otherwise an empty string is returned."
  (let ((head (first clause))
        (body (rest clause)))
    (or (cond (body (format stream
-			   #+:SYMBOLICS "~%~A~(~S <- ~{~%   ~S~}~)"
-			   #-:SYMBOLICS "~%~A(~S <- ~{~%     ~S~})"
+			   "~%~A(~S <- ~{~%     ~S~})"
 			   label head body))
 	     (clause (format stream "~%~A~S" label clause))
 	     (t (format stream "~%")))

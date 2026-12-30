@@ -28,8 +28,5 @@
     ($send self :make-menus-current :top)))
 
    
-#+:FLAVORS(compile-$flavor-$methods mini-babylon) 
-
-
 ;;; eof
 

@@ -64,6 +64,4 @@
 	  (($send self :get-restrictions c-name))
 	  (t nil))))
 
-#-:FMCS(compile-$flavor-$methods normal-constraint-processor)
-
 ;;; eof

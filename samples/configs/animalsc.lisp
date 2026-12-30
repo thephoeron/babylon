@@ -7,7 +7,5 @@
   (:interface normal-interface-mixin))
 
 
-#-:FMCS(compile-$flavor-$methods animalsc)
-
 ;;; eof
 

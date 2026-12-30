@@ -47,7 +47,7 @@
   "generates a package for the names of frames and instances."
   (let ((pkg-name (or pkg kb-name)))
     (setf pkg (or (find-package pkg-name)
-		  (make-package pkg-name :use nil #+:lispm :size #+:lispm 200.)))))
+		  (make-package pkg-name :use nil)))))
 
 (def$method (basic-frame-mixin :generate-frame-processor) ()
   "generates an instance of basic-frame-processor associated with the kb."
@@ -64,8 +64,7 @@
 
 
 (def$method (basic-frame-mixin :toggle-frcheck) ()
-  #-:FMCS ($send frame-processor :toggle-frcheck)
-  #+:FMCS (setf *redefine-warnings* ($send frame-processor :toggle-frcheck)))
+  (setf *redefine-warnings* ($send frame-processor :toggle-frcheck)))
 
 ;;--------------------------------------------------------------------------
 ;;                  METHODS FOR FRAME OR INSTANCE CONSTRUCTION
@@ -158,25 +157,7 @@
 
 
 
-#+:SABN(defmacro frame-type (request)
-        `(if (is-true-list ,request)
-           (cond ((%is-instance-name (first ,request) pkg)
-                  'frame-reference)
-                 ((is-frame-meta-predicate (first ,request))
-                  'frame-meta-predicate-reference)
-                 ((%is-frame-name (first ,request) pkg)
-                  'frame-class-reference)
-                 ((and (%is-instance-name (second ,request) pkg)
-                       (%is-slot (first ,request) (second ,request) pkg))
-                  'frame-predicate-reference)
-                 ((and (%is-instance-name (third ,request) pkg)
-                       (%is-slot (second ,request) (third ,request) pkg))
-                  'frame-predicate-reference)
-                 ((and (%is-instance-name (second ,request) pkg)
-                       (%is-behavior (first ,request) (second ,request) pkg))
-                  'behavior-reference))))
-
-#-:SABN(defmacro frame-type (request)
+(defmacro frame-type (request)
         `(if (is-true-list ,request)
            (cond ((%is-instance-name (first ,request) ($slot 'pkg))
                   'frame-reference)

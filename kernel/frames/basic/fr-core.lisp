@@ -54,16 +54,7 @@ methods common to all frames are implemented as methods of this flavor."))
 ;;--------------------------------------------------------------------
 
 
-#+:SABN(defmacro get-slot-plist (slot-name)	;using symbol-value-in-$instance macro
-        `(progn (assert (member ,slot-name slots)
-                        (,slot-name)
-                        "~S is not a slot of instance  ~S ~@
-                   the slots are: ~{~S ~}"	;assert does not evaluate this arg
-                        ,slot-name object-name slots)
-                (symbol-value-in-$instance self ,slot-name)))
-
-
-#-:SABN(defmacro get-slot-plist (slot-name)	;using $slot macro
+(defmacro get-slot-plist (slot-name)	;using $slot macro
         `(progn (assert (member ,slot-name ($slot 'slots))
                         (,slot-name)
                         "~S is not a slot of instance  ~S ~@

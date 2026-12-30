@@ -25,6 +25,4 @@
   (rule-trace-mixin basic-rule-processor))
 
 
-#-:FMCS(compile-$flavor-$methods mini-rule-processor)
-
 ;;; eof

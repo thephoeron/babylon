@@ -74,6 +74,4 @@
 		 frames)))
     t))
 
-#-:FMCS(compile-$flavor-$methods basic-frame-processor)
-
 ;;; eof

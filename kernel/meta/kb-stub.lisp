@@ -16,7 +16,6 @@
 (def$flavor kb-stub
 	   ((meta-processor nil))
 	   ()
-  #-:FMCS(:default-handler kb-stub-handler)
   :settable-instance-variables
   (:documentation "flavor allowing the free-text-processor to play
 the role of meta-processor."))
@@ -33,11 +32,7 @@ the role of meta-processor."))
 		     goal))
 	  (t (lexpr-$send *current-knowledge-base* method goal mode args)))))
 
-#-:FMCS(defun kb-stub-handler (self ignore selector &rest args)
-         (declare (ignore ignore))
-         (lexpr-$send ($send self :meta-processor) selector args))
-
-#+:FMCS(def$method (kb-stub :default-handler) (message)
+(def$method (kb-stub :default-handler) (message)
 	(lexpr-$send meta-processor (first message) (rest message)))
 
 ;;; eof

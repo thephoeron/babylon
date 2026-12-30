@@ -453,15 +453,11 @@
 
 
 (defbabylon-entry suspend-item rule-io-table  english
-  '("- SUSPEND MENU -" :value suspend
-    #+:lispm :font #+:lispm fonts:cptfontb
-    ))
+  '("- SUSPEND MENU -" :value suspend))
 
 
 (defbabylon-entry exit-menu-item rule-io-table  english
-  '("-- EXIT MENUE --" :value exit
-    #+:lispm :font #+:lispm fonts:cptfontb
-    ))
+  '("-- EXIT MENUE --" :value exit))
 
 
 (defbabylon-entry type-end-to-continue-str rule-io-table  english

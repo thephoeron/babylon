@@ -43,6 +43,4 @@ which provides trace facilities."))
   (:documentation "this flavor combines goalbox-core with a component
 which provides trace facilities."))
 
-#-:FMCS(compile-$flavor-$methods mini-prolog-processor mini-goalbox)
-
 ;;; eof

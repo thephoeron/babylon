@@ -24,6 +24,4 @@ mixins, the user is wanting to be available. The available mixins include
 the rule-trace-mixin for tracing, rule-explain-mixin for explanations
 and rule-develop-mixin for development support."))
 
-#-:FMCS(compile-$flavor-$methods normal-rule-processor)
-
 ;;; eof

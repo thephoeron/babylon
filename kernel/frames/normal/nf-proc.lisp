@@ -29,6 +29,4 @@ with possible value feature."))
   (declare (ignore plist))
   (setf frame-type 'active-value-frame-core))
 
-#-:FMCS(compile-$flavor-$methods normal-frame-processor)
-
 ;;; eof

@@ -44,6 +44,4 @@ with possible value feature."))
   (:documentation "flavor to be used as base flavor of each frame
 instead of frame-core, if possible values are to be supported."))
 
-#-:FMCS(compile-$flavor-$methods  mini-frame-processor)
-
 ;;; eof

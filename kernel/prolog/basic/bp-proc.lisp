@@ -40,6 +40,4 @@
 (def$method (basic-prolog-processor :reset-proc) ()
   ($send self :reset-axiom-sets))
 
-#-:FMCS(compile-$flavor-$methods basic-prolog-processor)
-
 ;;; eof

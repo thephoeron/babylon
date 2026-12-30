@@ -9,8 +9,7 @@
 (defbabylon-table cmd-table german :size 100)
 
 (defbabylon-entry system-commands cmd-table german	  
-  '((" Globale Operationen " :no-select t
-     #+:LISPM :font #+:LISPM fonts:cptfontb)
+  '((" Globale Operationen " :no-select t)
     (" Status " :value :system-status)
     (" Selektiere die aktuelle WB " :value :select-current-kb
      :documentation "Selektiere die aktuelle Wissensbasis.")
@@ -35,18 +34,14 @@
   '( "" :no-select t))
 
 (defbabylon-entry submenu-entry cmd-table german 
-  `(("------------------------" :no-select t
-     #+:LISPM :font #+:LISPM fonts:cptfontb)
+  `(("------------------------" :no-select t)
     (" Submenu " :value :close-menu
-     :documentation "Schliesse das momentane Untermenue."
-     #+:LISPM :font #+:LISPM fonts:cptfontb)
-    ("------------------------" :no-select t
-     #+:LISPM :font #+:LISPM fonts:cptfontb)))
+     :documentation "Schliesse das momentane Untermenue.")
+    ("------------------------" :no-select t)))
 
  
 (defbabylon-entry kb-commands cmd-table german 
-  '((" WB Operationen " :no-select t
-     #+:LISPM :font #+:LISPM fonts:cptfontb)
+  '((" WB Operationen " :no-select t)
     (" Starte aktuelle WB " :value :start-kb-confirmed
      :documentation "Starte die Aktuelle Wissensbasis.")
     (" Setze aktuelle WB zurueck " :value :reset-kb-confirmed

@@ -12,8 +12,7 @@
 
    
 (defbabylon-entry system-commands cmd-table english
-  '((" Global Operations " :no-select t
-     #+:LISPM :font #+:LISPM fonts:cptfontb)
+  '((" Global Operations " :no-select t)
     (" Status " :value :system-status)
     (" Select Current KB " :value :select-current-kb
      :documentation "Select the Current Knowledge Base.")
@@ -39,17 +38,13 @@
   '( "" :no-select t))
 
 (defbabylon-entry submenu-entry cmd-table english
-  `(("------------------------" :no-select t
-     #+:LISPM :font #+:LISPM fonts:cptfontb)
+  `(("------------------------" :no-select t)
     (" Submenu " :value :close-menu
-     :documentation "Closes the current submenu"
-     #+:LISPM :font #+:LISPM fonts:cptfontb)
-    ("------------------------" :no-select t
-     #+:LISPM :font #+:LISPM fonts:cptfontb)))
+     :documentation "Closes the current submenu")
+    ("------------------------" :no-select t)))
 
 (defbabylon-entry kb-commands cmd-table english 
-  '((" KB Operations " :no-select t
-     #+:LISPM :font #+:LISPM fonts:cptfontb)
+  '((" KB Operations " :no-select t)
     (" Start Current KB " :value :start-kb-confirmed
      :documentation "Starts the Current Knowledge Base.")
     (" Reset Current KB " :value :reset-kb-confirmed

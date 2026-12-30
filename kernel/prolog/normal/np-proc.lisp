@@ -28,6 +28,4 @@ explanations and ax-develop-mixin for development support."))
 
 
 
-#-:FMCS(compile-$flavor-$methods normal-prolog-processor)
-
 ;;; eof

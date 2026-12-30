@@ -18,7 +18,6 @@
 (defbabylon-entry main-constraint-item constraint-io-table german
 	  '("Constraint-Operationen"
 	    :funcall constraint-operations
-	    #+:LISPM :font #+:LISPM fonts:hl12b
 	    :documentation "Ein Menue der Constraint-Operationen"))
 
 

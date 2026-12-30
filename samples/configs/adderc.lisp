@@ -8,7 +8,5 @@
   (:interface normal-interface-mixin))
 
 
-#-:FMCS(compile-$flavor-$methods adderc)
-
 ;;; eof
 

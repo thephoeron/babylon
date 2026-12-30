@@ -17,6 +17,4 @@
       (format nil (getentry trace-on-fstr  babylon-io-table) "Consat")
       (format nil (getentry trace-off-fstr babylon-io-table) "Consat")))
 
-#-:FMCS(compile-$flavor-$methods mini-constraint-processor)
-
 ;;; eof

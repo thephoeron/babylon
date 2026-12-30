@@ -84,8 +84,7 @@
 		(,(format nil
 			  (getentry clauses-for-pred prolog-io-table)
 			  (first goal))
-		 :no-select t
-		 #+:lispm :font #+:lispm fonts:medfnb)
+		 :no-select t)
 		("" :no-select t)
 		,@(mapcan #'(lambda (a-clause)
 			      (make-rec-clause-items a-clause
@@ -99,10 +98,8 @@
 		      `((,(format nil
 				  (getentry back-to-fstr prolog-io-table)
 				  previous-predicate)
-			 :value :back
-			 #+:lispm :font #+:lispm fonts:medfnb)))
-		(" EXIT " :value :exit
-		 #+:lispm :font #+:lispm fonts:medfnb)
+			 :value :back)))
+		(" EXIT " :value :exit)
 		("" :no-select t)))
 
      A  (setq choice ($send meta-processor :choose-from-menu item-list))
