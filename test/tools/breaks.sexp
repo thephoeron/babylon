@@ -207,4 +207,10 @@
   "MODULES-ARE-FOUND")
  ("a module of BABYLON isn't marked as loaded" "babylon.lisp"
   "basic-interface-mixin mini-interface-mixin)" "basic-interface-mixin)"
-  "MODULES-LOADED-WITH-BABYLON"))
+  "MODULES-LOADED-WITH-BABYLON")
+ ("the user is asked about a knowledge base that compiling made" "kernel/meta/kb-core.lisp"
+  "(and source (equal source (get kb-name 'compiled-from)))" "nil"
+  "DEFINED-WHILE-COMPILING")
+ ("a loaded knowledge base is still taken for one that compiling made" "kernel/meta/kb-core.lisp"
+  "(remprop kb-name 'compiled-from)" "nil"
+  "DEFINED-WHILE-COMPILING"))

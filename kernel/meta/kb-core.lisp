@@ -111,10 +111,27 @@ removes the name of the kb from the list of known kbs."
   (declare (ignore spec))
   t)
 
-(defun use-old-kb? (kb-name)
+(defun made-by-compiling-p (kb-name source)
+  "True when the knowledge base KB-NAME was made while the file SOURCE was compiled,
+and its definition hasn't been loaded since."
+  (and source (equal source (get kb-name 'compiled-from))))
+
+(defun note-compilation (kb-name source)
+  "Remember that KB-NAME is defined while SOURCE is compiled, or forget it when the
+definition is loaded."
+  (if *compile-file-truename*
+      (setf (get kb-name 'compiled-from) source)
+      (remprop kb-name 'compiled-from)))
+
+(defun use-old-kb? (kb-name &optional source)
+  "Make the knowledge base KB-NAME current, if there is one that is to be used again,
+and return true. The user is asked, except about one that was made while SOURCE, the
+file with its definition, was compiled. One that isn't to be used again is killed."
   (when (boundp kb-name)
     (let ((kb (symbol-value kb-name)))
       (cond ((not (flavor-typep kb 'kb-processor-core)) nil)
+	    ((made-by-compiling-p kb-name source)
+	     ($send kb :make-yourself-current) t)
 	    ((y-or-n-p (format nil (getentry kb-exists-fstr babylon-io-table)
 			       kb-name (flavor-type-of kb)))
 	     ($send kb :make-yourself-current) t)
@@ -124,24 +141,29 @@ removes the name of the kb from the list of known kbs."
 (defmacro def-kb-instance (kb-name kb-configuration &rest init-plist)
   "knowledge base instance constructor.
 generates an instance of the flavor kb-configuration and assigns it to kb-name.
-the generated kb is automatically made current."
+the generated kb is automatically made current.
+if there is a kb of this name already, the user is asked whether to use it, unless
+compiling the same file made it."
 
+  (let ((source (if *compile-file-truename* (namestring *compile-file-truename*))))
     `(eval-when (:compile-toplevel :load-toplevel :execute)
        (or (find-package ',kb-name) (make-package ',kb-name :use '()))
 ;       (in-package 'user :use (list (or (find-package ',kb-name)
 ;				(make-package ',kb-name))))
 ;       (unuse-package ',kb-name :user)
        (or (flavorp ',kb-configuration) (bab-require ',kb-configuration))
-       (unless (use-old-kb? ',kb-name)
-	 (setq ,kb-name
-	       (make-window-or-instance ',kb-configuration
-					:kb-name ',kb-name
-					,@init-plist))
-	 ($send ,kb-name :store-deklaration
-		'(def-kb-instance ,kb-name ,kb-configuration ,@init-plist))
-	 ($send ,kb-name :make-yourself-known)
-	 ($send ,kb-name :make-yourself-current)
-	 ',kb-name)))
+       (prog1
+	 (unless (use-old-kb? ',kb-name ,source)
+	   (setq ,kb-name
+		 (make-window-or-instance ',kb-configuration
+					  :kb-name ',kb-name
+					  ,@init-plist))
+	   ($send ,kb-name :store-deklaration
+		  '(def-kb-instance ,kb-name ,kb-configuration ,@init-plist))
+	   ($send ,kb-name :make-yourself-known)
+	   ($send ,kb-name :make-yourself-current)
+	   ',kb-name)
+	 (note-compilation ',kb-name ,source)))))
 
 
 ;;-----------------------------------------------------------------------

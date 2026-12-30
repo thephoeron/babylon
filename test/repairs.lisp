@@ -33,3 +33,33 @@
   (expect (same-set-p *own-modules* *loaded-modules*))
   (dolist (module *own-modules*)
     (expect (not (stops-p (format nil "(bab-require (quote ~A))" module))) module)))
+
+(defun call-unattended (function)
+  "Call FUNCTION in a session where a question to the user signals an error."
+  (let ((*query-io* (make-two-way-stream (make-concatenated-stream)
+                                         (make-broadcast-stream))))
+    (call-with-session function '())))
+
+(deftest defined-while-compiling
+    (:suite repairs
+     :claim "a knowledge base that compiling made is used again when the file is loaded, and one that was loaded only after a question (kb-core.lisp)")
+  (uiop:with-temporary-file (:pathname compiled :type "fasl")
+    (flet ((after (&rest steps)
+             "ADDER after each of STEPS, or :ASKS."
+             (call-unattended
+              (lambda ()
+                (loop for step in steps
+                      collect (handler-case
+                                  (progn (ecase step
+                                           (:compile (compile-file "samples/kbs/adder.lisp"
+                                                                   :output-file compiled))
+                                           (:load (load compiled))
+                                           (:load-source (load "samples/kbs/adder.lisp")))
+                                         babylon::adder)
+                                (end-of-file () :asks)))))))
+      (destructuring-bind (made used) (after :compile :load)
+        (expect (fmcs:flavor-typep made 'babylon::adderc))
+        (expect (eq made used)))
+      (expect-equal :asks (third (after :compile :load :load)))
+      (expect-equal :asks (second (after :compile :load-source)))
+      (expect-equal :asks (second (after :load-source :compile))))))
