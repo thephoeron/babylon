@@ -87,7 +87,7 @@ base current first. The menu comes back after each command until you choose
 ;; - Number of CLAUSES:                  0
 ;; - Number of PRIMITIVE CONSTRAINTS:    0
 ;; - Number of CONSTRAINT NETS:          0
-;; - Number of RESTRICITON NETS:         0
+;; - Number of RESTRICTION NETS:         0
 ;;
 ;; ***********************************************************************
 ;; *        0 no selection                                               *

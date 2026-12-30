@@ -424,7 +424,8 @@
 
 (def$method (rule-explain-mixin :compute-why-not-tree)
   (term rule-set trace-base)
-  "internal method."
+  "internal method. the tree of the rules in <rule-set> that could verify <term>,
+each term with its last status in <trace-base>, a rule processor."
   (let ((rules-with-term-in-then-part
          ($send self :inthen (compute-term term) rule-set)))
     (if (not rules-with-term-in-then-part)
@@ -432,10 +433,10 @@
         `(,(format nil "~S" (get-negation term))
           (,(format nil "~A ~S"
                     (FROM-LIST-TO-STRING (get-positive-term term))
-                    (funcall trace-base :get-last-status-identifier term))))
+                    ($send trace-base :get-last-status-identifier term))))
         `(,(format nil "~A ~S"
                    (FROM-LIST-TO-STRING term)
-                   (funcall trace-base :get-last-status-identifier term))))
+                   ($send trace-base :get-last-status-identifier term))))
       (let ((next-nodes
              (mapcar #'(lambda (a-rule)
                          (let* ((left-hand-side (rule-left-hand-side a-rule))
@@ -451,17 +452,17 @@
           `(,(format nil "~S" (get-negation term))
             (,(format nil "~A ~S"
                       (FROM-LIST-TO-STRING (get-positive-term term))
-                      (funcall trace-base
+                      ($send trace-base
                                :get-last-status-identifier term))
              . ,next-nodes))
           `(,(format nil "~A ~S"
                      (FROM-LIST-TO-STRING term)
-                     (funcall trace-base :get-last-status-identifier term))
+                     ($send trace-base :get-last-status-identifier term))
             . ,next-nodes))))))
 
 (def$method (rule-explain-mixin :display-unprovable-term-tree)
   (a-term rule-set trace-base)
-  "internal method."
+  "internal method. displays the tree of :compute-why-not-tree with the ted."
   (let* ((string-tree
           ($send self :compute-why-not-tree a-term rule-set trace-base))
          (root-name (format nil "~A~A"

@@ -54,7 +54,7 @@
 (defbabylon-entry number-of-nets constraint-io-table german
 	  "- Anzahl der CONSTRAINT-NETZE:          ~A")
 
-(defbabylon-entry number-of-nets constraint-io-table german
+(defbabylon-entry number-of-restrictions constraint-io-table german
 	  "- Anzahl der RESTRICTION-NETZE:         ~A")
 
 ;
@@ -142,7 +142,7 @@
 (defbabylon-entry no-solutions constraint-io-table german
 	  "KEINE GLOBALEN, KONSISTENTEN LOESUNGEN")
 
-(defbabylon-entry Misserfolg constraint-io-table german
+(defbabylon-entry fail constraint-io-table german
 	  "  MISSERFOLG:   keine weiteren Variablenwerte  ~A")
 
 

@@ -9,42 +9,6 @@
 ;;; defect also has to change its test. Where the standard leaves the result of
 ;;; a mistake open, Lisps differ, and the test accepts what each may do.
 
-(deftest why-not-stops
-    (:suite defects
-     :claim "the explanation why a hypothesis isn't true stops, since it calls the rule processor as a function (nr-expl.lisp)")
-  (expect-equal nil (functionp (small "(send-kb :rule-processor)")))
-  ;; ECL 21.2.1 doesn't signal the error: it ends with a segmentation fault.
-  #-ecl
-  (expect-equal :stops (small-outcome "(defrule-set rules (rule1 ($and (a fact)) ($conclude (goal fact))))
-                                       (test-hypotheses 1 '((goal fact)) 'rules)
-                                       (send-rule :why-not '(goal fact))"
-                                      "no")))
-
-(deftest keys-of-the-tables
-    (:suite defects
-     :claim "five entries of the tables have a wrong key or value: one lacks in English, three in German, and a German menu sends an unknown message")
-  (flet ((keys (table language)
-           (mapcar (lambda (entry) (symbol-name (first entry))) (entries table language))))
-    (flet ((only (table one other)
-             (sort (set-difference (keys table one) (keys table other) :test #'string=) #'string<)))
-      (loop for (table english german) in '((babylon::babylon-io-table () ())
-                                            (babylon::frame-io-table () ())
-                                            (babylon::rule-io-table () ())
-                                            (babylon::cmd-table () ())
-                                            (babylon::prolog-io-table () ("NO-EXPLANATION-ENTRY"))
-                                            (babylon::free-text-io-table ("PROMPT-ITEM") ("PROMPT-STR"))
-                                            (babylon::constraint-io-table
-                                             ("FAIL" "NUMBER-OF-RESTRICTIONS") ("MISSERFOLG")))
-            do (expect-equal english (only table 'babylon::english 'babylon::german))
-               (expect-equal german (only table 'babylon::german 'babylon::english)))))
-  (flet ((sends-p (message language)
-           (search message (prin1-to-string (gethash 'babylon::option-menu-items
-                                                     (get 'babylon::rule-io-table language))))))
-    (expect (sends-p ":MARK-ALL" 'babylon::english))
-    (expect-equal nil (sends-p ":MARK-ALL" 'babylon::german))
-    (expect (sends-p ":SHOW-ALL" 'babylon::german)))
-  (expect-equal :stops (small-outcome "(send-kb :show-all)")))
-
 ;;; Printing
 
 (deftest printed-frames-lose-their-behaviors

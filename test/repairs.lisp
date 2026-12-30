@@ -272,3 +272,46 @@ FIRST again, in the small knowledge base. All three are texts."
                   (last (small-words (format nil "(send-kb :display-trace-element
                                                     (make-trace-element :term '~A :rule-set-name 'rules
                                                                         :keyword :verify-hypothesis))" term))))))
+
+;;; 2.4.2: explanations and tables
+
+(deftest why-not-asks-the-processor
+    (:suite repairs
+     :claim "the explanation why a hypothesis isn't true gives its tree, with the last status of each term, to the tree editor (nr-expl.lisp)")
+  (expect-equal '("Rule TED: (GOAL FACT) :UNPROVABLE" "(GOAL FACT) :UNPROVABLE"
+                  ("<RULE1> $AND" ("(A FACT) :USER-NO")))
+                (small-outcome "(def$flavor paper ((shown nil)) () :settable-instance-variables)
+                                (def$method (paper :display) (tree) (setf shown tree))
+                                (defrule-set rules (rule1 ($and (a fact)) ($conclude (goal fact))))
+                                (test-hypotheses 1 '((goal fact)) 'rules)
+                                (send-kb :set-rule-ted (make-$instance 'paper))
+                                (send-rule :why-not '(goal fact))
+                                ($send (send-kb :rule-ted) :shown)"
+                               "no")))
+
+(deftest both-languages-have-the-same-keys
+    (:suite repairs
+     :claim "each table has the same entries in English and in German")
+  (dolist (table '(babylon::babylon-io-table babylon::frame-io-table babylon::rule-io-table
+                   babylon::cmd-table babylon::prolog-io-table babylon::free-text-io-table
+                   babylon::constraint-io-table))
+    (flet ((keys (language)
+             (mapcar #'first (entries table language))))
+      (expect-equal '() (set-exclusive-or (keys 'babylon::english) (keys 'babylon::german))))))
+
+(deftest german-menus-and-descriptions
+    (:suite repairs
+     :claim "in German, all rules can be marked for tracing, a knowledge base described, and a trace of constraints read")
+  (flet ((in-german (text &rest answers)
+           (apply #'small-words
+                  (concatenate 'string "(send-kb :set-language 'german) (setf *language* 'german)" text)
+                  answers)))
+    (expect (search '("RESTRICTION-NETZE:" "0") (in-german "(send-kb :describe-kb)") :test #'string=))
+    (expect (search '("MISSERFOLG:") (in-german "(send-kb :protocol :fail 'a)") :test #'string=))
+    (expect-equal (evaluate "'((rule1 . show) (rule2 . show))")
+                  (small-outcome "(defrule-set rules (rule1 ($true) ($conclude (a fact)))
+                                                     (rule2 ($true) ($conclude (a fact))))
+                                  (setf *language* 'german)
+                                  (send-kb :mark-all 'hide)
+                                  (send-kb :set-rule-trace-options)
+                                  (send-rule :get-rules-with-mark 'rules)" "6" "1"))))
