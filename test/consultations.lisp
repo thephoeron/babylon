@@ -64,6 +64,11 @@
      :claim "the consultation, its explanation and its traces print what version 2.2 printed")
   (expect-equal '() (differences "session-1992-animals")))
 
+(deftest print-rule-in-1992
+    (:suite session-1992
+     :claim "the menu Print Rule, with its way through the rules, prints what version 2.2 printed")
+  (expect-equal '() (differences "session-1992-print-rule")))
+
 (deftest reactor-in-1992
     (:suite session-1992
      :claim "help, menus and a wrong answer at the questions print what version 2.2 printed")

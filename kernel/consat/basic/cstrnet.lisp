@@ -245,7 +245,7 @@
   (if (null net-spec) state
       (let ((value-spec (get-var-info-values
                          (first net-spec))))
-        (declare (list value-spec))
+        (declare (type (or list (eql unconstrained)) value-spec))
         (cond ((null value-spec) 'inconsistent)
               ((eq value-spec 'unconstrained)
                (state-of-net-spec (rest net-spec)
@@ -264,7 +264,7 @@
 
   (if (null value-ass) state
       (let ((value-spec (get-value-spec (first value-ass))))
-        (declare (list value-spec))
+        (declare (type (or list (eql unconstrained)) value-spec))
         (cond
          ((null value-spec) 'inconsistent)
          ((eq value-spec 'unconstrained)

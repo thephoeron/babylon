@@ -8,6 +8,19 @@
 ;;; The commit that repairs a defect moves its test here from defects.lisp, and
 ;;; turns its claim round. Each comment names the version with the repair.
 
+(defun outcome (text &rest answers)
+  "The value of the last form in TEXT, or :STOPS when an error stops it."
+  (handler-case (values (apply #'evaluate text answers))
+    (error () :stops)))
+
+(defun small-outcome (text &rest answers)
+  "The outcome of TEXT in the small knowledge base."
+  (apply #'outcome (concatenate 'string *small-kb* text) answers))
+
+(defun small-words (text &rest answers)
+  "The words that BABYLON prints for TEXT in the small knowledge base."
+  (apply #'printed-words (concatenate 'string *small-kb* text) answers))
+
 ;;; 2.4.1: loading
 
 (deftest modules-are-found
@@ -112,3 +125,27 @@ error is signaled again, but a compiler may handle the one of the question itsel
                 (small "(defaxiom-set letters ((a 1)) ((b 1)) ((c 1)) ((d 1)))
                         (defaxiom-set letters ((e 1)))
                         (mapcar #'symbol-name (rest (get-preds 'letters)))")))
+
+;;; 2.4.2: declarations that weren't true, at which a Lisp that checks them stopped
+
+(deftest nets-with-a-free-variable
+    (:suite repairs
+     :claim "a net with a free variable, satisfied globally, leaves it unconstrained (cstrnet.lisp)")
+  (flet ((solutions (value)
+           (evaluate (format nil "(load \"samples/kbs/adder.lisp\")
+                                  (satisfy same-sum :globally :with a1 = ~A)" value))))
+    (loop for (value expected) in '(("1" "'((a1 1) (a2 . unconstrained) (b1 . unconstrained) (b2 . unconstrained))")
+                                    ("(:one-of 1 2)"
+                                     "'((a1 1 2) (a2 . unconstrained) (b1 . unconstrained) (b2 . unconstrained))"))
+          for solutions = (solutions value)
+          do (expect-equal 1 (length solutions))
+             (expect (same-set-p (evaluate expected) (first solutions)) value))))
+
+(deftest obtaining-an-atom
+    (:suite repairs
+     :claim "OBTAIN with an atom as its goal does the same as with the list of it (br-inter.lisp)")
+  (dolist (goal '("(goal)" "goal"))
+    (expect-equal (evaluate "'((goal fact))")
+                  (small-outcome (format nil "(defrule-set rules (rule1 ($and (a fact)) ($conclude (goal fact))))
+                                              (obtain 1 '~A 'rules)" goal)
+                                 "yes"))))

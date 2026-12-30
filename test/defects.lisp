@@ -9,51 +9,6 @@
 ;;; defect also has to change its test. Where the standard leaves the result of
 ;;; a mistake open, Lisps differ, and the test accepts what each may do.
 
-(defun outcome (text &rest answers)
-  "The value of the last form in TEXT, or :STOPS when an error stops it."
-  (handler-case (values (apply #'evaluate text answers))
-    (error () :stops)))
-
-(defun small-outcome (text &rest answers)
-  "The outcome of TEXT in the small knowledge base."
-  (apply #'outcome (concatenate 'string *small-kb* text) answers))
-
-(defun small-words (text &rest answers)
-  "The words that BABYLON prints for TEXT in the small knowledge base."
-  (apply #'printed-words (concatenate 'string *small-kb* text) answers))
-
-;;; Declarations that aren't true. A Lisp that checks them stops; one that
-;;; believes them may go on, and may go on as it was meant.
-
-(deftest false-declarations-of-nets
-    (:suite defects
-     :claim "a net with a free variable, satisfied globally, stops where the Lisp checks declarations (cstrnet.lisp)")
-  (expect (member (outcome "(load \"samples/kbs/adder.lisp\")
-                            (satisfy same-sum :globally :with a1 = 1)")
-                  (evaluate "'(:stops (((a1 1) (a2 . unconstrained) (b1 . unconstrained)
-                                        (b2 . unconstrained))))")
-                  :test (lambda (outcome expected)
-                          (or (equal outcome expected)
-                              (and (consp outcome) (consp expected)
-                                   (same-set-p (first outcome) (first expected))))))))
-
-(deftest false-declaration-of-a-goal
-    (:suite defects
-     :claim "OBTAIN with an atom as its goal stops where the Lisp checks declarations (br-inter.lisp)")
-  (flet ((obtained (goal)
-           (small-outcome (format nil "(defrule-set rules (rule1 ($and (a fact)) ($conclude (goal fact))))
-                                       (obtain 1 '~A 'rules)" goal)
-                          "yes")))
-    (expect-equal "((GOAL FACT))" (call-in-babylon (lambda () (prin1-to-string (obtained "(goal)")))))
-    (expect (member (obtained "goal") (list :stops (obtained "(goal)")) :test #'equal))))
-
-(deftest false-declaration-of-blanks
-    (:suite defects
-     :claim "the menus Print Rule and Inspect Rule Terms print what they printed in 1992 or were meant to print, or stop where the Lisp checks declarations (nr-devel.lisp)")
-  (dolist (name '("to-repair/session-1992-print-rule" "to-repair/rule-browser"))
-    (expect-equal '() (handler-case (differences name)
-                        (error () '())))))
-
 ;;; Constants that change
 
 (deftest rule-sets-change-the-program
