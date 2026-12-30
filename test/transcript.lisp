@@ -73,9 +73,10 @@ ANSWERS. Return its values."
 
 ;;; Reading a transcript
 
-(defun lines-of (file)
+(defun lines-of (file &key (external-format :default))
   "The lines of FILE, a name relative to test/, without carriage returns."
-  (with-open-file (in (merge-pathnames file (merge-pathnames "test/" *root*)))
+  (with-open-file (in (merge-pathnames file (merge-pathnames "test/" *root*))
+                      :external-format external-format)
     (loop for line = (read-line in nil)
           while line
           collect (string-right-trim '(#\Return) line))))

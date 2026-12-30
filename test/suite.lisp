@@ -29,6 +29,8 @@
   :documentation "What a session of BABYLON 2.2 printed in 1992.")
 (defsuite manuals :parent all
   :documentation "Results that the documents of BABYLON state.")
+(defsuite pages :parent all
+  :documentation "The examples of the user's manual, and its links.")
 (defsuite processors :parent all
   :documentation "The processors for frames, rules, Prolog, constraints and free text.")
 (defsuite messages :parent all

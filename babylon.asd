@@ -260,6 +260,7 @@
                              (:file "consultations")
                              (:file "processors")
                              (:file "manuals")
+                             (:file "pages")
                              (:file "messages")
                              (:file "mistakes")
                              (:file "interface")
