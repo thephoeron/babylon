@@ -30,8 +30,8 @@
      :claim "a net of restrictions keeps the traffic lights of a crossing consistent")
   (expect-equal '() (differences "traffic")))
 
-;;; Which solution comes first depends on the order that UNION gives, which the
-;;; standard leaves open. So this test asks whether the solution is one.
+;;; This test asks whether the first solution is one. Which one comes first is in
+;;; test/repairs.lisp.
 
 (deftest puzzle
     (:suite consultations

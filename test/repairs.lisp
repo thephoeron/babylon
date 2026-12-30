@@ -462,3 +462,41 @@ documentation, as a list of the objects that the reader makes of it."
                                                                     (with-output-to-string (stream)
                                                                       ($send (send-kb :get 'same) :print 'same stream))))))"
                                       mixins trace))))))
+
+;;; 2.4.2: the order of sets. The standard leaves the order of UNION and INTERSECTION
+;;; open, and each Lisp has its own.
+
+(deftest values-in-the-order-of-their-appearance
+    (:suite repairs
+     :claim "a constraint gives back the values that it was given in their order, and new ones as it finds them, on every Lisp (bc-fns.lisp)")
+  (expect-equal (evaluate "'(((a 4 1 3 2) (b 2 1) (c 6 5 3 2 4)) ((a 4 1 3 2) (b 1 0 4 3 2) (c 5 4)))")
+                (evaluate "(load \"samples/kbs/adder.lisp\")
+                           (list (satisfy adder :locally :with a = (:one-of 4 1 3 2) b = (:one-of 2 1))
+                                 (satisfy adder :locally :with a = (:one-of 4 1 3 2) c = (:one-of 5 4)))"))
+  (expect-equal (evaluate "'((b a c d) (c b))")
+                (evaluate "(list (union-sets '(b a c) '(d c b)) (intersect-sets '(c b a) '(b c d)))")))
+
+(deftest first-solution-of-the-puzzle
+    (:suite repairs
+     :claim "the nine puzzle has the same first solution on every Lisp")
+  (expect-equal (evaluate "'(((position-1 ((d head) (d tail) (s tail))) (position-2 ((s head) (s tail) (d head)))
+                              (position-3 ((t tail) (d head) (d tail))) (position-4 ((t head) (d head) (t tail)))
+                              (position-5 ((d head) (t tail) (d tail))) (position-6 ((t head) (t tail) (d head)))
+                              (position-7 ((t tail) (s head) (d head))) (position-8 ((s tail) (d tail) (d tail)))
+                              (position-9 ((s head) (t tail) (t head)))))")
+                (evaluate "(load \"samples/kbs/puzzle.lisp\") (send-kb :start)")))
+
+(deftest instances-in-the-order-of-their-definition
+    (:suite repairs
+     :claim "the names of a frame's instances come in the order of their definition on every Lisp (frames.lisp)")
+  (expect-equal (evaluate "'((boat1 boat2 boat3) (boat1 boat2 boat3 raft1 raft2))")
+                (evaluate "(def-kb-configuration orderc (:procs mini-frame-mixin) (:interface normal-interface-mixin))
+                           (def-kb-instance order-kb orderc)
+                           (defframe boat)
+                           (defframe raft (supers boat))
+                           (definstance boat1 of boat)
+                           (definstance raft1 of raft)
+                           (definstance boat2 of boat)
+                           (definstance raft2 of raft)
+                           (definstance boat3 of boat)
+                           (list (get-instance-list 'boat) (get-all-instances 'boat))")))

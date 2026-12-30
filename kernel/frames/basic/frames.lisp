@@ -463,9 +463,12 @@ they are constants of the program."
 
 ;;; falls frames importiert sind, instances aber nicht
 (defun get-instance-list (frame-name)
-  (intersection
-   (get (get-frame-name-with-check frame-name) :INSTANCES)
-   (send-kb :instances)))
+  "yields the names of the instances of the frame <frame-name> itself, in the order
+of their definition."
+  (let ((kb-instances (send-kb :instances)))
+    (remove-if-not #'(lambda (instance-name)
+		       (member instance-name kb-instances))
+		   (get (get-frame-name-with-check frame-name) :INSTANCES))))
 
 (defun get-all-instances (frame-name)
   (do ((frames (cons frame-name (get-all-subframes frame-name))

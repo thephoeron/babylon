@@ -93,7 +93,7 @@ for it. When the values contradict each other, no value is left for any variable
 ```
 
 `(:one-of value …)` gives several values to choose from, and BABYLON keeps those
-that fit. The order of the values may differ from one Lisp to another:
+that fit, in the order in which you gave them:
 
 ```lisp
 (satisfy area :with width = (:one-of 2 3) length = 4 area = (:one-of 12 13))

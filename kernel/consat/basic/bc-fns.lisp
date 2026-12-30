@@ -353,14 +353,22 @@
 ;		 (remove-duplicates (cdr liste))))))
 
 (defun union-sets (set1 set2)
-  ;;; vereinigt zwei Mengen mit beliebigen Elementen
-  ;;; (Zetalisp-union benutzt nur eq zum Elementvergleich)
-  (union set1 set2 :test 'equal))
+  "vereinigt zwei Mengen mit beliebigen Elementen.
+   das Ergebnis enthaelt set1, dann die uebrigen Elemente von set2, jeweils
+   in ihrer Reihenfolge. (die von union ist auf jedem Lisp eine andere.)"
+  (append set1 (remove-if (function
+			    (lambda (element)
+			      (member element set1 :test 'equal)))
+			  set2)))
 
 (defun intersect-sets (set1 set2)
-  ;;; bildet die Schnittmenge zweier Mengen mit
-  ;;; beliebigen Elementen (intersection benutzt dagegen eq !)
-  (intersection set1 set2 :test 'equal))
+  "bildet die Schnittmenge zweier Mengen mit
+   beliebigen Elementen, in der Reihenfolge von set1.
+   (die von intersection ist auf jedem Lisp eine andere.)"
+  (remove-if-not (function
+		   (lambda (element)
+		     (member element set2 :test 'equal)))
+		 set1))
 
 (defun difference-empty-p (set1 set2)
   ;;; berechnet set1 \ set2 = 0

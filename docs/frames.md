@@ -470,7 +470,7 @@ of the one that is being dealt with, whichever it is:
 => (FERRY1)
 ```
 
-The lists may come in another order on another Lisp. `:describe-frame` and
+The names of instances come in the order of their definition. `:describe-frame` and
 `:describe-instance` print a description:
 
 ```lisp
